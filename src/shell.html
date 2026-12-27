@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; img-src data: blob:">
+<title>The Resilience Observatory</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg width="42" height="42" viewBox="0 0 42 42" id="logo" aria-hidden="true"></svg>Resilience Observatory</div>
+<nav><button id="lab" class="on">Simulator</button><button id="network">Network</button><button id="dynnav">Dynamics</button><button id="intnav">Interventions</button><button id="popnav">Cohorts</button><button id="guides">Experiments</button><button id="paradox">Paradox lab</button><button id="methods">Methods</button></nav>
+<div class="tools"><button id="theme" title="Switch theme" aria-label="Switch theme"></button><button id="export">Export</button></div>
+</div></header>
+<main id="simulator">
+<section class="intro"><div><div class="kicker"><span id="category"></span><i></i><span id="kind"></span></div><h1 id="title"></h1><div id="question"></div></div>
+<div class="tools"><button id="reset" aria-label="Restore experiment defaults" title="Restore experiment defaults"></button><button id="apply" class="primary">Apply stress</button></div></section>
+<div id="warning" role="alert" hidden></div>
+<div class="grid">
+<aside id="setup">
+<h2 data-icon="tune">Experiment setup</h2>
+<div id="inputs"></div>
+</aside>
+<section id="scene">
+<div class="row heading"><h2 data-icon="layers">State landscape</h2><div class="tools"><div class="switch"><button id="surface" class="on">Landscape</button><button id="phase">Phase space</button></div><button class="bare" id="expand" title="Expand plot" aria-label="Expand plot"></button></div></div>
+<div class="row sub"><div id="def"></div><button class="bare" id="about" title="How to read the landscape" aria-label="How to read the landscape"></button><select id="dim" aria-label="Vertical coordinate" hidden></select></div>
+<div class="drawing"><canvas id="land" aria-label="Model landscape and projected organism trajectories"></canvas></div>
+<div class="legend" id="legend"></div>
+</section>
+<aside id="readings">
+<div class="row"><h2 data-icon="pulse">Live state</h2><span class="clock" id="now"></span></div>
+<div id="states"></div>
+<div class="division"><div class="row"><h2 data-icon="recover">Recovery</h2><button class="bare" id="metrics" aria-label="Full recovery metrics" title="Full recovery metrics"></button></div>
+<div id="scores"></div></div>
+<div class="division"><div class="row"><h2 data-icon="matrix">Jacobian</h2><button id="operator" class="bare" title="Full spectrum and operators" aria-label="Full spectrum and operators"></button></div>
+<div id="spectrum"></div>
+<button id="analysis" class="wide">View full analysis</button></div>
+</aside>
+<section id="history">
+<div class="row heading"><h2 data-icon="chart">Response over time</h2><select id="variable" aria-label="Time series"></select></div>
+<div class="drawing"><canvas id="trace" aria-label="Response plot. Drag to scrub through time."></canvas></div>
+<div id="chartkey" class="legend"></div>
+<div class="player"><button class="bare" id="rewind" title="Go to baseline" aria-label="Go to baseline"></button><button id="play" aria-label="Play or pause"></button><input type="range" id="scrub" min="0" aria-label="Time cursor"><span id="time"></span><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+</section>
+</div>
+<footer><span id="status" role="status"></span><button id="cancel" hidden>Cancel ensemble</button><button id="save">Save / load</button><button id="settings">Numerical settings</button></footer>
+</main>
+<main id="dyn" hidden></main>
+<main id="net" hidden></main>
+<dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button id="close" aria-label="Close" class="bare"></button></div><div id="paper"></div></dialog>
+<input hidden type="file" accept="application/json,.json" id="load">
+<script type="text/plain" id="netcore">/*NET*/</script>
+<script type="text/plain" id="core">/*CORE*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+JSON.stringify([guides.map(g=>{let c=validate(g.make());return [c.model,...c.groups.map(p=>{let a=path(c,p,c.seed),v=metrics(c,a);return [v.t90,v.peak,v.failed,!!diagnostics(c.model,p,a.X[0],0).l]})]}),probes.map(q=>organisms.map(o=>challenge(o,q).area)),ensemble(guides[0].make()).map(o=>[o.ci,o.fail])])

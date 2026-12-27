@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 690" width="1140" height="690" role="img" aria-labelledby="title desc">
+<title id="title">What does feedback add to timing?</title>
+<desc id="desc">Paired differences from a time-only plan. Work metering adds 0.96 points overall and 2.80 under low reserve and late pulses. The 95% bootstrap interval for biomarkers includes zero in each group.</desc>
+<rect width="1140" height="690" rx="16" fill="#f7fafc"/>
+<g font-family="system-ui, sans-serif">
+<text x="40" y="43" font-size="14" fill="#007667" font-weight="700" text-anchor="start">THE RESILIENCE OBSERVATORY    /    05     •     SYNTHETIC COHORTS</text>
+<text x="40" y="88" font-size="34" fill="#163145" font-weight="750" text-anchor="start">What does feedback add to timing?</text>
+<text x="40" y="119" font-size="19" fill="#486073" font-weight="400" text-anchor="start">Gain over the time-only plan in normalized cumulative damage reduction, percentage points</text>
+<path d="M42 153 L74 153" stroke="#2855a6" stroke-width="3" stroke-linecap="round"/>
+<circle cx="58" cy="153" r="6" fill="#2855a6"/>
+<text x="84" y="159" font-size="16" fill="#2855a6" font-weight="650" text-anchor="start">Biomarkers</text>
+<path d="M212 153 L244 153" stroke="#007667" stroke-width="3" stroke-linecap="round"/>
+<circle cx="228" cy="153" r="6" fill="#007667"/>
+<text x="254" y="159" font-size="16" fill="#007667" font-weight="650" text-anchor="start">Work meter</text>
+<text x="1097" y="159" font-size="16" fill="#486073" font-weight="600" text-anchor="end">Paired mean  [95% interval]</text>
+<rect x="24" y="506" width="1092" height="80" rx="9" fill="#e4eef4"/>
+<path d="M310 199 L310 583" stroke="#d5e0e6" stroke-width="1" stroke-linecap="round"/>
+<text x="310" y="191" font-size="15" fill="#486073" font-weight="500" text-anchor="middle">−1</text>
+<path d="M423 199 L423 583" stroke="#899dab" stroke-width="2" stroke-linecap="round"/>
+<text x="423" y="191" font-size="15" fill="#486073" font-weight="500" text-anchor="middle">0</text>
+<path d="M536 199 L536 583" stroke="#d5e0e6" stroke-width="1" stroke-linecap="round"/>
+<text x="536" y="191" font-size="15" fill="#486073" font-weight="500" text-anchor="middle">+1</text>
+<path d="M649 199 L649 583" stroke="#d5e0e6" stroke-width="1" stroke-linecap="round"/>
+<text x="649" y="191" font-size="15" fill="#486073" font-weight="500" text-anchor="middle">+2</text>
+<path d="M762 199 L762 583" stroke="#d5e0e6" stroke-width="1" stroke-linecap="round"/>
+<text x="762" y="191" font-size="15" fill="#486073" font-weight="500" text-anchor="middle">+3</text>
+<path d="M875 199 L875 583" stroke="#d5e0e6" stroke-width="1" stroke-linecap="round"/>
+<text x="875" y="191" font-size="15" fill="#486073" font-weight="500" text-anchor="middle">+4</text>
+<text x="40" y="239" font-size="17" fill="#163145" font-weight="550" text-anchor="start">Mixed stress</text>
+<path d="M358.718856871336 220 L480.30495347008275 220" stroke="#2855a6" stroke-width="3" stroke-linecap="round"/>
+<path d="M358.718856871336 215 L358.718856871336 225" stroke="#2855a6" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M480.30495347008275 215 L480.30495347008275 225" stroke="#2855a6" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="414.98977206431954" cy="220" r="6.5" fill="#2855a6" stroke="#fff" stroke-width="1.3"/>
+<text x="1097" y="225" font-size="16" fill="#2855a6" font-weight="650" text-anchor="end">−0.07  [−0.57, +0.51]</text>
+<path d="M483.3938797848252 248 L596.6836230725277 248" stroke="#007667" stroke-width="3" stroke-linecap="round"/>
+<path d="M483.3938797848252 243 L483.3938797848252 253" stroke="#007667" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M596.6836230725277 243 L596.6836230725277 253" stroke="#007667" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="538.4927469073332" cy="248" r="6.5" fill="#007667" stroke="#fff" stroke-width="1.3"/>
+<text x="1097" y="253" font-size="16" fill="#007667" font-weight="650" text-anchor="end">+1.02  [+0.53, +1.54]</text>
+<text x="40" y="317" font-size="17" fill="#163145" font-weight="550" text-anchor="start">Carbonyl dominant</text>
+<path d="M411.6506843650914 298 L486.5347811820667 298" stroke="#2855a6" stroke-width="3" stroke-linecap="round"/>
+<path d="M411.6506843650914 293 L411.6506843650914 303" stroke="#2855a6" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M486.5347811820667 293 L486.5347811820667 303" stroke="#2855a6" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="448.6042264377737" cy="298" r="6.5" fill="#2855a6" stroke="#fff" stroke-width="1.3"/>
+<text x="1097" y="303" font-size="16" fill="#2855a6" font-weight="650" text-anchor="end">+0.23  [−0.10, +0.56]</text>
+<path d="M412.9236478054611 326 L493.0170287379138 326" stroke="#007667" stroke-width="3" stroke-linecap="round"/>
+<path d="M412.9236478054611 321 L412.9236478054611 331" stroke="#007667" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M493.0170287379138 321 L493.0170287379138 331" stroke="#007667" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="450.8803120032893" cy="326" r="6.5" fill="#007667" stroke="#fff" stroke-width="1.3"/>
+<text x="1097" y="331" font-size="16" fill="#007667" font-weight="650" text-anchor="end">+0.25  [−0.09, +0.62]</text>
+<text x="40" y="395" font-size="17" fill="#163145" font-weight="550" text-anchor="start">Lesion dominant</text>
+<path d="M383.8586747984719 376 L520.3059881117972 376" stroke="#2855a6" stroke-width="3" stroke-linecap="round"/>
+<path d="M383.8586747984719 371 L383.8586747984719 381" stroke="#2855a6" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M520.3059881117972 371 L520.3059881117972 381" stroke="#2855a6" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="454.02012640056574" cy="376" r="6.5" fill="#2855a6" stroke="#fff" stroke-width="1.3"/>
+<text x="1097" y="381" font-size="16" fill="#2855a6" font-weight="650" text-anchor="end">+0.27  [−0.35, +0.86]</text>
+<path d="M308.7141021749719 404 L477.87188656129536 404" stroke="#007667" stroke-width="3" stroke-linecap="round"/>
+<path d="M308.7141021749719 399 L308.7141021749719 409" stroke="#007667" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M477.87188656129536 399 L477.87188656129536 409" stroke="#007667" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="398.39226396678635" cy="404" r="6.5" fill="#007667" stroke="#fff" stroke-width="1.3"/>
+<text x="1097" y="409" font-size="16" fill="#007667" font-weight="650" text-anchor="end">−0.22  [−1.01, +0.49]</text>
+<text x="40" y="473" font-size="17" fill="#163145" font-weight="550" text-anchor="start">Low reserve, late pulses</text>
+<path d="M385.4257164565137 454 L526.8670326992104 454" stroke="#2855a6" stroke-width="3" stroke-linecap="round"/>
+<path d="M385.4257164565137 449 L385.4257164565137 459" stroke="#2855a6" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M526.8670326992104 449 L526.8670326992104 459" stroke="#2855a6" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="458.30471880525704" cy="454" r="6.5" fill="#2855a6" stroke="#fff" stroke-width="1.3"/>
+<text x="1097" y="459" font-size="16" fill="#2855a6" font-weight="650" text-anchor="end">+0.31  [−0.33, +0.92]</text>
+<path d="M659.0820761186336 482 L815.1235768946481 482" stroke="#007667" stroke-width="3" stroke-linecap="round"/>
+<path d="M659.0820761186336 477 L659.0820761186336 487" stroke="#007667" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M815.1235768946481 477 L815.1235768946481 487" stroke="#007667" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="739.2645008066897" cy="482" r="6.5" fill="#007667" stroke="#fff" stroke-width="1.3"/>
+<text x="1097" y="487" font-size="16" fill="#007667" font-weight="650" text-anchor="end">+2.80  [+2.09, +3.47]</text>
+<text x="40" y="551" font-size="17" fill="#163145" font-weight="720" text-anchor="start">All four</text>
+<path d="M414.72202613226176 532 L473.443780082876 532" stroke="#2855a6" stroke-width="3" stroke-linecap="round"/>
+<path d="M414.72202613226176 527 L414.72202613226176 537" stroke="#2855a6" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M473.443780082876 527 L473.443780082876 537" stroke="#2855a6" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="443.979710926979" cy="532" r="6.5" fill="#2855a6" stroke="#fff" stroke-width="1.3"/>
+<text x="1097" y="537" font-size="16" fill="#2855a6" font-weight="650" text-anchor="end">+0.19  [−0.07, +0.45]</text>
+<path d="M497.0187734253971 560 L566.8133625137177 560" stroke="#007667" stroke-width="3" stroke-linecap="round"/>
+<path d="M497.0187734253971 555 L497.0187734253971 565" stroke="#007667" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M566.8133625137177 555 L566.8133625137177 565" stroke="#007667" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="531.7574559210246" cy="560" r="6.5" fill="#007667" stroke="#fff" stroke-width="1.3"/>
+<text x="1097" y="565" font-size="16" fill="#007667" font-weight="650" text-anchor="end">+0.96  [+0.66, +1.27]</text>
+<path d="M40 602 L1098 602" stroke="#bbcbd5" stroke-width="1" stroke-linecap="round"/>
+<text x="40" y="632" font-size="17" fill="#163145" font-weight="600" text-anchor="start">384 organisms  ·  96 per group  ·  2 matched episodes each  ·  2,000 stratified bootstrap draws</text>
+<text x="40" y="662" font-size="16" fill="#a54325" font-weight="500" text-anchor="start">No sensing fees. The work meter leads on area but scores −3.10% on normalized final damage.</text>
+</g></svg>

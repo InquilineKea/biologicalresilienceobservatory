@@ -1,0 +1,21 @@
+# Model registry · 5.0.0
+
+[Session five](COHORT_METHODS.md) uses the 15-state model with a cumulative work ledger for virtual trials, population summaries and experiment design. A distinct scalar state-space model supplies the filter benchmark. These are synthetic illustrations. The trial policies operate directly on delivered readings or work, independently of the filter benchmark.
+
+[Session four](CONTROL_METHODS.md) adds capacity investment, a metered work allowance, an auxiliary cell-burden proxy in the scheduled protocol and a controlled version of the scalar chain. The 15-state network and the scalar chain retain their own state spaces.
+
+[Session three](DYNAMICS_METHODS.md) adds local linearizations of the existing network, reflected Brownian, restoring and double-well Markov chains, and eight synthetic warning experiments. All are dimensionless.
+
+| Model | Evidence | States | Input | Scope |
+| --- | --- | --- | --- | --- |
+| ou | Analytical | x | +s | Constant-coefficient benchmark, optional setpoint and noise trends |
+| cubic | Analytical | x | +s | Gradient drift with two stable roots and stochastic threshold hits |
+| fold | Analytical | x | −s | Local normal form, optional approach to fold, explicit stopping boundary |
+| shear | Analytical | x, y | +s in y | Upper triangular linear benchmark with directional amplification |
+| damage | Illustrative | x, d, r, a, e | +as s, +ed ps s | Saturating repair, feedback, adaptation and resource costs |
+| paradox | Illustrative | x, y, r | +s, +0.7s, resource loss | Separate deterministic ranking experiment |
+| [network](NETWORK.md) | Illustrative | 15 states, free GSH by balance | Pulsed inputs, optional seeded variation | Carbonyl competition and DNA repair with 11 adjustable couplings and 5 energy policies |
+
+Analytical describes the benchmark structure. Driven, noisy and time-varying runs use numerical integration. All coefficients are synthetic. Literature-derived would require a documented equation reproduction. Empirically calibrated would require a documented fit to observations. Neither category has entries in this release.
+
+The supplied engineering coefficients are in `src/models.js` as `base` and in experiment 13. The opening experiment changes βr from 0.5 to 1.2 and γₓ from 1.5 to 2.32, sets process noise to 0.1 and uses unequal initial reserves. All other opening parameters match across groups. The four-organism model uses [k,R,θ,b] equal to [1,.94,.86,.12], [.35,.94,.86,.12], [1,.24,.86,.12] and [1,.94,.34,3].

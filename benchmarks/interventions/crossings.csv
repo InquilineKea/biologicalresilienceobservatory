@@ -1,0 +1,17 @@
+rule,resource_plan,comparator,parameter,step,low,high
+total work,NAD⁺ salvage 33.333% + NADPH renewal 33.333% + Mitochondrial supply 33.333%,GLO1,fraction,0.025,0.81036376953125,0.810394287109375
+total work,NAD⁺ salvage 33.333% + NADPH renewal 33.333% + Mitochondrial supply 33.333%,GLO1,price,0.025,4.502197265625,4.50335693359375
+total work,Mitochondrial supply 100%,GLO1,fraction,0.025,0.544189453125,0.544219970703125
+total work,Mitochondrial supply 100%,GLO1,price,0.025,13.7354736328125,13.73663330078125
+total work,NAD⁺ salvage 33.333% + NADPH renewal 33.333% + Mitochondrial supply 33.333%,GLO1,fraction,0.0125,0.810394287109375,0.8104248046875
+total work,NAD⁺ salvage 33.333% + NADPH renewal 33.333% + Mitochondrial supply 33.333%,GLO1,price,0.0125,4.502197265625,4.50335693359375
+total work,Mitochondrial supply 100%,GLO1,fraction,0.0125,0.544219970703125,0.54425048828125
+total work,Mitochondrial supply 100%,GLO1,price,0.0125,13.7354736328125,13.73663330078125
+investment only,Mitochondrial supply 100%,GLO1 100%,price,0.025,14.652137756347656,14.652374267578125
+investment only,Mitochondrial supply 100%,GLO1 50% + GLO2 50%,price,0.025,11.958038330078125,11.958274841308594
+investment only,NAD⁺ salvage 33.333% + NADPH renewal 33.333% + Mitochondrial supply 33.333%,GLO1 100%,price,0.025,4.8839874267578125,4.884223937988281
+investment only,NAD⁺ salvage 33.333% + NADPH renewal 33.333% + Mitochondrial supply 33.333%,GLO1 50% + GLO2 50%,price,0.025,3.9869003295898438,3.9871368408203125
+investment only,Mitochondrial supply 100%,GLO1 100%,price,0.0125,14.651664733886719,14.651901245117188
+investment only,Mitochondrial supply 100%,GLO1 50% + GLO2 50%,price,0.0125,11.957565307617188,11.957801818847656
+investment only,NAD⁺ salvage 33.333% + NADPH renewal 33.333% + Mitochondrial supply 33.333%,GLO1 100%,price,0.0125,4.883750915527344,4.8839874267578125
+investment only,NAD⁺ salvage 33.333% + NADPH renewal 33.333% + Mitochondrial supply 33.333%,GLO1 50% + GLO2 50%,price,0.0125,3.986663818359375,3.9869003295898438
