@@ -2,6 +2,8 @@
 
 ## Session five
 
+A fresh run in a separate working copy reproduced all 22 files under `benchmarks/cohorts` plus `dist/cohorts.svg` and `dist/index.html`. The two secondary endpoint tables were checked separately with `tests/endpoints5.py`. The release uses the training stream emitted directly by `tests/fit5.js`. Its parsed data matched the earlier corrected export, whose JSON keys were in a different order. The 24 released files match this rebuild byte for byte on the verification machine. Different gzip implementations can encode identical data differently.
+
 The [trial](COHORTS.md) contains 768 matched episodes across 384 held-out organisms, with 29 policy or diagnostic rows per episode. The [report script](tests/report5.py) asserts complete pairs, distinct training IDs, unique episode IDs, finite scores, matched charges and a common work ceiling. [Failed evaluation cases](benchmarks/cohorts/failures.json) were empty. The [negative control](tests/negative5.js) checks 48 decisions for future leakage. Replacing future pulses and undelivered readings preserved decisions through the cutoff.
 
 The [kernel checks](benchmarks/cohorts/kernel.json) found maximum absolute errors of 4.27 × 10⁻¹⁴ against the earlier solver and 2.23 × 10⁻¹⁶ in heterogeneous derivatives, rounded upward. The [independent midpoint solver](python-reference/cohort.py) reproduced the actions on 16 cases. The [refinement table](benchmarks/cohorts/refinement.csv) contains 288 paired comparisons across two step sizes. The maximum change in the normalized score was below 0.008 percentage points.
