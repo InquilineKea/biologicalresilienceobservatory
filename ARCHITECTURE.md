@@ -4,6 +4,8 @@ The static artifact is self-contained so it can be copied to a different machine
 
 | File | Role |
 | --- | --- |
+| src/restriction.js | Nutrient sensing, growth allocation, defense induction, paired challenge, threshold search and response map |
+| src/restriction-ui.js and src/restriction.css | Initial workspace, synchronized time series, background computation and export |
 | src/cohort.js | Matched pulses and readings, bounded work, decisions and 15-state kernel |
 | src/learn.js | Offline search over block decisions using training organisms only |
 | src/population.js | Threshold events, variability and selection |

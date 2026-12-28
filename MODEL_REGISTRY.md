@@ -1,4 +1,6 @@
-# Model registry · 5.0.0
+# Model registry · 6.0.0
+
+[Calorie restriction](RESTRICTION.md) extends the proportional molecular model with a fast nutrient response, a slower paid defense and work ledgers. It compares prior and sudden restriction under identical challenges. All kinetics are illustrative.
 
 [Session five](COHORT_METHODS.md) uses the 15-state model with a cumulative work ledger for virtual trials, population summaries and experiment design. A distinct scalar state-space model supplies the filter benchmark. These are synthetic illustrations. The trial policies operate directly on delivered readings or work, independently of the filter benchmark.
 

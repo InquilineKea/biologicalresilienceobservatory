@@ -1,0 +1,20 @@
+{
+  "protocol_comparisons": 1016,
+  "failed": 0,
+  "paired_subjects": 96,
+  "supply_sign_changes": 22,
+  "javascript_checks": 36,
+  "threshold_step_difference": 3.0517578125e-05,
+  "max_step_change_pp": {
+    "pulsePeak": 0.0018191900108437409,
+    "peak": 0.0020319022824111244,
+    "auc": 0.009535246089576788,
+    "total": 0.005621325235593666
+  },
+  "maximum_change_in_bracket_lower_bound": 0.0,
+  "midpoint_max_differences": {
+    "pulsePeak": 2.549805523166526e-06,
+    "auc": 0.00011368359727370603,
+    "total": 0.00018854735014883772
+  }
+}

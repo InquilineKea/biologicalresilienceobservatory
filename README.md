@@ -1,8 +1,20 @@
-# The Resilience Observatory · 5.0.0
+# The Resilience Observatory · 6.0.0
 
 An offline lab for exploring how damage, repair and limited resources interact in synthetic biological networks. All parameters and populations are illustrative. The simulator makes no predictions for people.
 
 **[Download the standalone simulator](https://github.com/InquilineKea/biologicalresilienceobservatory/raw/refs/heads/main/dist/index.html)** and open the saved HTML in a browser. You can also download the repository ZIP, extract it and open [dist/index.html](dist/index.html). GitHub's file viewer displays the source. No server, third-party library, account or network connection is needed to run the lab.
+
+## Does calorie restriction increase resistance during deprivation?
+
+The app now opens on **Calorie restriction**. Watch a nutrient signal suppress growth and build a slower, energy-consuming defense. Two simulated cells receive the same pulse at 80% supply. The cell that had time to adapt shows **17.7% less peak excess damage** and needs an **18.1% stronger pulse** to reach the same damage threshold.
+
+Try **No sensing**, then **Deep shortage**. Compare peak resistance with total damage and turn on **Matched start** to equalize all 15 molecular states at the challenge. Select **Induced defense** or **Free GSH** to see how the response changes over time. Select a square in the reversal map to replay its conditions.
+
+![Resistance during a matched oxidant challenge and the cost of deeper restriction](dist/restriction.svg)
+
+[Results, assumptions and equations](RESTRICTION.md) · [Pulse thresholds](benchmarks/restriction/thresholds.csv) · [Reversal brackets](benchmarks/restriction/reversals.csv) · [Heterogeneous cells](benchmarks/restriction/heterogeneity.csv)
+
+The percentages describe synthetic changes in usable energy. They do not specify a human diet. Run `bash tests/restriction.sh` to rebuild this experiment on macOS. The original landing experiment is under **Simulator**.
 
 ## Does feedback improve maintenance?
 

@@ -1,5 +1,11 @@
 # Validation
 
+## Nutrient history · 6.0.0
+
+The [conditioning tests](tests/restriction-check.js) perform 36 checks. They cover equal delivered pulse, identical primary post-onset supply, zero dose, zero duration, sensor ablation, a matched molecular start, energy accounting, and agreement with the original molecular network. The [full report](benchmarks/restriction/verification.json) records 1,016 comparisons and zero failures. Peak-resistance changes were under 0.002 percentage points over 24 comparison settings when refining the step from 0.05 to 0.0125. The [Python midpoint replay](benchmarks/restriction/independent.json) agreed on 40 trajectories to within 0.000003 units on pulse peaks and 0.0002 on integrated outcomes. The threshold search changed by at most 0.000031 in pulse multiplier when the step was halved. All 22 coarse sign changes were bracketed at two finer steps.
+
+Browser checks covered preset changes, refeeding, the nutrient sensor, combined load, sweep cell selection, changing the map comparator, the aligned defense chart, the threshold calculation, export panel and previous workspaces. See [the protocol](RESTRICTION.md) for operational definitions. These are software and numerical checks. There is no fit to human data.
+
 ## Session five
 
 A fresh run in a separate working copy reproduced all 22 files under `benchmarks/cohorts` plus `dist/cohorts.svg` and `dist/index.html`. The two secondary endpoint tables were checked separately with `tests/endpoints5.py`. The release uses the training stream emitted directly by `tests/fit5.js`. Its parsed data matched the earlier corrected export, whose JSON keys were in a different order. The 24 released files match this rebuild byte for byte on the verification machine. Different gzip implementations can encode identical data differently.

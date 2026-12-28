@@ -10,7 +10,7 @@
 <body>
 <header><div class="bar">
 <div class="brand"><svg width="42" height="42" viewBox="0 0 42 42" id="logo" aria-hidden="true"></svg>Resilience Observatory</div>
-<nav><button id="lab" class="on">Simulator</button><button id="network">Network</button><button id="dynnav">Dynamics</button><button id="intnav">Interventions</button><button id="popnav">Cohorts</button><button id="guides">Experiments</button><button id="paradox">Paradox lab</button><button id="methods">Methods</button></nav>
+<nav><button id="crnav">Calorie restriction</button><button id="lab" class="on">Simulator</button><button id="network">Network</button><button id="dynnav">Dynamics</button><button id="intnav">Interventions</button><button id="popnav">Cohorts</button><button id="guides">Experiments</button><button id="paradox">Paradox lab</button><button id="methods">Methods</button></nav>
 <div class="tools"><button id="theme" title="Switch theme" aria-label="Switch theme"></button><button id="export">Export</button></div>
 </div></header>
 <main id="simulator">
@@ -46,11 +46,13 @@
 </div>
 <footer><span id="status" role="status"></span><button id="cancel" hidden>Cancel ensemble</button><button id="save">Save / load</button><button id="settings">Numerical settings</button></footer>
 </main>
+<main id="cr" hidden></main>
 <main id="dyn" hidden></main>
 <main id="net" hidden></main>
 <dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button id="close" aria-label="Close" class="bare"></button></div><div id="paper"></div></dialog>
 <input hidden type="file" accept="application/json,.json" id="load">
 <script type="text/plain" id="netcore">/*NET*/</script>
+<script type="text/plain" id="crcore">/*CONDITIONING*/</script>
 <script type="text/plain" id="core">/*CORE*/</script>
 <script>/*JS*/</script>
 </body>

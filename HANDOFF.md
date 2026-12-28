@@ -1,4 +1,8 @@
-# Handoff · v5.0.0
+# Handoff · v6.0.0
+
+The initial view and #restriction open [the matched deprivation experiment](RESTRICTION.md). The original landing view is at #simulator. The v5 network and trial policies remain available. Use `bash tests/restriction.sh` on a working copy. Keep the acute-shortage comparator and separate quiet control for each history, and report both pulse excess and raw burden. The model assumes a benefit from induced defense capacity and charges a cost for it. Its switching points depend on these assumptions.
+
+## Previous release · v5.0.0
 
 [Begin with the cohort report](COHORTS.md) and [reproduction guide](COHORT_METHODS.md). The main result depends on distinguishing fixed, timed and feedback allocation. Retain the time-only policy, the absolute work ceiling, all four outcomes and the original exposure pairs. The work meter is a separate information channel. Keep the low-reserve population separate in every report. A revised objective or sensor design warrants new training and an untouched test set.
 

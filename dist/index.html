@@ -320,12 +320,93 @@ pre,.formula{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--field)
 @media(max-width:1240px){.bar{flex-wrap:wrap;height:auto;gap:0;padding-top:6px}.bar nav{order:3;flex-basis:100%;justify-content:center;height:40px}}
 @media(max-width:760px){.bar nav{flex-wrap:wrap;height:auto;gap:0 14px;padding-bottom:7px}.bar nav button{height:28px}.frow5{font-size:12px;gap:6px}}
 
+
+/* Paired stress challenge */
+#cr{max-width:1430px;padding-bottom:36px}
+#cr .intro{padding:22px 0 16px}
+#cr .intro p{font-size:15px;margin:4px 0 0;color:var(--dim)}
+#cr h1{font-size:clamp(25px,2.45vw,36px);letter-spacing:-1.1px}
+#cr .kicker{color:var(--a);margin-bottom:4px}
+#cr .tools,#cr .row{flex-wrap:wrap}
+#cr .tools{gap:8px}
+#cr h2{font-size:16px;letter-spacing:-.25px}
+#cr .crpresets,.crlegend,.crworkkey,#crRead,.crscale,.crcursor,.crmatch{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.crpresets{margin:0 0 15px}
+#cr .crpresets button{background:transparent;border-radius:22px;padding:7px 15px;color:var(--dim)}
+#cr .crpresets button[aria-pressed=true],#cr .crpresets button:hover{color:var(--a);background:color-mix(in srgb,var(--a) 8%,var(--panel));border-color:var(--a)}
+.crgrid{display:grid;grid-template-columns:minmax(247px,23%) minmax(0,1fr);gap:15px;align-items:start}
+.crbox{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px;min-width:0}
+.crlead{min-width:0;display:grid;gap:14px}
+#cr .crinputs h2{display:flex;align-items:center;gap:9px}
+#cr .crinputs h2 svg{color:var(--a)}
+#cr .crinputs label{display:block;font-size:13px;color:var(--dim);margin-top:16px}
+#cr .crinputs h2:nth-of-type(2){margin-top:19px;padding-top:17px;border-top:1px solid var(--line)}
+#cr .crinputs select{width:100%;display:block;margin-top:6px}
+#cr .crinputs .crcheck{display:flex;align-items:center;gap:7px;color:var(--text)}
+#cr input[type=checkbox]{accent-color:var(--key,var(--a));cursor:pointer}
+#cr .crinputs details{margin-top:14px}
+#cr summary{font-size:13px;padding:10px}
+#cr .slider output{color:var(--a);font:13px var(--mono)}
+#crSummary{padding:0;overflow:hidden}
+.crmatch{padding:12px 20px;font-size:13px;color:var(--dim);border-bottom:1px solid var(--line)}
+.crmatch b{color:var(--text);font-weight:620}
+.crstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:16px 0}
+.crstats div{padding:0 20px;border-left:1px solid var(--line);display:grid;gap:1px;align-content:start}
+.crstats div:first-child{border:0}
+.crstats span,.crstats small,#cr p,#cr .crfoot{color:var(--dim);font-size:13px}
+.crstats strong{font-weight:610;font-size:clamp(24px,2.1vw,32px);letter-spacing:-.7px;font-variant-numeric:tabular-nums}
+.crstats small{font-size:12px}
+.crnote{font-size:13px;padding:11px 20px;background:color-mix(in srgb,var(--a) 7%,var(--panel));border-top:1px solid var(--line)}
+.crnote[data-warn=true]{background:color-mix(in srgb,var(--b) 9%,var(--panel))}
+#cr p{margin:12px 0 0;line-height:1.55}
+#cr p b{color:var(--text);font-weight:600}
+.crlegend{margin:12px 0 8px;gap:10px 17px}
+.crlegend label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--key);font-size:13px}
+.crlegend input{margin:0}
+.crlegend label:has(input:not(:checked)){color:var(--dim)}
+#crPlot{cursor:crosshair}
+#crPlot svg{display:block;width:100%;height:auto;font:11.5px var(--mono)}
+.crcursor{padding:0 1%;flex-wrap:nowrap;--color:var(--a);gap:12px}
+#crMark{margin:0;flex:1;min-width:0}
+#crAt{font:12px var(--mono);white-space:nowrap}
+#crRead{font-size:13px;gap:8px 20px;margin-top:12px}
+#crRead b{font:600 12px var(--mono)}
+.crwide{margin-top:15px}
+#crMap,.crscroll{overflow:auto;margin-top:16px}
+.crmatrix{display:grid;grid-template-columns:45px repeat(17,minmax(42px,1fr));gap:3px;align-items:stretch}
+.crmatrix span{display:grid;place-items:center;color:var(--dim);font:11px var(--mono);min-height:21px}
+#cr .crmatrix button{display:block;padding:9px 0;font:12px var(--mono);border-radius:4px;background:color-mix(in srgb,var(--tint) var(--strength),var(--field));border:1px solid transparent}
+#cr .crmatrix button:hover,#cr .crmatrix button[aria-pressed=true]{color:var(--text);border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text)}
+.crscale,.crworkkey{margin-top:13px;color:var(--dim);font-size:12px}
+.crscale i{height:6px;border-radius:6px;width:128px;background:linear-gradient(90deg,var(--a),var(--line),var(--b))}
+.crscale span:last-child{margin-left:auto}
+#cr table :is(th,td){padding:10px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#cr table td{font:12px var(--mono)}
+#cr table td:first-child{font-family:inherit;font-size:13px}
+.crworkkey{gap:18px}
+.crwork{display:grid;align-items:center;grid-template-columns:135px 1fr 85px;gap:8px;margin:13px 0;font-size:13px}
+.crwork div{display:flex;height:12px;border-radius:3px;overflow:hidden}
+.crwork small{text-align:right;font:12px var(--mono)}
+#cr .crfoot{margin:18px 0}
+#crData{display:block;width:100%;height:220px;color:var(--text);background:var(--field);font:12px var(--mono);margin:16px 0}
+@media(max-width:1390px){.bar{flex-wrap:wrap;height:auto;gap:0;padding-top:6px}.bar nav{order:3;flex-basis:100%;justify-content:center;height:40px;gap:clamp(12px,2vw,30px)}}
+@media(max-width:1000px){.crstats div{padding:0 11px}.crstats span,.crstats small{font-size:11px}.crgrid{gap:10px}.crbox{padding:14px}.crstats strong{font-size:22px}}
+@media(max-width:865px){.bar nav{flex-wrap:wrap;gap:0 14px;height:auto;padding-bottom:7px}.bar nav button{height:28px}.crgrid{grid-template-columns:1fr}.crlead{grid-row:1}.crinputs{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:0 18px}.crinputs h2,.crinputs details{grid-column:1/-1}.crchart p{font-size:12px}#crPlot svg{font-size:14px}}
+@media(max-width:590px){#cr .crpresets button{font-size:12px;padding:6px 10px}.crstats{grid-template-columns:1fr 1fr;gap:13px 0}.crstats div:nth-child(3){border:0}.crnote,.crmatch{padding:9px 12px}.crmatch{gap:3px 6px}.crlegend{gap:7px 13px}#cr .crinputs label{font-size:12px}.crwork{grid-template-columns:102px 1fr 72px;font-size:11px}.crwork small{font-size:10px}.crscale span:last-child{margin-left:0}.crinputs{grid-template-columns:1fr}.crlead{gap:9px}#crPlot{overflow-x:auto}#crPlot svg{min-width:475px}#cr select{max-width:100%;font-size:12px}.crlegend label{font-size:12px}}
+#crBoundary{margin-top:9px;color:var(--text);font-size:13px}
+#cr .crchart .crcursor{margin-top:5px}
+#cr .crmatrix button:hover{color:var(--text)}
+.crtol{display:grid;grid-template-columns:2fr 1fr;gap:25px;align-items:center}
+.crtol>div:last-child{border-left:1px solid var(--line);padding-left:25px;color:var(--dim);font-size:13px}
+.crtol strong{display:block;font-size:30px;font-weight:600}
+.crtol .crwork>div{background:var(--soft)}
+@media(max-width:650px){.crtol{grid-template-columns:1fr;gap:1px}.crtol>div:last-child{border:none;padding:0}.crtol strong{font-size:23px;display:inline;margin-right:10px}}
 </style>
 </head>
 <body>
 <header><div class="bar">
 <div class="brand"><svg width="42" height="42" viewBox="0 0 42 42" id="logo" aria-hidden="true"></svg>Resilience Observatory</div>
-<nav><button id="lab" class="on">Simulator</button><button id="network">Network</button><button id="dynnav">Dynamics</button><button id="intnav">Interventions</button><button id="popnav">Cohorts</button><button id="guides">Experiments</button><button id="paradox">Paradox lab</button><button id="methods">Methods</button></nav>
+<nav><button id="crnav">Calorie restriction</button><button id="lab" class="on">Simulator</button><button id="network">Network</button><button id="dynnav">Dynamics</button><button id="intnav">Interventions</button><button id="popnav">Cohorts</button><button id="guides">Experiments</button><button id="paradox">Paradox lab</button><button id="methods">Methods</button></nav>
 <div class="tools"><button id="theme" title="Switch theme" aria-label="Switch theme"></button><button id="export">Export</button></div>
 </div></header>
 <main id="simulator">
@@ -361,6 +442,7 @@ pre,.formula{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--field)
 </div>
 <footer><span id="status" role="status"></span><button id="cancel" hidden>Cancel ensemble</button><button id="save">Save / load</button><button id="settings">Numerical settings</button></footer>
 </main>
+<main id="cr" hidden></main>
 <main id="dyn" hidden></main>
 <main id="net" hidden></main>
 <dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button id="close" aria-label="Close" class="bare"></button></div><div id="paper"></div></dialog>
@@ -689,6 +771,400 @@ const BioNet=(()=>{
   return {v:corners[0],corners,I:corners.includes(null)?null:(!i||!j)?0:(corners[0]-corners[1])-(corners[2]-corners[3])}
  }
  return {version,T,modules,names,params,loops,factors,contrasts,config,validate,compare,initial,allocate,inventory,rates,forcing,simulate,axes,sweep,effect,channelCosts}
+})()
+</script>
+<script type="text/plain" id="crcore">// The v2 network stays unchanged. Decline acts on rates, not initial stocks.
+const Reserves=(()=>{
+ const N=BioNet,levels=[1,.8,.6,.4],labels=['NAD⁺ salvage','NADPH replenishment','Mitochondrial capacity','All three']
+ function setting(j,r){return [0,1,2].map(i=>i===j||j===3?r:1)}
+ function config(res,mode='carbon',values={}){
+  let c=Object.assign(N.config(mode),values)
+  c.salvage=res[0];c.work[5]=res[1];c.energy=1.5*res[2]
+  return c
+ }
+ // The four v2 slices and an extra direct-signal comparison with both insults.
+ const lines=[
+  ['GSH interaction','Carbonyl input','Oxidants','GSH inventory 1.6 · oxidant input 0.75'],
+  ['Base interaction','OGG1 activity','Oxidized bases','PARP1 1.5 · direct signal enabled'],
+  ['GSH sharing','Carbonyl input','Oxidants','Shared − split · oxidant input 1.5'],
+  ['Direct signal','PARP1 activity','DNA burden','Direct − indirect · OGG1 1 · carbonyl 0.15'],
+  ['Signal under co-stress','PARP1 activity','DNA burden','Direct − indirect · OGG1 1 · carbonyl 2']
+ ]
+ function scenario(res,line,x){
+  if(line===0)return config(res,'carbon',{carbon:x,pool:1.6})
+  if(line===1)return config(res,'dna',{ogg:x,parp:1.5})
+  if(line===2)return config(res,'carbon',{carbon:x,oxid:1.5})
+  return config(res,'dna',{ogg:1,parp:x,carbon:line===3?.15:2})
+ }
+ function contrast(res,line,x,run){
+  const c=scenario(res,line,x),k=[1,6,1,28,28][line],v=q=>run(q).auc[k]
+  if(line>1)return v(c)-v(N.compare(c))
+  const [X,Y,y0]=line?['ogg','parp',0]:['carbon','pool',.2]
+  return (v(c)-v({...c,[Y]:y0}))-(v({...c,[X]:0})-v({...c,[X]:0,[Y]:y0}))
+ }
+ function scan(res,run,range=12,depth=8,xmax=3){
+  return lines.map((_,line)=>{
+   const fn=x=>contrast(res,line,x,run)
+   const points=Array.from({length:range+1},(_,i)=>[xmax*i/range,fn(xmax*i/range)])
+   const roots=[]
+   let prev
+   for(let [x,f] of points){
+    if(Math.abs(f)<1e-9)continue
+    if(prev&&prev[1]*f<0){
+     let [lo,a]=prev,hi=x,b=f
+     for(let h=0;h<depth;h++){
+      let mid=(lo+hi)/2,m=fn(mid)
+      if(m*a>0){lo=mid;a=m}else{hi=mid;b=m}
+     }
+     roots.push({lo,hi,a,b})
+    }
+    prev=[x,f]
+   }
+   return {points,roots}
+  })
+ }
+ function joint(res,carbon,dna,run){
+  // All four corners share fixed oxidant exposure, BER, OGG1 and PARP1.
+  return [[0,0],[carbon,0],[0,dna],[carbon,dna]].map(([a,b])=>run(config(res,'dna',{carbon:a,dna:b,parp:1.5})))
+ }
+ const effect=(arr,read)=>(read(arr[3])-read(arr[1]))-(read(arr[2])-read(arr[0]))
+ return {levels,labels,lines,setting,config,scenario,contrast,scan,joint,effect}
+})()
+
+// Investment in capacity is separate from the cost of realized flux.
+const Maintenance=(()=>{
+ const N=BioNet, names=['NAD⁺ salvage','NADPH renewal','Mitochondrial supply','OGG1','BER completion','GLO1','GLO2','GSH reductase','GPx','PARP1'],
+ metrics=['Composite','DNA burden','Free carbonyls','Oxidants','Protein damage'],indices=[28,2,1,10],sum=a=>a.reduce((v,w)=>v+w,0)
+ const base={r:.6,budget:.3,price:1,carbon:2,dna:1.1,policy:'proportional',sigma:0,seed:4217,dt:.025,mode:'supply',cost:1}
+ const single=j=>names.map((_,i)=>+(i===j)),split=names.map((_,i)=>i<3?1/3:0)
+ function setup(opts={},weights=single(-1)){
+  let o={...base,...opts},z=sum(weights)
+  if(weights.length!==names.length||!weights.every(v=>Number.isFinite(v)&&v>=0)||!(o.price>0&&o.budget>=0))throw Error('Invalid investment')
+  const q=weights.map((v,i)=>z?o.budget*v/z/(i<3?o.price:1):0)
+  let c=Reserves.config([o.r+q[0],o.r+q[1],o.r+(o.mode==='supply'?q[2]:0)],'dna',{carbon:o.carbon,dna:o.dna,parp:1.5,policy:o.policy,sigma:o.sigma,seed:o.seed,dt:o.dt,cost:o.cost})
+  if(o.mode==='repair')c.work[0]+=q[2]
+  for(let [i,j] of [6,7,2,3,4,1,8].entries())c.work[j]+=q[i+3]
+  return N.validate(c)
+ }
+ function run(o,w){
+  let a=N.simulate(setup(o,w),false,o?.limit??Infinity)
+  return {burden:indices.map(i=>a.auc[i]),energy:a.auc[26],unmet:a.auc[27],end:a.end,min:a.min,max:a.max,err:[a.maxBudgetError,a.maxGshError]}
+ }
+ function score(a,ref){
+  let d=a.burden.map((v,i)=>100*(1-v/ref.burden[i]))
+  return [sum(d)/d.length,...d]
+ }
+ const title=w=>names.map((n,i)=>w[i]?n+(w[i]===sum(w)?'':' '+Math.round(100*w[i]/sum(w))+'%'):'').filter(Boolean).join(' + ')||'Untreated'
+ function panel(opts,plans){
+  const o={...base,...opts},ref=run(o)
+  let rows=plans.map(w=>{try{let a=run(o,w);return {w,a,s:score(a,ref)}}catch(err){return {w,error:err.message}}})
+  return {o,ref,rows}
+ }
+ function grid(n=4){
+  let out=[]
+  function rec(a,b){if(a.length===names.length-1)out.push(a.concat(b));else for(let i=0;i<=b;i++)rec(a.concat(i),b-i)}
+  rec([],n);return out
+ }
+ return {names,metrics,indices,base,single,split,setup,run,score,title,panel,grid}
+})()
+
+// v5. Compact proportional-allocation kernel. The v2 general solver remains the reference.
+const Cohort=(()=>{
+ const M=Maintenance,N=BioNet, arms=['Mixed stress','Carbonyl dominant','Lesion dominant','Low reserve · late pulses']
+ const channels=['NAD⁺ salvage','NADPH','Mito','OGG1','BER','GLO1','GLO2','GR','GPx','PARP1']
+ const families=['Lognormal','Gamma','Beta','Gaussian','Custom'], clip=(v,a,b)=>Math.max(a,Math.min(v,b))
+ const sum=a=>a.reduce((s,v)=>s+v,0),mean=a=>sum(a)/a.length
+ function rng(seed){
+  let x=seed>>>0
+  return ()=>{x=(x+0x6d2b79f5)>>>0;let a=Math.imul(x^(x>>>15),1|x);a^=a+Math.imul(a^(a>>>7),61|a);return (((a^(a>>>14))>>>0)+.5)/4294967296}
+ }
+ function custom(str){
+  const a=str.split(',').map(t=>Number(t.trim()))
+  if(a.length<2||a.length>20||a.some(v=>!Number.isFinite(v)||v<.35||v>1.8))throw Error('Enter 2–20 comma-separated multipliers from 0.35 to 1.8.')
+  return a
+ }
+ function subject(seed,group=0,family=0,points=[.65,.95,1.35]){
+  if(!arms[group]||!families[family]||!Number.isInteger(seed))throw Error('Invalid generation settings')
+  if(family===4)points=custom(points.join(','))
+  const u=rng(seed),g=normals(seed^0x7883ce11),gamma=n=>{let s=0;while(n--)s-=Math.log(u());return s}
+  function draw(){
+   let a
+   if(family===0)a=Math.exp(.24*g()-.0288)
+   if(family===1)a=gamma(16)/16
+   if(family===2){let b=gamma(4);a=.28+1.44*b/(b+gamma(4))}
+   if(family===3)a=1+.24*g()
+   if(family===4)a=points[Math.floor(points.length*u())]
+   return clip(a,.35,1.8)
+  }
+  const latent=draw(),r=group===3?.42:.67
+  const resource=()=>clip(r*(.55*latent+.45*draw()),.26,1.1),enzyme=()=>clip(.25*latent+.75*draw(),.5,1.6)
+  const p={seed,group,family,latent,salvage:resource(),ph:resource(),mito:resource(),repair:enzyme(),ogg:enzyme(),parp:1.5*enzyme(),finish:.72*enzyme(),
+   capture:enzyme(),release:.65*enzyme(),gr:enzyme(),gpx:enzyme(),gain:enzyme(),tau:clip(draw(),.55,1.65),edge:draw(),pool:clip(draw(),.55,1.55),
+   load:clip(.7*draw()+.3*(2-latent),.5,1.65),sigma:.25*draw(),damage:draw()}
+  p.carbon=clip([1.85,2.25,.28,1.65][group]*p.load*draw(),.08,3)
+  p.dna=clip([1.12,.17,1.72,1.38][group]*p.load*draw(),.06,3)
+  p.oxid=clip(.55*p.load*draw(),.12,1.4)
+  p.x=N.initial().map((v,i)=>[0,1,2,6,7,10,11,14].includes(i)?v*p.damage:v)
+  return p
+ }
+ function episode(p,seed,exact=false){
+  const u=rng(seed),g=normals(seed^0x12345678),s=normals(seed^0x7711aa22),v=rng(seed^0x34567890)
+  const start=exact?3:2+.5*Math.floor(5*u()),repeat=exact?10:(p.group===3?15:9)+.5*Math.floor(9*u())
+  const pulse=Array.from({length:48},(_,i)=>{
+   let on=i>=2*start&&i<2*start+4||i>=2*repeat&&i<2*repeat+4
+   return [p.oxid,p.carbon,p.dna].map(x=>on?x*Math.exp(p.sigma*g()-p.sigma*p.sigma/2):0)
+  })
+  const sensors=Array.from({length:25},()=>[s(),s(),s(),v(),v(),v()])
+  return {p,seed,start,repeat,pulse,sensors}
+ }
+ const defaults={dt:.05,limit:7.252,budget:.30,noise:1,missing:.15,delay:1,cadence:1,overhead:0,switchCost:0,panels:7}
+ const blockCount=6, features=['Carbonyls','DNA','Protein','Peak carbonyls','Peak DNA','Peak protein','Work spent']
+ const neutral=M.single(-1),resources=M.split,guard=[0,0,0,0,.25,.25,.5,0,0,0],mix=[0,0,.75,0,0,0,.25,0,0,0]
+ const fixed=w=>Array.from({length:blockCount},()=>({w}))
+ const label=w=>channels.map((s,i)=>w[i]?s+(w[i]===1?'':' '+Math.round(100*w[i])+'%'):'').filter(Boolean).join(' + ')||'Untreated'
+ const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0)
+ function decision(rule,z){
+  if(!rule.left)return rule.w
+  const v=z[rule.j]
+  return v==null?rule.w:v<=rule.cut?rule.left:rule.right
+ }
+ // Time and delivered biomarkers are the only decision inputs.
+ function observe(rows,t,e,o){
+  let z=[null,null,null,null,null,null]
+  for(let k=0;k<=t-o.delay;k+=o.cadence){
+   let v=rows[k],a=e.sensors[k]
+   for(let j=0;j<3;j++)if((o.panels&(1<<j))&&a[j+3]>=o.missing){
+    const val=v[j]+o.noise*[.18,.30,.07][j]*a[j]
+    z[j]=val;z[j+3]=z[j+3]===null?val:Math.max(val,z[j+3])
+   }
+  }
+  return z
+ }
+ // Pure work-limited flux evaluation for the 15 network states plus cumulative work.
+ const H=(v,K=.25)=>v/(v+K)
+ function rate(x,d,p,b,F,limit){
+  const m=x[0],o=x[1],z=x[2],l=x[3],q=x[4],h=x[5],a=x[6],r=x[7],y=x[8],n=x[9],u=x[10],A=x[11],i=x[12],f=x[13],c=x[14]
+  const free=p.pool-l-2*q,ind=p.gain*f
+  const fix=.19*H(m)*(1+ind)*p.repair,gpx=.66*p.gpx*H(o)*H(free,.28)**2*(1+b[8])
+  const bind=.94*p.capture*H(z,.32)*H(free,.2)*(1+b[5]),release=.73*p.release*H(l,.24)*(1+b[6])
+  const gr=.75*p.gr*H(q,.18)*H(h)*(1+ind)*(1+b[7]),ph=.5*(1-h)*(1+ind)*(p.ph+b[1])
+  const ogg=.62*p.ogg*H(a,.35)*(1+b[3]),ber=.53*p.finish*H(r,.28)*(.35+.9*H(y))*(1+b[4])
+  const par=.52*p.parp*H(n,.22)*(H(r,.24)+.28*H(ogg))*(1+b[9]),salv=.52*(p.salvage+b[0])*(1-n)*(1+ind*.5)
+  const refold=.34*H(u)*(1+ind),delivery=.36*H(A),resolve=.4*H(i),adapt=.52*H(o+z+u,.35)*(1-f)/p.tau,degrade=.39*H(c)
+  const need=.9*fix+.09*gpx+.08*bind+.05*release+.22*gr+.24*ph+.14*ogg+.52*ber+.08*par+.44*salv+.48*refold+.34*delivery+.33*resolve+.25*adapt+.45*degrade
+  const grant=Math.min(need,limit,1.5*(p.mito+b[2])*(1+.65*n)/1.65/(1+1.4*m)),s=grant/need
+  const ad=.26*H(z),send=.18*H(u)
+  d[0]=.015+.16*H(o)-s*fix-.025*m
+  d[1]=.04+F[0]+.22*H(m)+.21*p.edge*H(i)-s*gpx-.12*o
+  d[2]=.025+F[1]-s*bind-ad-.06*z
+  d[3]=s*(bind-release);d[4]=s*(gpx-gr);d[5]=s*(ph-gr)-.045*h
+  d[6]=.012+F[2]+.19*H(o)-s*ogg;d[7]=.008+s*(ogg-ber)
+  d[8]=s*par-.78*y;d[9]=s*(salv-par)-.038*n
+  d[10]=.025+ad+.07*H(o)-s*refold-send;d[11]=send-s*delivery
+  d[12]=.012+.38*H(r+u,.35)+.15*H(c,.35)-s*resolve-.06*i
+  d[13]=s*adapt-.24*f;d[14]=s*(delivery-degrade);d[15]=grant
+ }
+ function domain(x,p){
+  if(x[3]+2*x[4]>p.pool+1e-9||x[5]>1.00000001||x[9]>1.00000001||x[13]>1.00000001)throw Error('Pool violation')
+  for(let j=0;j<16;j++)if(!(x[j]>=-1e-9&&x[j]<1e4))throw Error('State domain '+j)
+ }
+ function simulate(e,rules,opts={},keep=false){
+  const o={...defaults,...opts},p=e.p,h=o.dt,n=Math.round(1/h),x=Float64Array.from(p.x.concat(0))
+  if(![.1,.05,.025,.0125].includes(h)||!(o.budget>=0&&o.limit>=0&&o.cadence>=1&&o.delay>=0))throw Error('Invalid protocol')
+  const [a,b,c,d,m]=Array.from({length:5},()=>new Float64Array(16))
+  const rows=[],states=[],orders=[],Z=[],auc=[0,0,0,0],path=[]
+  let w=neutral,boost,empty=null,turn=0,switches=0,spent=0
+  for(let k=0;k<=24*n;k++){
+   if(k%n===0){
+    const t=k/n
+    rows.push([x[2],x[6]+x[7],x[10]])
+    if(keep){path.push(x[1]+x[2]+x[6]+x[7]+x[10]);states.push(Array.from(x))}
+    if(t<24&&t%4===0){
+     let rule=rules[t/4],z=rule.left||keep?observe(rows,t,e,o):null
+     if(z&&o.meter)z.push(x[15]+spent)
+     let next=decision(rule,z)
+     if(t){
+      const dist=.5*sum(w.map((v,j)=>Math.abs(v-next[j])))
+      turn+=dist;switches+=+(dist>1e-9)
+      spent+=Math.min(Math.max(0,o.limit-x[15]-spent),dist*o.switchCost)
+     }
+     if(o.overhead)spent+=Math.min(Math.max(0,o.limit-x[15]-spent),o.overhead)
+     w=next;boost=w.map(v=>v*o.budget)
+     if(keep){orders.push(w);Z.push(z)}
+    }
+   }
+   const weight=k===0||k===24*n?.5*h:h
+   auc[0]+=(x[6]+x[7])*weight;auc[1]+=x[2]*weight;auc[2]+=x[1]*weight;auc[3]+=x[10]*weight
+   const cap=Math.max(0,(o.limit-x[15]-spent)/h)
+   if(cap<1e-9&&empty===null)empty=k*h
+   if(k===24*n)break
+   const F=e.pulse[Math.floor(k*2/n)]
+   rate(x,a,p,boost,F,cap)
+   for(let j=0;j<16;j++)m[j]=x[j]+h*.5*a[j]
+   rate(m,b,p,boost,F,cap)
+   for(let j=0;j<16;j++)m[j]=x[j]+h*.5*b[j]
+   rate(m,c,p,boost,F,cap)
+   for(let j=0;j<16;j++)m[j]=x[j]+h*c[j]
+   rate(m,d,p,boost,F,cap)
+   for(let j=0;j<16;j++)x[j]+=h/6*(a[j]+2*b[j]+2*c[j]+d[j])
+   domain(x,p)
+  }
+  if(x[15]+spent>o.limit+1e-8)throw Error('Work overspend')
+  return {auc,end:[x[6]+x[7],x[2],x[1],x[10]],work:x[15],spent,empty,switches,turn,...(keep?{states,path,orders,Z}:{} )}
+ }
+ const delta=(a,r)=>25*sum(a.map((v,i)=>1-v/r[i]))
+ const scores=(a,r)=>[delta(a.auc,r.auc),delta(a.end,r.end)]
+ function matched(){
+  let p=subject(0)
+  Object.assign(p,{salvage:.6,ph:.6,mito:.6,repair:1,ogg:1,parp:1.5,finish:.72,capture:1,release:.65,gr:1,gpx:1,gain:1,tau:1,edge:1,pool:1,sigma:0,carbon:2,dna:1.1,oxid:.55,x:N.initial()})
+  return episode(p,921,true)
+ }
+ return {M,N,dot,arms,channels,families,custom,mean,sum,clip,rng,subject,episode,defaults,blockCount,features,neutral,resources,guard,mix,fixed,label,decision,observe,rate,simulate,delta,scores,matched}
+})()
+
+// Short-term conditioning extension of the proportional 15-state molecular network.
+// A fresh work ledger is kept continuously. Exogenous damage is identical in every exposed arm.
+const Restriction=(()=>{
+ const C=Cohort,lead=16,end=14,width=2
+ const defaults={cut:.2,during:null,leadTime:10,gap:0,stress:0,load:.75,sensing:true,reserve:1,response:1,trade:1,tau:4,dt:.05}
+ const pulses=[[.85,0,0],[0,.85,0],[0,0,.85],[.55,.7,.55]]
+ const names=['Oxidants','Carbonyls','DNA lesions','Combined']
+ const arms=['fed','acute','adapted','blocked','memory']
+ const labels={fed:'Full supply',acute:'Sudden shortage',adapted:'Preconditioned',blocked:'Sensing off',memory:'Matched start'}
+ const base=()=>({...C.matched().p,mito:1,ph:1,salvage:1,finish:1,parp:1.2})
+ const quiet=[0,0,0]
+ const damage=x=>x[1]+x[2]+x[6]+x[7]+x[10]
+ const effect=(a,b)=>b>1e-9?100*(1-a/b):null
+ function settings(options={}){
+  let o={...defaults,...options}
+  for(let [key,lo,hi] of [['cut',0,.9],['leadTime',0,12],['gap',0,4],['load',0,2],['reserve',.4,1.2],['response',0,2],['trade',0,1],['tau',1,10]]){
+   if(!Number.isFinite(o[key])||o[key]<lo||o[key]>hi)throw Error('Out of range '+key)
+  }
+  if(o.during!==null&&(!Number.isFinite(o.during)||o.during<0||o.during>.9))throw Error('Invalid shortage')
+  if(typeof o.sensing!=='boolean')throw Error('Invalid sensor setting')
+  if(!Number.isInteger(o.stress)||!pulses[o.stress]||![.1,.05,.025,.0125].includes(o.dt)||![o.leadTime,o.gap].every(v=>Number.isInteger(v*2)))throw Error('Invalid protocol')
+  return o
+ }
+ // 0..14 network, 15 maintenance work, 16 nutrient signal, 17 defense capacity,
+ // 18 growth work, 19 induction work, 20 total available supply, 21 incoming insult.
+ function derivative(x,d,p,o,r,F,blocked){
+  const signal=x[16],protect=x[17],target=blocked?0:r/(.18+r)
+  const gross=1.5*p.mito*(1-r)*(1+.65*x[9])/1.65/(1+1.4*x[0])
+  const growth=Math.min(.80*gross,.35*(1-.85*signal*o.trade))
+  const required=(1-protect)*signal/o.tau,build=Math.min(required,(gross-growth)/.45)
+  const cost=.45*build,available=Math.max(0,gross-growth-cost)
+  const z=o.response*protect
+  // Supply substrate falls with intake. Defense acts through capacities, never a pulse discount.
+  const b=[.15*z,p.ph*(.55*z-.60*r),0,0,.42*z,.32*z,.68*z,.90*z,1.35*z,0]
+  C.rate(x,d,p,b,F,available)
+  d[16]=(target-signal)/.8
+  d[17]=build-protect/8
+  d[18]=growth;d[19]=cost;d[20]=gross;d[21]=F[0]+F[1]+F[2]
+ }
+ function integrator(p,o,blocked){
+  const h=o.dt,[a,b,c,d,m]=Array.from({length:5},()=>new Float64Array(22))
+  return (x,r,F)=>{
+   derivative(x,a,p,o,r,F,blocked)
+   for(let j=0;j<22;j++)m[j]=x[j]+.5*h*a[j]
+   derivative(m,b,p,o,r,F,blocked)
+   for(let j=0;j<22;j++)m[j]=x[j]+.5*h*b[j]
+   derivative(m,c,p,o,r,F,blocked)
+   for(let j=0;j<22;j++)m[j]=x[j]+h*c[j]
+   derivative(m,d,p,o,r,F,blocked)
+   for(let j=0;j<22;j++){
+    x[j]+=h*(a[j]+2*b[j]+2*c[j]+d[j])/6
+    if(!Number.isFinite(x[j])||x[j]<-1e-9||x[j]>1e4)throw Error('Invalid state '+j)
+   }
+   if(x[3]+2*x[4]>p.pool+1e-9||[5,9,13,16,17].some(j=>x[j]>1.000000001))throw Error('Invalid pool')
+   if(x[15]+x[18]+x[19]>x[20]+1e-8)throw Error('Work exceeds supply')
+  }
+ }
+ const fields=['t','supply','burden','quiet','excess','signal','defense','freeGSH','NADPH','NAD','growth','maintenance','build','oxidants','carbonyls','dna','protein','quietOx','quietCarbon','quietDNA','quietProtein']
+ function simulate(options={},key='adapted',keep=true,subject=base(),reference=null){
+  const o=settings(options)
+  if(!arms.includes(key))throw Error('Unknown arm')
+  const p={...subject,mito:subject.mito*o.reserve,ph:subject.ph*o.reserve,salvage:subject.salvage*o.reserve}
+  const h=o.dt,unit=Math.round(1/h),step=integrator(p,o,!o.sensing||key==='blocked')
+  const before=['adapted','blocked','memory'].includes(key)?o.cut:0,during=key==='fed'?0:(o.during??o.cut)
+  const x=Float64Array.from([...p.x,0,0,0,0,0,0,0]),pulse=pulses[o.stress].map(v=>o.load*v)
+  let y=x,at=null,rows=[],peak=0,auc=0,total=0,unforced=0,maxTotal=0,peakAt=0
+  let extras=[],parts=[0,0,0,0],atPeak=0,pulsePeak=0
+  const cutStart=-(o.leadTime+o.gap)*unit,cutStop=-o.gap*unit
+  for(let i=-lead*unit;i<=end*unit;i++){
+   let t=i/unit,r=i>=0?during:(i>=cutStart&&i<cutStop?before:0)
+   if(i===0){
+    // Counterfactual intervention. Equalize all molecular states, preserving the two nutrient variables.
+    if(key==='memory'){
+     const fed=reference||simulate(o,'acute',false,subject).initial
+     x.set(fed.slice(0,15),0)
+    }
+    at=Array.from(x);y=x.slice()
+   }
+   const actual=damage(x),ref=damage(y),v=actual-ref
+   if(i>=0){
+    if(i<=width*unit)pulsePeak=Math.max(pulsePeak,v)
+    if(peak<v){peak=v;peakAt=t;atPeak=i}
+    maxTotal=Math.max(maxTotal,actual)
+    const w=(i===0||i===end*unit)?.5*h:h
+    auc+=w*Math.max(0,v);total+=w*actual;unforced+=w*ref;extras.push(v)
+    parts[0]+=w*(x[1]-y[1]);parts[1]+=w*(x[2]-y[2])
+    parts[2]+=w*(x[6]+x[7]-y[6]-y[7]);parts[3]+=w*(x[10]-y[10])
+   }
+   if(keep&&i%(unit/10)===0)rows.push([t,1-r,actual,ref,v,x[16],x[17],p.pool-x[3]-2*x[4],x[5],x[9],x[18],x[15],x[19],x[1],x[2],x[6]+x[7],x[10],y[1],y[2],y[6]+y[7],y[10]])
+   if(i===end*unit)break
+   step(x,r,i>=0&&i<width*unit?pulse:quiet)
+   if(i>=0)step(y,r,quiet)
+  }
+  let last=extras.length-1
+  while(last>=Math.max(atPeak,width*unit)&&extras[last]<=.10*peak)last--
+  const recovery=peak<1e-9||last===extras.length-1?null:(last+1)/unit-width
+  return {key,pulsePeak,peak,peakAt,auc,total,unforced,maxTotal,baseline:damage(at),signal:at[16],defense:at[17],preGrowth:at[18],preSupply:at[20],preBuild:at[19],preWork:at[15],
+   recovery,parts,dose:x[21],work:x[15],growth:x[18],build:x[19],supply:x[20],residual:extras.at(-1),
+   initial:at,...(keep?{rows,final:Array.from(x),quietFinal:Array.from(y)}:{})}
+ }
+ function compare(options={},keep=true,p=base()){
+  const o=settings(options),runs={}
+  for(let k of arms)runs[k]=simulate(o,k,keep,p,runs.acute?.initial)
+  return {protocol:o,fields,runs}
+ }
+ const cuts=Array.from({length:17},(_,i)=>i*.05).map(v=>+v.toFixed(2)),durations=[0,2,4,6,8,10,12]
+ function map(options={},notify=()=>{}){
+  const start=settings(options),fed=simulate(start,'fed',false),cells=[]
+  for(let cut of cuts){
+   const o={...start,cut},acute=simulate(o,'acute',false)
+   for(let leadTime of durations){
+    const adapted=leadTime?simulate({...o,leadTime},'adapted',false):acute
+    const cell={cut,leadTime}
+    for(let [label,other] of [['fed',fed],['acute',acute]]){
+     cell[label]={}
+     for(let k of ['pulsePeak','peak','auc','total'])cell[label][k]=effect(adapted[k],other[k])
+    }
+    cells.push(cell)
+   }
+   notify(cells.length)
+  }
+  return cells
+ }
+ // Resolve the first sampled upcrossing of a single, fixed damage threshold.
+ function tolerance(options={}){
+  const o=settings(options),target=1,results={}
+  for(let k of ['fed','acute','adapted','blocked']){
+   const at=load=>simulate({...o,load},k,false).pulsePeak
+   let points=[[0,0]],lo=null,hi=null
+   for(let i=1;i<=16;i++){
+    const load=i/8,v=at(load)
+    points.push([load,v])
+    if(v>=target&&hi===null){lo=(i-1)/8;hi=load}
+   }
+   if(hi!==null)for(let j=0;j<12;j++){
+    const m=(hi+lo)/2
+    if(at(m)>=target)hi=m;else lo=m
+   }
+   results[k]={points,lo,hi,level:hi===null?null:(lo+hi)/2,lowPeak:lo===null?null:at(lo),highPeak:hi===null?null:at(hi)}
+  }
+  return {target,results}
+ }
+ return {tolerance,cuts,durations,map,defaults,settings,base,simulate,compare,derivative,effect,damage,names,labels,arms,fields,pulses,lead,end,width}
 })()
 </script>
 <script type="text/plain" id="core">// State order defines the rows and columns of the drift Jacobian.
@@ -2767,6 +3243,151 @@ const Cohort=(()=>{
  return {M,N,dot,arms,channels,families,custom,mean,sum,clip,rng,subject,episode,defaults,blockCount,features,neutral,resources,guard,mix,fixed,label,decision,observe,rate,simulate,delta,scores,matched}
 })()
 
+// Short-term conditioning extension of the proportional 15-state molecular network.
+// A fresh work ledger is kept continuously. Exogenous damage is identical in every exposed arm.
+const Restriction=(()=>{
+ const C=Cohort,lead=16,end=14,width=2
+ const defaults={cut:.2,during:null,leadTime:10,gap:0,stress:0,load:.75,sensing:true,reserve:1,response:1,trade:1,tau:4,dt:.05}
+ const pulses=[[.85,0,0],[0,.85,0],[0,0,.85],[.55,.7,.55]]
+ const names=['Oxidants','Carbonyls','DNA lesions','Combined']
+ const arms=['fed','acute','adapted','blocked','memory']
+ const labels={fed:'Full supply',acute:'Sudden shortage',adapted:'Preconditioned',blocked:'Sensing off',memory:'Matched start'}
+ const base=()=>({...C.matched().p,mito:1,ph:1,salvage:1,finish:1,parp:1.2})
+ const quiet=[0,0,0]
+ const damage=x=>x[1]+x[2]+x[6]+x[7]+x[10]
+ const effect=(a,b)=>b>1e-9?100*(1-a/b):null
+ function settings(options={}){
+  let o={...defaults,...options}
+  for(let [key,lo,hi] of [['cut',0,.9],['leadTime',0,12],['gap',0,4],['load',0,2],['reserve',.4,1.2],['response',0,2],['trade',0,1],['tau',1,10]]){
+   if(!Number.isFinite(o[key])||o[key]<lo||o[key]>hi)throw Error('Out of range '+key)
+  }
+  if(o.during!==null&&(!Number.isFinite(o.during)||o.during<0||o.during>.9))throw Error('Invalid shortage')
+  if(typeof o.sensing!=='boolean')throw Error('Invalid sensor setting')
+  if(!Number.isInteger(o.stress)||!pulses[o.stress]||![.1,.05,.025,.0125].includes(o.dt)||![o.leadTime,o.gap].every(v=>Number.isInteger(v*2)))throw Error('Invalid protocol')
+  return o
+ }
+ // 0..14 network, 15 maintenance work, 16 nutrient signal, 17 defense capacity,
+ // 18 growth work, 19 induction work, 20 total available supply, 21 incoming insult.
+ function derivative(x,d,p,o,r,F,blocked){
+  const signal=x[16],protect=x[17],target=blocked?0:r/(.18+r)
+  const gross=1.5*p.mito*(1-r)*(1+.65*x[9])/1.65/(1+1.4*x[0])
+  const growth=Math.min(.80*gross,.35*(1-.85*signal*o.trade))
+  const required=(1-protect)*signal/o.tau,build=Math.min(required,(gross-growth)/.45)
+  const cost=.45*build,available=Math.max(0,gross-growth-cost)
+  const z=o.response*protect
+  // Supply substrate falls with intake. Defense acts through capacities, never a pulse discount.
+  const b=[.15*z,p.ph*(.55*z-.60*r),0,0,.42*z,.32*z,.68*z,.90*z,1.35*z,0]
+  C.rate(x,d,p,b,F,available)
+  d[16]=(target-signal)/.8
+  d[17]=build-protect/8
+  d[18]=growth;d[19]=cost;d[20]=gross;d[21]=F[0]+F[1]+F[2]
+ }
+ function integrator(p,o,blocked){
+  const h=o.dt,[a,b,c,d,m]=Array.from({length:5},()=>new Float64Array(22))
+  return (x,r,F)=>{
+   derivative(x,a,p,o,r,F,blocked)
+   for(let j=0;j<22;j++)m[j]=x[j]+.5*h*a[j]
+   derivative(m,b,p,o,r,F,blocked)
+   for(let j=0;j<22;j++)m[j]=x[j]+.5*h*b[j]
+   derivative(m,c,p,o,r,F,blocked)
+   for(let j=0;j<22;j++)m[j]=x[j]+h*c[j]
+   derivative(m,d,p,o,r,F,blocked)
+   for(let j=0;j<22;j++){
+    x[j]+=h*(a[j]+2*b[j]+2*c[j]+d[j])/6
+    if(!Number.isFinite(x[j])||x[j]<-1e-9||x[j]>1e4)throw Error('Invalid state '+j)
+   }
+   if(x[3]+2*x[4]>p.pool+1e-9||[5,9,13,16,17].some(j=>x[j]>1.000000001))throw Error('Invalid pool')
+   if(x[15]+x[18]+x[19]>x[20]+1e-8)throw Error('Work exceeds supply')
+  }
+ }
+ const fields=['t','supply','burden','quiet','excess','signal','defense','freeGSH','NADPH','NAD','growth','maintenance','build','oxidants','carbonyls','dna','protein','quietOx','quietCarbon','quietDNA','quietProtein']
+ function simulate(options={},key='adapted',keep=true,subject=base(),reference=null){
+  const o=settings(options)
+  if(!arms.includes(key))throw Error('Unknown arm')
+  const p={...subject,mito:subject.mito*o.reserve,ph:subject.ph*o.reserve,salvage:subject.salvage*o.reserve}
+  const h=o.dt,unit=Math.round(1/h),step=integrator(p,o,!o.sensing||key==='blocked')
+  const before=['adapted','blocked','memory'].includes(key)?o.cut:0,during=key==='fed'?0:(o.during??o.cut)
+  const x=Float64Array.from([...p.x,0,0,0,0,0,0,0]),pulse=pulses[o.stress].map(v=>o.load*v)
+  let y=x,at=null,rows=[],peak=0,auc=0,total=0,unforced=0,maxTotal=0,peakAt=0
+  let extras=[],parts=[0,0,0,0],atPeak=0,pulsePeak=0
+  const cutStart=-(o.leadTime+o.gap)*unit,cutStop=-o.gap*unit
+  for(let i=-lead*unit;i<=end*unit;i++){
+   let t=i/unit,r=i>=0?during:(i>=cutStart&&i<cutStop?before:0)
+   if(i===0){
+    // Counterfactual intervention. Equalize all molecular states, preserving the two nutrient variables.
+    if(key==='memory'){
+     const fed=reference||simulate(o,'acute',false,subject).initial
+     x.set(fed.slice(0,15),0)
+    }
+    at=Array.from(x);y=x.slice()
+   }
+   const actual=damage(x),ref=damage(y),v=actual-ref
+   if(i>=0){
+    if(i<=width*unit)pulsePeak=Math.max(pulsePeak,v)
+    if(peak<v){peak=v;peakAt=t;atPeak=i}
+    maxTotal=Math.max(maxTotal,actual)
+    const w=(i===0||i===end*unit)?.5*h:h
+    auc+=w*Math.max(0,v);total+=w*actual;unforced+=w*ref;extras.push(v)
+    parts[0]+=w*(x[1]-y[1]);parts[1]+=w*(x[2]-y[2])
+    parts[2]+=w*(x[6]+x[7]-y[6]-y[7]);parts[3]+=w*(x[10]-y[10])
+   }
+   if(keep&&i%(unit/10)===0)rows.push([t,1-r,actual,ref,v,x[16],x[17],p.pool-x[3]-2*x[4],x[5],x[9],x[18],x[15],x[19],x[1],x[2],x[6]+x[7],x[10],y[1],y[2],y[6]+y[7],y[10]])
+   if(i===end*unit)break
+   step(x,r,i>=0&&i<width*unit?pulse:quiet)
+   if(i>=0)step(y,r,quiet)
+  }
+  let last=extras.length-1
+  while(last>=Math.max(atPeak,width*unit)&&extras[last]<=.10*peak)last--
+  const recovery=peak<1e-9||last===extras.length-1?null:(last+1)/unit-width
+  return {key,pulsePeak,peak,peakAt,auc,total,unforced,maxTotal,baseline:damage(at),signal:at[16],defense:at[17],preGrowth:at[18],preSupply:at[20],preBuild:at[19],preWork:at[15],
+   recovery,parts,dose:x[21],work:x[15],growth:x[18],build:x[19],supply:x[20],residual:extras.at(-1),
+   initial:at,...(keep?{rows,final:Array.from(x),quietFinal:Array.from(y)}:{})}
+ }
+ function compare(options={},keep=true,p=base()){
+  const o=settings(options),runs={}
+  for(let k of arms)runs[k]=simulate(o,k,keep,p,runs.acute?.initial)
+  return {protocol:o,fields,runs}
+ }
+ const cuts=Array.from({length:17},(_,i)=>i*.05).map(v=>+v.toFixed(2)),durations=[0,2,4,6,8,10,12]
+ function map(options={},notify=()=>{}){
+  const start=settings(options),fed=simulate(start,'fed',false),cells=[]
+  for(let cut of cuts){
+   const o={...start,cut},acute=simulate(o,'acute',false)
+   for(let leadTime of durations){
+    const adapted=leadTime?simulate({...o,leadTime},'adapted',false):acute
+    const cell={cut,leadTime}
+    for(let [label,other] of [['fed',fed],['acute',acute]]){
+     cell[label]={}
+     for(let k of ['pulsePeak','peak','auc','total'])cell[label][k]=effect(adapted[k],other[k])
+    }
+    cells.push(cell)
+   }
+   notify(cells.length)
+  }
+  return cells
+ }
+ // Resolve the first sampled upcrossing of a single, fixed damage threshold.
+ function tolerance(options={}){
+  const o=settings(options),target=1,results={}
+  for(let k of ['fed','acute','adapted','blocked']){
+   const at=load=>simulate({...o,load},k,false).pulsePeak
+   let points=[[0,0]],lo=null,hi=null
+   for(let i=1;i<=16;i++){
+    const load=i/8,v=at(load)
+    points.push([load,v])
+    if(v>=target&&hi===null){lo=(i-1)/8;hi=load}
+   }
+   if(hi!==null)for(let j=0;j<12;j++){
+    const m=(hi+lo)/2
+    if(at(m)>=target)hi=m;else lo=m
+   }
+   results[k]={points,lo,hi,level:hi===null?null:(lo+hi)/2,lowPeak:lo===null?null:at(lo),highPeak:hi===null?null:at(hi)}
+  }
+  return {target,results}
+ }
+ return {tolerance,cuts,durations,map,defaults,settings,base,simulate,compare,derivative,effect,damage,names,labels,arms,fields,pulses,lead,end,width}
+})()
+
 // Paired evaluation and discrete event summaries.
 const Population=(()=>{
  const C=Cohort,{sum,mean}=C
@@ -3460,6 +4081,277 @@ const AnalysisUI=(()=>{
  return {open,methods,exportView}
 })()
 
+// Paired challenge and nutrient histories. The map recomputes in a local worker.
+const RestrictionUI=(()=>{
+ const R=Restriction,E=R.effect,main=$('cr'),colors={adapted:'a',acute:'b',fed:'d',blocked:'c',memory:'text'}
+ const labels={...R.labels,acute:'New to shortage',adapted:'Preconditioned',memory:'Matched start'}
+ const axes={4:'Excess damage',2:'Total damage',3:'Unchallenged damage',6:'Induced defense',5:'Nutrient signal',1:'Nutrient supply',7:'Free GSH',8:'NADPH',9:'NAD⁺',13:'Oxidants',14:'Carbonyls',15:'DNA burden',16:'Protein damage',10:'Growth work',11:'Repair work'}
+ const mapLabels={pulsePeak:'Pulse resistance',auc:'Excess area saved',total:'Total area saved',peak:'Maximum excess saved'}
+ const scenarios=[['Moderate restriction',{}],['Deep shortage',{cut:.5}],['Refeeding',{during:0}],['Combined damage',{stress:3}],['No sensing',{sensing:false}]]
+ const vars={cut:['Supply reduction',0,.9,.025,percent1],leadTime:['Conditioning time',0,12,.5],gap:['Gap at full supply',0,4,.5],load:['Pulse strength',0,2,.05],reserve:['Shared reserves',.4,1.2,.05,percent1],response:['Defense efficacy',0,2,.1,percent1],trade:['Growth suppression',0,1,.1,percent1],tau:['Induction time scale',1,10,.5]}
+ const names=['adapted','acute','fed','memory','blocked'],on=new Set(names.slice(0,3))
+ let tol=null,tc=new Map(),tw,td,tk=''
+ let o={...R.defaults},sample,axis=4,mark=2,by='acute',measure='total',worker,delay,frame,mapKey='',cells=null,cache=new Map(),preset=0
+ function percent1(v){return +(100*v).toFixed(1)+'%'}
+ const signed=v=>v==null?'—':Math.abs(v)<.05?'0.0%':(v>0?'+':'')+fmt(v,1)+'%'
+ const accent=v=>v==null||Math.abs(v)<.05?'dim':v>0?'a':'b'
+ const choose=(key,items,value)=>Object.entries(items).map(([k,v])=>opt(k,v,value)).join('')
+ const field=(key)=>{
+  const [name,lo,hi,step,pretty]=vars[key]
+  return `<label class="slider" for="cr-${key}"><span class="row"><span>${name}</span><output>${pretty?pretty(o[key]):+o[key].toFixed(3)}</output></span><input type="range" id="cr-${key}" data-cr="${key}" aria-label="${name}" value="${o[key]}" min="${lo}" max="${hi}" step="${step}"></label>`
+ }
+ function methods(){
+  show('Calorie restriction · assumptions',`<p>This synthetic protocol models less available energy with other nutrients held adequate. The supply fraction is a dimensionless input. It has no mapping to a human diet.</p>
+  <h3>What changes?</h3><p>Restriction lowers the energy ceiling and substrate available for NADPH renewal. A fast AMPK-like signal reduces growth work. Building a slower defense program costs work, and that program decays after refeeding. It changes antioxidant, glutathione, NADPH, NAD⁺ and repair capacities. Pulse inputs are identical in every arm. The response can help or hurt.</p>
+  <h3>What counts as resistance?</h3><p>Each challenged trajectory has a control with identical nutrient history and no pulse. Excess damage is the difference in the summed oxidants, carbonyls, DNA burden and protein damage. Compare the peak excess during time 0–2. A positive gain means less excess damage. Area integrates positive excess through time 14. Total area also counts pre-existing burden from time 0 onward.</p>
+  <h3>Matched start</h3><p>At time 0 the model assigns the preconditioned cell all 15 molecular states of the previously fed cell, retaining its nutrient signal and defense. This artificial reset isolates the effect of those two variables. Growth and work ledgers record actual history.</p>
+  <h3>What is known?</h3><p><a href="https://pubmed.ncbi.nlm.nih.gov/23912304/" target="_blank" rel="noreferrer">Cultured fibroblasts exposed to serum</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/19878145/" target="_blank" rel="noreferrer">mouse injury experiments</a> motivate this question. <a href="https://pubmed.ncbi.nlm.nih.gov/22660331/" target="_blank" rel="noreferrer">AMPK-dependent redox regulation</a> has been studied in tumor cells. All response coefficients here are hypotheses. See RESTRICTION.md for equations, tests and limitations.</p>`)
+ }
+ function layout(){
+  main.innerHTML=`<section class="intro"><div><div class="kicker">Stress resistance <i></i> Synthetic cell model</div>
+  <h1>Calorie restriction</h1><p>Does prior restriction help a cell withstand the same challenge on less fuel?</p></div>
+  <div class="tools"><button id="crInfo">${icon('info',16)} How it works</button><button id="crReset">${icon('reset',16)} Reset</button></div></section>
+  <div class="crpresets">${scenarios.map(([title],i)=>`<button data-case="${i}" aria-pressed="${i===preset}">${title}</button>`).join('')}</div>
+  <div class="crgrid"><aside class="crbox crinputs">
+  <h2>${icon('tune')} Nutrient history</h2>
+  ${field('cut')+field('leadTime')}
+  <label>Supply from pulse onward<select id="crDuring">${choose('during',{follow:'Keep restriction',0:'100% · restore supply','0.2':'80% available','0.4':'60% available','0.6':'40% available','0.8':'20% available'},o.during??'follow')}</select></label>
+  ${field('gap')}
+  <h2>${icon('pulse')} Matched challenge</h2>
+  <label>Damage source<select id="crStress">${choose('stress',R.names,o.stress)}</select></label>
+  ${field('load')}
+  <label class="crcheck"><input type="checkbox" id="crSensor" ${o.sensing?'checked':''}> Nutrient sensing</label>
+  <details id="crAdvanced"><summary>Mechanism settings</summary>${['reserve','response','trade','tau'].map(field).join('')}
+  <p>Shared reserves scale mitochondrial capacity, NADPH renewal and NAD⁺ salvage together. Defense efficacy changes the benefit of induction while its cost remains.</p></details>
+  </aside>
+  <div class="crlead">
+  <div id="crSummary" class="crbox" aria-live="polite"></div>
+  <section class="crbox crchart"><div class="row"><h2 id="crChartTitle">Response to stress</h2>
+  <select id="crAxis" aria-label="Plotted variable">${choose('axis',axes,axis)}</select></div>
+  <div id="crLegend" class="crlegend"></div>
+  <div id="crPlot"></div><div class="crcursor"><input type="range" id="crMark" aria-label="Inspect time" min="-16" max="14" step=".1" value="${mark}"><output id="crAt"></output></div>
+  <div id="crRead"></div>
+  <p id="crExplain"></p></section>
+  </div></div>
+  <section class="crbox crwide"><h2>How strong a pulse can the cell tolerate?</h2><div id="crTolerance" aria-live="polite"></div></section>
+  <section class="crbox crwide"><div class="row"><h2>Where does the effect reverse?</h2>
+  <div class="tools"><select id="crMetric" aria-label="Sweep metric">${choose('metric',mapLabels,measure)}</select><select id="crRef" aria-label="Sweep comparison">${choose('ref',{acute:'vs sudden change',fed:'vs full supply'},by)}</select></div></div>
+  <p id="crCaption"></p><div id="crBoundary"></div><div id="crMap" aria-live="polite"></div>
+  <div class="crscale"><span>← Less damage</span><i></i><span>More damage →</span><span>Choose a cell to replay it</span></div></section>
+  <section class="crbox crwide"><div class="row"><h2>Separate resistance from recovery</h2><button id="crCsv">${icon('download',16)} Trajectories CSV</button></div><div id="crDetails"></div></section>
+  <section class="crbox crwide"><h2>What did defense cost?</h2><div id="crCost"></div></section>
+  <div class="crfoot">Dimensionless model · t = −16 to 14 · uncalibrated hypotheses · supply fractions are simulation settings. <a href="#cohorts/trial">Compare adaptive maintenance policies →</a></div>`
+  $('crInfo').onclick=methods;$('crReset').onclick=()=>use(0)
+  main.querySelectorAll('[data-case]').forEach(el=>el.onclick=()=>use(+el.dataset.case))
+  main.querySelectorAll('[data-cr]').forEach(el=>{
+   fill(el)
+   el.oninput=()=>{
+    let k=el.dataset.cr,v=+el.value,pretty=vars[k][4];o[k]=v;fill(el)
+    el.previousElementSibling.querySelector('output').textContent=pretty?pretty(v):v
+    change()
+   }
+  })
+  $('crDuring').onchange=e=>{o.during=e.target.value==='follow'?null:+e.target.value;change()}
+  $('crStress').onchange=e=>{o.stress=+e.target.value;change()}
+  $('crSensor').onchange=e=>{o.sensing=e.target.checked;change()}
+  $('crAxis').onchange=e=>{axis=+e.target.value;chart()}
+  $('crMark').oninput=e=>{mark=+e.target.value;cursor()}
+  $('crMetric').onchange=e=>{measure=e.target.value;drawMap()}
+  $('crRef').onchange=e=>{by=e.target.value;drawMap()}
+  $('crCsv').onclick=exportCSV
+  refresh()
+ }
+ function use(i){
+  preset=i;o={...R.defaults,...scenarios[i][1]};axis=4;mark=2;by='acute';measure='total'
+  on.clear();names.slice(0,3).forEach(k=>on.add(k));layout()
+ }
+ function change(){
+  preset=-1
+  main.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed','false'))
+  cancelAnimationFrame(frame)
+  frame=requestAnimationFrame(refresh)
+ }
+ function refresh(){
+  cancelAnimationFrame(frame)
+  sample=R.compare(o)
+  const {adapted:d,acute:a,fed:f,memory:m}=sample.runs
+  const shortage=o.during??o.cut,gain=E(d.pulsePeak,a.pulsePeak),area=E(d.auc,a.auc),raw=E(d.total,a.total)
+  const stat=(title,val,subtitle)=>`<div><span>${title}</span><strong style="color:var(--${accent(val)})">${signed(val)}</strong><small>${subtitle}</small></div>`
+  const ref=shortage===0?'Full supply':'Sudden shortage'
+  labels.acute=shortage===0?'No conditioning':'Sudden shortage'
+  $('crSummary').innerHTML=`<div class="crmatch"><b>${percent1(1-shortage)} supply</b> for both cells from t = 0 <span>·</span> Matched pulse <b>${fmt(d.dose,3)} units</b></div>
+   <div class="crstats">${stat('Pulse resistance',gain,'vs '+ref.toLowerCase())}${stat('Pulse resistance',E(d.pulsePeak,f.pulsePeak),'vs full supply') }${stat('Excess area saved',area,'vs '+ref.toLowerCase())}${stat('Total area saved',raw,'vs '+ref.toLowerCase())}</div>
+   <div class="crnote" data-warn="${raw<0||gain<0}">${gain==null?'With no stress pulse there is no relative resistance to estimate.':gain>0&&raw<0?'A smaller pulse response hides greater total damage. Check the starting burden.':Math.abs(gain)<.05?'Little difference during the pulse. Compare the unchallenged baselines and recovery.':`Preconditioning produced <b>${fmt(Math.abs(gain),1)}% ${gain>0?'less':'more'} peak excess damage</b> during the pulse. With all 15 starting states matched, the gain was ${signed(E(m.pulsePeak,a.pulsePeak))}.`}</div>`
+  chart();detail();planMap();planTolerance()
+ }
+ function cursor(){
+  const idx=Math.round((mark+16)*10),x=52+692*idx/300
+  $('crLine').setAttribute('x1',x);$('crLine').setAttribute('x2',x)
+  $('crAt').textContent='t = '+fmt(mark,1);fill($('crMark'))
+  $('crRead').innerHTML=names.filter(k=>on.has(k)).map(k=>{
+   const y=sample.runs[k].rows[idx][axis]
+   return `<span style="color:var(--${colors[k]})">${labels[k]} <b>${fmt(y,3)}</b></span>`
+  }).join('')
+ }
+ function chart(){
+  const shown=names.filter(k=>on.has(k))
+  $('crLegend').innerHTML=names.map(k=>`<label style="--key:var(--${colors[k]})"><input type="checkbox" value="${k}" ${on.has(k)?'checked':''} ${on.size===1&&on.has(k)?'disabled':''}>${labels[k]}</label>`).join('')
+  $('crLegend').querySelectorAll('input').forEach(el=>el.onchange=()=>{el.checked?on.add(el.value):on.delete(el.value);chart()})
+  const runs=sample.runs,ys=shown.flatMap(k=>runs[k].rows.map(r=>r[axis]))
+  const top=Math.max(...ys,1e-4)*1.06,low=Math.min(0,...ys),bottom=low>-.002*top?0:low
+  const X=t=>52+692*(t+16)/30,Y=y=>34+210*(top-y)/(top-bottom)
+  const txt=(x,y,v,anchor='middle',color='dim')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="var(--${color})">${v}</text>`
+  const area=(a,b,key)=>`<rect x="${X(a)}" y="28" width="${X(b)-X(a)}" height="216" fill="var(--${key})" opacity=".075"/>`
+  const start=-o.leadTime-o.gap
+  let parts=area(start,-o.gap,'a')+area(0,2,'b')+txt(X(1),18,'Pulse','middle','b')+txt(X(8.5),18,'Follow-up')
+  if(o.leadTime>=4)parts+=txt(X(start+o.leadTime/2),18,'Conditioning','middle','a')
+  for(let j=0;j<=4;j++){
+   let a=bottom+(top-bottom)*j/4
+   parts+=`<path d="M52 ${Y(a)}H744" stroke="var(--grid)"/>`+txt(44,Y(a)+4,Math.abs(a)<1e-9?'0':Math.abs(a)<.01?a.toExponential(0):Number(a.toPrecision(3)),'end')
+  }
+  for(let t of [-16,-12,-8,-4,0,2,6,10,14])parts+=txt(X(t),264,t)
+  for(let t of [0,2])parts+=`<path d="M${X(t)} 28V244" stroke="var(--b)" stroke-dasharray="3 4" opacity=".55"/>`
+  for(let k of shown.slice().reverse()){
+   const path=runs[k].rows.map(r=>X(r[0]).toFixed(2)+','+Y(r[axis]).toFixed(2)).join(' ')
+   parts+=`<polyline points="${path}" stroke="var(--${colors[k]})" stroke-width="${k==='adapted'?3:2.2}" stroke-dasharray="${k==='fed'?'6 4':k==='memory'?'2 3':'none'}" fill="none" stroke-linejoin="round"/>`
+  }
+  const strip=axis===6?1:6,scale=v=>334-38*v
+  parts+=txt(52,287,strip===6?'Induced defense · 0 to 1':'Supply · 0 to 1','start')+txt(744,287,'Same time axis','end')
+  parts+=`<path d="M52 334H744" stroke="var(--grid)"/><path d="M${X(0)} 281V334" stroke="var(--b)" stroke-dasharray="3 4"/>`
+  for(let k of shown.slice().reverse()){
+   const dots=runs[k].rows.map((r,i,list)=>{
+    const x=X(r[0]).toFixed(2),v=scale(r[strip]).toFixed(2)
+    return (strip===1&&i&&list[i-1][strip]!==r[strip]?x+','+scale(list[i-1][strip]).toFixed(2)+' ':'')+x+','+v
+   }).join(' ')
+   parts+=`<polyline points="${dots}" stroke="var(--${colors[k]})" stroke-width="${k==='adapted'?2.7:2}" stroke-dasharray="${k==='fed'?'6 4':k==='memory'?'2 3':'none'}" fill="none"/>`
+  }
+  $('crPlot').innerHTML=`<svg viewBox="0 0 760 345" role="img" aria-label="${axes[axis]} through time, with ${axes[strip]} below. Pulse at zero to two.">${parts}<line id="crLine" y1="28" y2="334" stroke="var(--text)" opacity=".55"/></svg>`
+  $('crPlot').onclick=e=>{
+   const b=$('crPlot').querySelector('svg').getBoundingClientRect()
+   mark=Math.max(-16,Math.min(14,Math.round(((e.clientX-b.left)/b.width*760-52)/692*300-160)/10))
+   $('crMark').value=mark;cursor()
+  }
+  $('crExplain').textContent=axis===4?'Excess damage subtracts each cell’s own unchallenged path. Pulse resistance compares peak excess over t = 0–2. Positive percentages mean less damage.':axis===6?'A delayed defense program builds at an energy cost and fades after refeeding.':axis===2?'Total damage adds oxidants, carbonyls, DNA burden and damaged protein. It includes damage already present at the challenge.':'Select a point to inspect all visible trajectories at the same time. All quantities use model units.'
+  cursor()
+ }
+ function detail(){
+  const r=sample.runs
+  $('crDetails').innerHTML=`<div class="crscroll"><table><thead><tr><th>History</th><th>Pulse input</th><th>Initial damage</th><th>Defense at 0</th><th>Pulse peak¹</th><th>Excess area</th><th>Total area</th><th>90% return²</th></tr></thead><tbody>${names.map(k=>{
+   let v=r[k]
+   return `<tr><td style="color:var(--${colors[k]})">${labels[k]}</td>${[v.dose,v.baseline,v.defense,v.pulsePeak,v.auc,v.total].map(a=>'<td>'+fmt(a,3)+'</td>').join('')}<td>${v.recovery==null?(o.load?'Beyond window':'—'):fmt(v.recovery)}</td></tr>`
+  }).join('')}</tbody></table></div>
+   <p>¹ Maximum extra damage during the two-unit pulse. ² Time from pulse end until excess stays below 10% of its full-window peak through t = 14.</p>
+   <p><b>Matched start</b> gives the preconditioned cell all 15 molecular states of the previously fed cell at t = 0. Only its nutrient signal and defense persist alongside the work counters. <b>Sensing off</b> repeats the restriction history without the nutrient response.</p>`
+  const d=r.adapted,a=r.acute
+  $('crCost').innerHTML=`<div class="crworkkey">${['Growth','Induction','Maintenance','Unused'].map((k,i)=>`<span style="color:var(--${['d','c','a','dim'][i]})">● ${k}</span>`).join('')}</div>`+
+   ['fed','acute','adapted','blocked'].map(k=>{
+    const v=r[k],vals=[v.growth,v.build,v.work,Math.max(0,v.supply-v.work-v.growth-v.build)]
+    return `<div class="crwork"><span>${labels[k]}</span><div>${vals.map((x,i)=>`<i style="width:${100*x/Math.max(...names.map(q=>r[q].supply))}%;background:var(--${['d','c','a','edge'][i]})"></i>`).join('')}</div><small>${fmt(v.supply)} units</small></div>`
+   }).join('')+`<p>Before the pulse, the preconditioned cell spent <b>${fmt(d.preGrowth)}</b> units on growth versus <b>${fmt(a.preGrowth)}</b> in the previously fed cell. It spent <b>${fmt(d.preBuild)}</b> on building defenses. Bars show available work for the entire run. Supply also depends on mitochondrial damage and NAD⁺.</p>`
+ }
+ function stopTolerance(){clearTimeout(td);if(tw)tw.terminate();tw=null}
+ function planTolerance(){
+  const key=JSON.stringify({...o,load:0})
+  if(key===tk&&tw){$('crTolerance').textContent='Estimating threshold…';return}
+  stopTolerance();tk=key;tol=tc.get(key)||null
+  function done(value){
+   if(tk!==key)return
+   stopTolerance();tol=value
+   if(tc.size>=20)tc.delete(tc.keys().next().value)
+   tc.set(key,value)
+   const r=value.results,a=r.acute.level,d=r.adapted.level
+   const gain=a==null||d==null?null:100*(d/a-1)
+   $('crTolerance').innerHTML=`<div class="crtol"><div>${['adapted','acute','fed','blocked'].map(k=>{
+    let v=r[k].level
+    return `<div class="crwork"><span>${labels[k]}</span><div><i style="width:${50*(v??2)}%;background:var(--${colors[k]})"></i></div><small>${v==null?'No crossing':fmt(v,3)}</small></div>`
+   }).join('')}</div><div><strong style="color:var(--${accent(gain)})">${signed(gain)}</strong><span>pulse strength vs ${labels.acute.toLowerCase()}</span></div></div>
+   <p>Each bar shows the first estimated pulse strength where peak excess reaches 1.0 model unit during the pulse. Higher means a larger challenge is needed. The scan varies strength from 0 to 2 independently of the selected pulse. This threshold is illustrative.</p>`
+  }
+  if(tol){done(tol);return}
+  $('crTolerance').textContent='Estimating threshold…'
+  td=setTimeout(()=>{
+   const fallback=()=>{stopTolerance();try{done(R.tolerance(o))}catch(e){$('crTolerance').textContent=e.message}}
+   try{
+    const url=URL.createObjectURL(new Blob([$('netcore').textContent,'\n',$('crcore').textContent,'\nself.onmessage=e=>postMessage(Restriction.tolerance(e.data))'],{type:'text/javascript'}))
+    tw=new Worker(url);URL.revokeObjectURL(url)
+    tw.onmessage=e=>done(e.data);tw.onerror=fallback;tw.postMessage(o)
+   }catch(e){fallback()}
+  },120)
+ }
+ function stopMap(){clearTimeout(delay);if(worker)worker.terminate();worker=null}
+ function planMap(){
+  const key=JSON.stringify({...o,cut:0,leadTime:0})
+  if(mapKey===key&&(cells||worker)){drawMap();if(!cells)$('crMap').textContent='Computing 119 matched comparisons…';return}
+  mapKey=key;stopMap();cells=cache.get(key)||null
+  drawMap()
+  if(cells)return
+  $('crMap').textContent='Computing 119 matched comparisons…'
+  delay=setTimeout(()=>{
+   const done=data=>{
+    if(mapKey!==key)return
+    cells=data;if(cache.size>=12)cache.delete(cache.keys().next().value)
+    cache.set(key,data);stopMap();drawMap()
+   }
+   function fallback(){
+    stopMap()
+    try{done(R.map(o))}catch(e){$('crMap').textContent='Sweep unavailable. '+e.message}
+   }
+   try{
+    const src=[$('netcore').textContent,'\n',$('crcore').textContent,'\nself.onmessage=e=>postMessage(Restriction.map(e.data))']
+    const url=URL.createObjectURL(new Blob(src,{type:'text/javascript'}))
+    worker=new Worker(url);URL.revokeObjectURL(url)
+    worker.onmessage=e=>done(e.data);worker.onerror=fallback;worker.postMessage(o)
+   }catch(e){fallback()}
+  },130)
+ }
+ function drawMap(){
+  $('crCaption').textContent='Columns vary supply reduction before the pulse. Rows vary conditioning time. '+(o.during==null?'The shortage continues through the pulse.':'Pulse and follow-up use '+percent1(1-o.during)+' supply.')+' Values are percentage reductions in '+({pulsePeak:'peak excess during the pulse',peak:'peak excess through t = 14',auc:'positive excess area',total:'total damage area'}[measure])+' relative to '+(by==='fed'?'full supply.':'the same pulse supply without prior conditioning.')
+  if(!cells){$('crBoundary').textContent='';return}
+  const focus=R.durations.slice().sort((a,b)=>Math.abs(a-o.leadTime)-Math.abs(b-o.leadTime))[0]
+  const line=cells.filter(c=>c.leadTime===focus),brackets=[]
+  for(let j=1;j<line.length;j++){
+   const a=line[j-1],b=line[j]
+   if(a[by][measure]*b[by][measure]<0)brackets.push(percent1(a.cut)+'–'+percent1(b.cut))
+  }
+  $('crBoundary').textContent='At '+focus+' conditioning units, '+(brackets.length?'the sign changes between sampled reductions of '+brackets.join(' and ')+'.':'no neighboring samples have opposite signs.')
+  const print=v=>v==null?'—':Math.abs(v)<.05?'0':(v>0?'+':'−')+(Math.abs(v)<10?Math.abs(v).toFixed(1):Math.abs(v).toFixed(0))
+  let html='<div class="crmatrix"><span>Time</span>'+R.cuts.map(c=>'<span>'+percent1(c)+'</span>').join('')
+  for(let t of R.durations.slice().reverse()){
+   html+='<span>'+t+'</span>'
+   for(let c of R.cuts){
+    let gain=cells.find(v=>v.cut===c&&v.leadTime===t)[by][measure],color=accent(gain),weight=3+39*Math.min(1,Math.abs(gain||0)/40)**.7
+    let hint=percent1(c)+' reduction, '+t+' time units, '+signed(gain)
+    html+=`<button type="button" title="${hint}" aria-label="${hint}" aria-pressed="${Math.abs(o.cut-c)<1e-8&&t===o.leadTime}" data-dose="${c}" data-duration="${t}" style="--tint:var(--${color});--strength:${weight}%">${print(gain)}</button>`
+   }
+  }
+  $('crMap').innerHTML=html+'</div>'
+  $('crMap').querySelectorAll('button').forEach(el=>el.onclick=()=>{
+   o.cut=+el.dataset.dose;o.leadTime=+el.dataset.duration;preset=-1
+   layout();window.scrollTo(0,0)
+  })
+ }
+ function exportCSV(){
+  if(!sample)return
+  const text=['arm,'+R.fields.join(',')]
+  for(let k of R.arms)sample.runs[k].rows.forEach(row=>text.push([k,...row].join(',')))
+  download('restriction-trajectories.csv',text.join('\n'),'text/csv')
+ }
+ function exportView(){
+  refresh()
+  const text=JSON.stringify({version:'6.0.0',model:'synthetic nutrient conditioning',...sample,tolerance:tol,sweep:cells,sweepState:cells?'ready':'pending',metric:measure,reference:by})
+  show('Export calorie restriction',`<p>Five challenged histories and their unchallenged controls. All units are synthetic. ${cells?'The 119-cell sweep is included.':'The sweep is computing. Reopen to include it.'} ${tol?'Pulse thresholds included.':'Thresholds pending. Reopen to include them.'}</p><div class="tools"><button id="crJSON">Download JSON</button><button id="crTraces">Trajectories CSV</button><button id="crSweep" ${cells?'':'disabled'}>Sweep CSV</button></div><textarea id="crData" aria-label="Restriction record" readonly></textarea>`)
+  $('crData').value=text;$('crJSON').onclick=()=>download('restriction.json',text);$('crTraces').onclick=exportCSV
+  $('crSweep').onclick=()=>{
+   let lines=['cut,leadTime,reference,pulsePeak_pct,peak_pct,auc_pct,total_pct']
+   for(let v of cells)for(let b of ['fed','acute'])lines.push([v.cut,v.leadTime,b,...['pulsePeak','peak','auc','total'].map(k=>v[b][k])].join(','))
+   download('restriction-sweep.csv',lines.join('\n'),'text/csv')
+  }
+ }
+ function leave(){cancelAnimationFrame(frame);stopMap();stopTolerance()}
+ function open(){layout();window.scrollTo(0,0)}
+ return {open,leave,methods,exportView}
+})()
+
 // The network has its own versioned state. Switching workspaces preserves both experiments.
 ;(()=>{
  const N=BioNet,baseMain=$('simulator'),net=$('net')
@@ -3517,10 +4409,14 @@ const AnalysisUI=(()=>{
   requestAnimationFrame(()=>$('sweeps').scrollIntoView({block:'start'}))
  }
  function go(){
-  let route=location.hash,visible=route.startsWith('#network')
-  const pop=route.startsWith('#cohorts'),iv=route.startsWith('#interventions'),dyn=pop||iv||route.startsWith('#dynamics');active=visible;baseMain.hidden=visible||dyn;net.hidden=!visible;$('dyn').hidden=!dyn;$('dynnav').classList.toggle('on',dyn&&!iv&&!pop);$('popnav').classList.toggle('on',pop);$('intnav').classList.toggle('on',iv)
-  $('lab').classList.toggle('on',!visible&&!dyn);$('network').classList.toggle('on',visible)
+  let route=location.hash||'#restriction',visible=route.startsWith('#network')
+  const restriction=route.startsWith('#restriction')
+  $('cr').hidden=!restriction;$('crnav').classList.toggle('on',restriction)
+  if(!restriction)RestrictionUI.leave()
+  const pop=route.startsWith('#cohorts'),iv=route.startsWith('#interventions'),dyn=pop||iv||route.startsWith('#dynamics');active=visible;baseMain.hidden=visible||dyn||restriction;net.hidden=!visible;$('dyn').hidden=!dyn;$('dynnav').classList.toggle('on',dyn&&!iv&&!pop);$('popnav').classList.toggle('on',pop);$('intnav').classList.toggle('on',iv)
+  $('lab').classList.toggle('on',!visible&&!dyn&&!restriction);$('network').classList.toggle('on',visible)
   pause();stop();$('scene').classList.remove('large')
+  if(restriction){RestrictionUI.open();return}
   if(dyn){AnalysisUI.open(route);return}
   if(visible){
    const key=route.split('/')[2]
@@ -3531,11 +4427,12 @@ const AnalysisUI=(()=>{
    else update()
   }else{render();window.scrollTo(0,0)}
  }
+ $('crnav').onclick=()=>{if(!$('cr').hidden)window.scrollTo(0,0);else location.hash='restriction'}
  $('network').onclick=()=>{if(active)net.scrollIntoView();else location.hash='network'}
- $('lab').onclick=()=>{if(active||!$('dyn').hidden)location.hash='simulator';else original.lab()}
- $('guides').onclick=()=>{if(active||!$('dyn').hidden){location.hash='simulator';go()}original.guides()}
- $('methods').onclick=()=>!$('dyn').hidden?AnalysisUI.methods():active?methodsNet():original.methods()
- $('export').onclick=()=>!$('dyn').hidden?AnalysisUI.exportView():active?exportNet():original.export()
+ $('lab').onclick=()=>{if(active||!$('dyn').hidden||!$('cr').hidden)location.hash='simulator';else original.lab()}
+ $('guides').onclick=()=>{if(active||!$('dyn').hidden||!$('cr').hidden){location.hash='simulator';go()}original.guides()}
+ $('methods').onclick=()=>!$('cr').hidden?RestrictionUI.methods():!$('dyn').hidden?AnalysisUI.methods():active?methodsNet():original.methods()
+ $('export').onclick=()=>!$('cr').hidden?RestrictionUI.exportView():!$('dyn').hidden?AnalysisUI.exportView():active?exportNet():original.export()
  $('theme').onclick=()=>{original.theme();if(active&&runsNet){update();if(grid)heat()}}
  $('modal').addEventListener('show',pause)
  document.addEventListener('click',e=>{if(active&&e.target.closest('#paradox'))pause()},true)

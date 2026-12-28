@@ -55,10 +55,14 @@
   requestAnimationFrame(()=>$('sweeps').scrollIntoView({block:'start'}))
  }
  function go(){
-  let route=location.hash,visible=route.startsWith('#network')
-  const pop=route.startsWith('#cohorts'),iv=route.startsWith('#interventions'),dyn=pop||iv||route.startsWith('#dynamics');active=visible;baseMain.hidden=visible||dyn;net.hidden=!visible;$('dyn').hidden=!dyn;$('dynnav').classList.toggle('on',dyn&&!iv&&!pop);$('popnav').classList.toggle('on',pop);$('intnav').classList.toggle('on',iv)
-  $('lab').classList.toggle('on',!visible&&!dyn);$('network').classList.toggle('on',visible)
+  let route=location.hash||'#restriction',visible=route.startsWith('#network')
+  const restriction=route.startsWith('#restriction')
+  $('cr').hidden=!restriction;$('crnav').classList.toggle('on',restriction)
+  if(!restriction)RestrictionUI.leave()
+  const pop=route.startsWith('#cohorts'),iv=route.startsWith('#interventions'),dyn=pop||iv||route.startsWith('#dynamics');active=visible;baseMain.hidden=visible||dyn||restriction;net.hidden=!visible;$('dyn').hidden=!dyn;$('dynnav').classList.toggle('on',dyn&&!iv&&!pop);$('popnav').classList.toggle('on',pop);$('intnav').classList.toggle('on',iv)
+  $('lab').classList.toggle('on',!visible&&!dyn&&!restriction);$('network').classList.toggle('on',visible)
   pause();stop();$('scene').classList.remove('large')
+  if(restriction){RestrictionUI.open();return}
   if(dyn){AnalysisUI.open(route);return}
   if(visible){
    const key=route.split('/')[2]
@@ -69,11 +73,12 @@
    else update()
   }else{render();window.scrollTo(0,0)}
  }
+ $('crnav').onclick=()=>{if(!$('cr').hidden)window.scrollTo(0,0);else location.hash='restriction'}
  $('network').onclick=()=>{if(active)net.scrollIntoView();else location.hash='network'}
- $('lab').onclick=()=>{if(active||!$('dyn').hidden)location.hash='simulator';else original.lab()}
- $('guides').onclick=()=>{if(active||!$('dyn').hidden){location.hash='simulator';go()}original.guides()}
- $('methods').onclick=()=>!$('dyn').hidden?AnalysisUI.methods():active?methodsNet():original.methods()
- $('export').onclick=()=>!$('dyn').hidden?AnalysisUI.exportView():active?exportNet():original.export()
+ $('lab').onclick=()=>{if(active||!$('dyn').hidden||!$('cr').hidden)location.hash='simulator';else original.lab()}
+ $('guides').onclick=()=>{if(active||!$('dyn').hidden||!$('cr').hidden){location.hash='simulator';go()}original.guides()}
+ $('methods').onclick=()=>!$('cr').hidden?RestrictionUI.methods():!$('dyn').hidden?AnalysisUI.methods():active?methodsNet():original.methods()
+ $('export').onclick=()=>!$('cr').hidden?RestrictionUI.exportView():!$('dyn').hidden?AnalysisUI.exportView():active?exportNet():original.export()
  $('theme').onclick=()=>{original.theme();if(active&&runsNet){update();if(grid)heat()}}
  $('modal').addEventListener('show',pause)
  document.addEventListener('click',e=>{if(active&&e.target.closest('#paradox'))pause()},true)
