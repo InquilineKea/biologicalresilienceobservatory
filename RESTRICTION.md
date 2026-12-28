@@ -2,9 +2,11 @@
 
 **The question is whether an earlier shortage changes the response to an identical later challenge.** In the illustrative oxidant experiment, the previously restricted cell required an 18.1% stronger pulse to reach the same excess damage. At much lower supply, conditioning could reduce the increment caused by the pulse while increasing total damage.
 
-[Open the experiment](dist/index.html#restriction) · [Threshold brackets](benchmarks/restriction/thresholds.csv) · [All comparisons](benchmarks/restriction/comparisons.csv) · [Reversal brackets](benchmarks/restriction/reversals.csv) · [Solver checks](benchmarks/restriction/verification.json)
+[Open the experiment](dist/index.html#restriction/history) · [Threshold brackets](benchmarks/restriction/thresholds.csv) · [All comparisons](benchmarks/restriction/comparisons.csv) · [Reversal brackets](benchmarks/restriction/reversals.csv) · [Solver checks](benchmarks/restriction/verification.json)
 
 ![The nutrient response builds before the challenge and the conditioned cell accumulates less excess damage in the moderate case](dist/restriction.svg)
+
+The [age and reserve dashboard](CALIBRATION.md) uses a separate calibration. Choose **Time courses** to reproduce this version 6 experiment with the original parameters.
 
 ## Run the falsification checks
 

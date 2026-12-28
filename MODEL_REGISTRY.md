@@ -1,4 +1,6 @@
-# Model registry · 6.0.0
+# Model registry · 7.0.0
+
+[Reserve and repair calibration](CALIBRATION.md) adds cofactor ceilings, an age-dependent defense gain and alternative nuclear and mitochondrial BER links. The primary outcome is total post-challenge damage relative to a reserve-matched control. The injury fit, repair assay and stress projections are distinct endpoints.
 
 [Calorie restriction](RESTRICTION.md) extends the proportional molecular model with a fast nutrient response, a slower paid defense and work ledgers. It compares prior and sudden restriction under identical challenges. All kinetics are illustrative.
 

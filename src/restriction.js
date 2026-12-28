@@ -24,34 +24,37 @@ const Restriction=(()=>{
  // 0..14 network, 15 maintenance work, 16 nutrient signal, 17 defense capacity,
  // 18 growth work, 19 induction work, 20 total available supply, 21 incoming insult.
  function derivative(x,d,p,o,r,F,blocked){
-  const signal=x[16],protect=x[17],target=blocked?0:r/(.18+r)
+  const signal=x[16],protect=x[17],target=blocked?0:r/((o.half??.18)+r)
   const gross=1.5*p.mito*(1-r)*(1+.65*x[9])/1.65/(1+1.4*x[0])
   const growth=Math.min(.80*gross,.35*(1-.85*signal*o.trade))
   const required=(1-protect)*signal/o.tau,build=Math.min(required,(gross-growth)/.45)
   const cost=.45*build,available=Math.max(0,gross-growth-cost)
   const z=o.response*protect
   // Supply substrate falls with intake. Defense acts through capacities, never a pulse discount.
-  const b=[.15*z,p.ph*(.55*z-.60*r),0,0,.42*z,.32*z,.68*z,.90*z,1.35*z,0]
+  // Matched-substrate assay scenarios change only the downstream BER capacity.
+  const ber=o.berLog==null?.42*z:Math.expm1(o.berLog*z)
+  const b=[.15*z,p.ph*(.55*z-.60*r),0,0,ber,.32*z,.68*z,.90*z,1.35*z,0]
   C.rate(x,d,p,b,F,available)
   d[16]=(target-signal)/.8
   d[17]=build-protect/8
   d[18]=growth;d[19]=cost;d[20]=gross;d[21]=F[0]+F[1]+F[2]
  }
  function integrator(p,o,blocked){
-  const h=o.dt,[a,b,c,d,m]=Array.from({length:5},()=>new Float64Array(22))
+  const size=o.trackBER?23:22,h=o.dt,[a,b,c,d,m]=Array.from({length:5},()=>new Float64Array(size))
   return (x,r,F)=>{
    derivative(x,a,p,o,r,F,blocked)
-   for(let j=0;j<22;j++)m[j]=x[j]+.5*h*a[j]
+   for(let j=0;j<size;j++)m[j]=x[j]+.5*h*a[j]
    derivative(m,b,p,o,r,F,blocked)
-   for(let j=0;j<22;j++)m[j]=x[j]+.5*h*b[j]
+   for(let j=0;j<size;j++)m[j]=x[j]+.5*h*b[j]
    derivative(m,c,p,o,r,F,blocked)
-   for(let j=0;j<22;j++)m[j]=x[j]+h*c[j]
+   for(let j=0;j<size;j++)m[j]=x[j]+h*c[j]
    derivative(m,d,p,o,r,F,blocked)
-   for(let j=0;j<22;j++){
+   for(let j=0;j<size;j++){
     x[j]+=h*(a[j]+2*b[j]+2*c[j]+d[j])/6
     if(!Number.isFinite(x[j])||x[j]<-1e-9||x[j]>1e4)throw Error('Invalid state '+j)
    }
    if(x[3]+2*x[4]>p.pool+1e-9||[5,9,13,16,17].some(j=>x[j]>1.000000001))throw Error('Invalid pool')
+   if(x[5]>(p.phCap??1)+1e-9||x[9]>(p.nadCap??1)+1e-9)throw Error('Cofactor ceiling exceeded')
    if(x[15]+x[18]+x[19]>x[20]+1e-8)throw Error('Work exceeds supply')
   }
  }
@@ -140,5 +143,5 @@ const Restriction=(()=>{
   }
   return {target,results}
  }
- return {tolerance,cuts,durations,map,defaults,settings,base,simulate,compare,derivative,effect,damage,names,labels,arms,fields,pulses,lead,end,width}
+ return {tolerance,cuts,durations,map,defaults,settings,base,simulate,compare,derivative,integrator,effect,damage,names,labels,arms,fields,pulses,lead,end,width}
 })()

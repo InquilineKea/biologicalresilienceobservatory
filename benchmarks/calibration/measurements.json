@@ -1,0 +1,240 @@
+{
+  "mouse": {
+    "source": "Robertson et al. J Nutr (2015), experiment 1, Fig. 1B,F",
+    "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4516761/",
+    "figure": "https://ars.els-cdn.com/content/image/1-s2.0-S0022316622088149-gr1_lrg.jpg",
+    "sha256": "fe3b48aec64a3550073a8df076343bd3004a159f9a5d37c6a41f276e9b115ea9",
+    "days": 7,
+    "endpoint": "Serum urea AUC through day 3, % of control, mean and SEM. Group sizes 8 to 13. Refeeding.",
+    "digitization": "552 x 1041 px, origin upper left. Normalize by control bar height. Tick 0 and tick 100 at y 995.5 and 884.5. Approximate line centers. Assume 1 px independent annotation SD for mean heights.",
+    "zero": 995.5,
+    "cuts": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "x": [
+      89.5,
+      123,
+      157,
+      190.5,
+      224.5,
+      258
+    ],
+    "y": [
+      884.5,
+      911.5,
+      924,
+      934.5,
+      927,
+      937
+    ],
+    "cap": [
+      875.5,
+      901,
+      915,
+      916,
+      918,
+      929
+    ]
+  },
+  "rat18": {
+    "source": "Andrianova et al. Cells (2018), Results and Fig. 1A-C",
+    "article": "https://www.mdpi.com/2073-4409/7/10/178",
+    "figure": "https://mdpi-res.com/cells/cells-07-00178/article_deploy/html/images/cells-07-00178-g001.png",
+    "sha256": "46dca2d3aeef19b2aa894ea7b07c3c6ee8cd57fb954e64bd5e30c3dab3523cd8",
+    "endpoint": "Blood urea nitrogen at 48 h in mM, mean and SEM, over 6 per injured group. Refeeding.",
+    "notes": "4 weeks. Panel A labels reverse the young doses relative to Results. Use neither for fitting. Panel C control SEM appears smaller than in text. Use text in primary fit. Old restricted bar digitized at x 3168, y 525.5, cap y 460.5, 0 and 80 ticks y 972 and 210.5, 3308 x 2435 image."
+  },
+  "rat20": {
+    "source": "Andrianova et al. Aging (2020), Results and Fig. 2B",
+    "article": "https://www.aging-us.com/article/103960/text",
+    "figure": "https://cdn.aging-us.com/article/103960/figure/f2/large.png",
+    "sha256": "5f36cc23c8e333ef0ff811e310f75675ab80067ec52cd84965f20bd4f8adf8f6",
+    "endpoint": "Blood urea nitrogen at 48 h in mM, mean and SEM. Young AL n=5, all other groups n=6. Post-injury intake assumed restored.",
+    "notes": "4 weeks young, 8 weeks old. Old controls and restricted means digitized at x 871 and 939, y 110 and 124, upper caps at 99 and 107.5, 0 and 90 ticks y 279 and 51.5, 1020 x 953 image. Same research group as 2018."
+  },
+  "rats": [
+    [
+      "study",
+      "stratum",
+      "months",
+      "days",
+      "cut",
+      "control",
+      "control_sem",
+      "treated",
+      "treated_sem",
+      "role",
+      "record"
+    ],
+    [
+      "rat18",
+      "young",
+      "3-4",
+      28,
+      0.25,
+      55.1,
+      5.4,
+      33.6,
+      3.8,
+      "disputed",
+      "text"
+    ],
+    [
+      "rat18",
+      "young",
+      "3-4",
+      28,
+      0.35,
+      55.1,
+      5.4,
+      18.6,
+      2.4,
+      "disputed",
+      "text"
+    ],
+    [
+      "rat18",
+      "young",
+      "3-4",
+      28,
+      0.25,
+      55.1,
+      5.4,
+      18.6,
+      2.4,
+      "disputed",
+      "figure labels"
+    ],
+    [
+      "rat18",
+      "young",
+      "3-4",
+      28,
+      0.35,
+      55.1,
+      5.4,
+      33.6,
+      3.8,
+      "disputed",
+      "figure labels"
+    ],
+    [
+      "rat18",
+      "adult",
+      "12",
+      28,
+      0.35,
+      71.3,
+      3.6,
+      53.2,
+      6.7,
+      "age fit",
+      "text"
+    ],
+    [
+      "rat18",
+      "old",
+      "20-23",
+      28,
+      0.35,
+      59.4,
+      6.9,
+      46.9,
+      6.8,
+      "age fit",
+      "control text, treated figure"
+    ],
+    [
+      "rat20",
+      "young",
+      "3-4",
+      28,
+      0.35,
+      56.9,
+      2.6,
+      27,
+      4.2,
+      "transfer",
+      "text"
+    ],
+    [
+      "rat20",
+      "old",
+      "21-24",
+      56,
+      0.35,
+      66.9,
+      4.4,
+      61.3,
+      6.5,
+      "transfer",
+      "figure"
+    ]
+  ],
+  "resources": {
+    "nad": {
+      "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8678178/",
+      "figure": "https://ars.els-cdn.com/content/image/1-s2.0-S2405471221003380-mmc1.pdf",
+      "sha256": "44abcb425aa0da7073cae00482507ba4d605abb0da65f0f7258bed532090ec9f",
+      "note": "McReynolds et al. Cell Systems (2021) Fig S1B, PDF page 2. Kidney NAD+ in 3 vs 25 month mice. Rendered height 2100, y-zero 728.5, y-1000 535, young 629, old 658. Old/young ~0.71 rounded to 0.70 for a pool ceiling proxy. No assumed salvage decline. Fig 1E has no significant kidney NADPH loss."
+    },
+    "mito": {
+      "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3759985/",
+      "note": "Rat renal mitochondria at 6 vs 24 months. Table 2, high ADP, glutamate + malate, nmol O/min/mg, n=8 per group. Proxy for maximum available work, not spare capacity measured in vivo.",
+      "young": 215,
+      "old": 187.5
+    },
+    "scenarios": {
+      "young": [
+        1,
+        1,
+        1
+      ],
+      "adult": [
+        0.85,
+        1,
+        0.936046511627907
+      ],
+      "old": [
+        0.7,
+        1,
+        0.872093023255814
+      ],
+      "oldLow": [
+        0.7,
+        0.7,
+        0.872093023255814
+      ],
+      "nad": [
+        0.7,
+        1,
+        1
+      ],
+      "ph": [
+        1,
+        0.7,
+        1
+      ],
+      "mito": [
+        1,
+        1,
+        0.872093023255814
+      ],
+      "triple": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "order": [
+      "NAD+ pool ceiling",
+      "NADPH pool ceiling",
+      "mitochondrial work scale"
+    ]
+  }
+}

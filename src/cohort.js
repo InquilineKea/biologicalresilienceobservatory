@@ -77,9 +77,11 @@ const Cohort=(()=>{
   const free=p.pool-l-2*q,ind=p.gain*f
   const fix=.19*H(m)*(1+ind)*p.repair,gpx=.66*p.gpx*H(o)*H(free,.28)**2*(1+b[8])
   const bind=.94*p.capture*H(z,.32)*H(free,.2)*(1+b[5]),release=.73*p.release*H(l,.24)*(1+b[6])
-  const gr=.75*p.gr*H(q,.18)*H(h)*(1+ind)*(1+b[7]),ph=.5*(1-h)*(1+ind)*(p.ph+b[1])
+  // Optional pool ceilings change the amount available at saturation. The
+  // maximal renewal rates remain distinct from the cofactor pools.
+  const gr=.75*p.gr*H(q,.18)*H(h)*(1+ind)*(1+b[7]),ph=.5*(1-h/(p.phCap??1))*(1+ind)*(p.ph+b[1])
   const ogg=.62*p.ogg*H(a,.35)*(1+b[3]),ber=.53*p.finish*H(r,.28)*(.35+.9*H(y))*(1+b[4])
-  const par=.52*p.parp*H(n,.22)*(H(r,.24)+.28*H(ogg))*(1+b[9]),salv=.52*(p.salvage+b[0])*(1-n)*(1+ind*.5)
+  const par=.52*p.parp*H(n,.22)*(H(r,.24)+.28*H(ogg))*(1+b[9]),salv=.52*(p.salvage+b[0])*(1-n/(p.nadCap??1))*(1+ind*.5)
   const refold=.34*H(u)*(1+ind),delivery=.36*H(A),resolve=.4*H(i),adapt=.52*H(o+z+u,.35)*(1-f)/p.tau,degrade=.39*H(c)
   const need=.9*fix+.09*gpx+.08*bind+.05*release+.22*gr+.24*ph+.14*ogg+.52*ber+.08*par+.44*salv+.48*refold+.34*delivery+.33*resolve+.25*adapt+.45*degrade
   const grant=Math.min(need,limit,1.5*(p.mito+b[2])*(1+.65*n)/1.65/(1+1.4*m)),s=grant/need
@@ -93,6 +95,7 @@ const Cohort=(()=>{
   d[10]=.025+ad+.07*H(o)-s*refold-send;d[11]=send-s*delivery
   d[12]=.012+.38*H(r+u,.35)+.15*H(c,.35)-s*resolve-.06*i
   d[13]=s*adapt-.24*f;d[14]=s*(delivery-degrade);d[15]=grant
+  if(d.length===23)d[22]=s*ber
  }
  function domain(x,p){
   if(x[3]+2*x[4]>p.pool+1e-9||x[5]>1.00000001||x[9]>1.00000001||x[13]>1.00000001)throw Error('Pool violation')

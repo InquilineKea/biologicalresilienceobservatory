@@ -1,0 +1,15 @@
+{
+  "source": "Stuart et al. (2004), FASEB Journal, doi:10.1096/fj.03-0890fje",
+  "article": "https://doi.org/10.1096/fj.03-0890fje",
+  "crosscheck": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2526234/",
+  "species": "C57BL/6 mouse",
+  "organ": "kidney",
+  "assay": "Uracil-initiated BER repair synthesis in isolated extracts, chronic 60% intake versus 100% pair-fed control",
+  "cut": 0.4,
+  "fold": {
+    "nuclear": 1.42,
+    "mitochondrial": 0.7
+  },
+  "heldLiver": 1.26,
+  "notes": "Approximate Results text, Figs 5 and 2. Nuclear kidney P<0.05, liver nonsignificant. Approximate mitochondrial decrease refers to kidney and brain. No error bars imputed. Use long-run response, no exact conversion of months to model time."
+}

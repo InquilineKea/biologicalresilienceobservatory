@@ -27,7 +27,7 @@ const RestrictionUI=(()=>{
  function layout(){
   main.innerHTML=`<section class="intro"><div><div class="kicker">Stress resistance <i></i> Synthetic cell model</div>
   <h1>Calorie restriction</h1><p>Does prior restriction help a cell withstand the same challenge on less fuel?</p></div>
-  <div class="tools"><button id="crInfo">${icon('info',16)} How it works</button><button id="crReset">${icon('reset',16)} Reset</button></div></section>
+  <div class="tools"><button id="crAge">Age &amp; data</button><button id="crInfo">${icon('info',16)} How it works</button><button id="crReset">${icon('reset',16)} Reset</button></div></section>
   <div class="crpresets">${scenarios.map(([title],i)=>`<button data-case="${i}" aria-pressed="${i===preset}">${title}</button>`).join('')}</div>
   <div class="crgrid"><aside class="crbox crinputs">
   <h2>${icon('tune')} Nutrient history</h2>
@@ -58,6 +58,7 @@ const RestrictionUI=(()=>{
   <section class="crbox crwide"><div class="row"><h2>Separate resistance from recovery</h2><button id="crCsv">${icon('download',16)} Trajectories CSV</button></div><div id="crDetails"></div></section>
   <section class="crbox crwide"><h2>What did defense cost?</h2><div id="crCost"></div></section>
   <div class="crfoot">Dimensionless model · t = −16 to 14 · uncalibrated hypotheses · supply fractions are simulation settings. <a href="#cohorts/trial">Compare adaptive maintenance policies →</a></div>`
+  $('crAge').onclick=()=>location.hash='restriction'
   $('crInfo').onclick=methods;$('crReset').onclick=()=>use(0)
   main.querySelectorAll('[data-case]').forEach(el=>el.onclick=()=>use(+el.dataset.case))
   main.querySelectorAll('[data-cr]').forEach(el=>{

@@ -1,0 +1,100 @@
+# Calorie restriction, DNA repair and the cost of sustaining a defense
+
+[Open the offline study](dist/index.html#restriction) · [Assay inputs](benchmarks/calibration/repair-input.json) · [Injury and reserve measurements](benchmarks/calibration/measurements.json) · [All crossings](benchmarks/calibration/repair-crossings.csv) · [Repair and damage](benchmarks/calibration/repair-effects.csv)
+
+**A cell can have more repair capacity and still accumulate more damage.** At 35% sustained energy reduction, the older profile with a weaker induced response starts the challenge with 6.6% more nuclear base excision repair (BER) capacity. It completes 42.4% less BER over the following 14 model units and accumulates 24.7% more damage than its full-supply control. Restoring supply when stress starts changes the result to 4.0% more completed BER and 11.9% less damage. These are predictions of the model.
+
+![Upper limits of protection and damage at 35% under two alternative repair models](dist/calibration.svg)
+
+## What the experiments measured
+
+[Stuart et al. (2004), Figures 5 and 2](https://doi.org/10.1096/fj.03-0890fje) measured uracil-initiated BER synthesis in extracts from C57BL/6 mice after chronic restriction to 60% of control intake. In kidney, nuclear activity increased by approximately 42% (P < 0.05). The authors describe roughly 30% lower mitochondrial repair in kidney and brain. We use the latter as an approximate alternative scenario. These measurements capture activity with supplied substrate. They cannot tell us how many lesions a living cell actually clears. [A review of the compartment differences](https://pmc.ncbi.nlm.nih.gov/articles/PMC2526234/) provides additional context.
+
+The simulator has **one** DNA compartment. The default nuclear and alternate mitochondrial settings each apply a different assay to the same downstream BER step. Adding their effects together would require separate lesion pools and data on their relative contributions. The nuclear kidney estimate also exceeds the reported liver nuclear change of about 26% by 16 percentage points. The liver result was nonsignificant. We do not assume a universal repair benefit or infer specific increases in OGG1 or PARP1.
+
+### How the assay affects the network
+
+First we fit the strength of the induced defense program to injury outcomes as described below. Then we hold those gains fixed and set a separate coefficient for each repair assay.
+
+* At restriction fraction `r`, the nutrient signal approaches `S = r / (0.18 + r)`. With sufficient funding, defense capacity follows `dD/dt = (1 − D) S / 4 − D / 8`. Thus `D* = 2 S / (1 + 2 S)`, approximately 0.580 at 40%.
+* For each measured fold change `F`, set `b = ln(F) / (2.06 D*)`. Capacity relative to full supply is `exp(b g D)`, with current defense gain `g`. The two coefficients are +0.294 and −0.299. The original kidney injury fit alone uses `1 + 0.42 g D`. A 56-unit reference simulation reproduces 1.420 and 0.700 within 0.00002.
+* A work ledger charges for growth, building defense and molecular maintenance. We integrate the funded BER completion rate after challenge onset. Fewer completed repairs can arise from fewer substrates, insufficient work, or both. Comparing this count alone cannot establish loss of resistance.
+
+The single long-term dose determines one coefficient per assay by construction. The log-linear shape, seven-unit onset trajectory and coupling to the age-dependent gain are assumptions. The assay supplies no direct age-specific dose curve. We impute no errors for these approximate folds. [Computed assay checks and errors](benchmarks/calibration/repair-results.json)
+
+## Where the protective window ends
+
+Each pair starts at the same reserves and receives the same external pulse. Seven conditioning units precede two units of exposure. The primary outcome integrates the sum of oxidants, free carbonyls, oxidized DNA, DNA repair intermediates and damaged protein over 14 units from onset. Protection means a positive value of `100 × (1 − restricted burden / full-supply burden)`. Its upper limit is the crossing back through zero. This score counts damage already present at onset and excludes the area before onset. Peak excess and pulse-attributable area use separate unstressed controls and answer different questions.
+
+| Scenario during sustained oxidant stress | Nuclear upper limit | Mitochondrial upper limit | Nuclear capacity at 35% | Nuclear total burden at 35% |
+|---|---:|---:|---:|---:|
+| Young reference | 42.3% | 36.9% | 1.332× | 67.8% lower |
+| NAD⁺ ceiling at 70% alone | 35.6% | 29.9% | 1.332× | 16.0% lower |
+| NADPH ceiling at 70% alone | 41.9% | 36.5% | 1.332× | 67.4% lower |
+| Mitochondrial work at 87.2% alone | 38.7% | 32.2% | 1.332× | 20.1% lower |
+| Older reserves, young gain | 36.0% | 33.9% | 1.332× | 11.4% lower |
+| Intermediate reserves and gain | 26.0% | 21.2% | 1.145× | 48.8% higher |
+| Older reserves and weaker gain | 23.3% | 20.5% | 1.066× | 24.7% higher |
+| Older, weaker gain and NADPH at 70% | 23.1% | 20.3% | 1.066× | 25.0% higher |
+| All three reserves at 70%, young gain | 16.2% | 15.6% | 1.332× | 85.0% higher |
+
+**Where the choice of assay matters most.** At 35% reduction with older reserves and young gain, the nuclear scenario predicts 11.4% less damage. The mitochondrial scenario predicts 5.1% more. Even a conclusion about the direction of protection can depend on which DNA compartment represents the cell.
+
+**Challenge and recovery matter.** The nuclear limits for young, older reserves alone and older with weaker gain are 38.3%, 36.2% and 26.0% under combined oxidant, carbonyl and DNA stress. Restoring full supply at oxidant onset gives 50.9%, 36.8% and 35.3%. The size of the effect at a particular dose can vary even when two windows end close together. Each profile has a different baseline. A more fragile control can make relative improvement look larger.
+
+### What age means in this model
+
+* [McReynolds et al., Figure S1B](https://pmc.ncbi.nlm.nih.gov/articles/PMC8678178/) gives an estimated old-to-young mouse kidney NAD⁺ ratio near 0.71 (25 vs 3 months). We use 0.70 for the pool ceiling. Figure 1E supplies no significant kidney NADPH loss. Keeping NADPH at 100% is the primary assumption. Lowering it to 70% is a sensitivity test.
+* [Rat renal mitochondrial respiration, Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC3759985/) gives 187.5 vs 215 at high ADP with glutamate and malate (24 vs 6 months). Their ratio, 0.872, approximates maximum work. The experiment did not measure in vivo spare capacity.
+* The older scenario combines these separate rodent studies. The intermediate case uses arithmetic midpoints for reserves. Salvage and NADPH renewal stay fixed unless changed explicitly. The slider for each pool controls its ceiling, independent of its renewal rate. The [three-dimensional grid](benchmarks/calibration/reserve-cube.csv) holds gain at 2.06 and uses the injury fit alone.
+
+The weak NADPH sensitivity here applies to this particular glutathione cycle, work allocation and range. It gives no general biological ranking of cofactors. No profile represents a human age or a recommended dietary intake.
+
+## How we fitted the induced response
+
+### Dose response in mice
+
+[Robertson et al. (2015), Figure 1B and 1F](https://pmc.ncbi.nlm.nih.gov/articles/PMC4516761/) tested seven days of restriction before renal ischemia and reperfusion, followed by refeeding. We digitized serum urea area through day 3 relative to the control (8–13 animals per group). We use published group summaries throughout. The [measurement record](benchmarks/calibration/measurements.json) contains source URLs, image hashes, bar and error cap coordinates and scale assumptions.
+
+| Energy reduction | Observed urea area, % of control | Fitted proxy, % of control | Omitted-dose prediction |
+|---:|---:|---:|---:|
+| 0% | 100.0 | 100.0 | Reference |
+| 10% | 75.7 | 65.1 | 65.1 |
+| 20% | 64.4 | 57.4 | 57.1 |
+| 30% | 55.0 | 54.0 | 54.0 |
+| 40% | 61.7 | 52.2 | 51.3 |
+| 50% | 52.7 | 57.3 | 75.6 |
+
+The simulated proxy integrates daily damage at times 0, 1, 2 and 3 by the trapezoid rule, relative to the matching unrestricted control. A fixed oxidant input of 0.75 × 0.85 for two time units represents the challenge. The model contains no kidney clearance or urea metabolism. Treating one model unit as one day for this comparison is an assumption.
+
+We searched gains from 0 to 4 at 0.02 spacing. Generalized least squares on log ratios uses independent arm variances estimated as `(SEM_pixels² + 1) / height_pixels²` with a shared control variance in every covariance entry. The extra pixel represents annotation uncertainty. The preferred gain is **2.06**. Across the five treated groups the root mean squared error fell from 22.7 to 7.4 percentage points. Omitting each dose in turn raises it to 12.6 points. The 50% omission misses by 22.8 points. The model also misses the observed rebound at 40%. The high-dose shape is poorly constrained. Substituting half or two model units per day gives gains of 3.68 and 1.56. [Per-dose results](benchmarks/calibration/mouse.csv) · [Sensitivity fits](benchmarks/calibration/fit.json)
+
+### Age fit and held-out study in rats
+
+[Andrianova et al. (2018), Figure 1](https://www.mdpi.com/2073-4409/7/10/178) measured blood urea nitrogen (BUN) 48 hours after injury. For 35% restriction over four weeks, we used the 12-month and 20–23-month contrasts. A single older gain fits log ratios of damage at time 2 to BUN ratios, weighted by uncertainty from both arms. We interpolate model log ratios and search at 0.01 resolution. The fitted older gain is **0.46**, with an intermediate gain of **0.973** from the geometric mean of 2.06 and 0.46. These effective gains can absorb differences in animal species, injury or experimental design.
+
+The young 2018 dose labels conflict. The Results give 33.6 mM at 25% and 18.6 mM at 35% against 55.1 mM in controls. Figure 1A switches the doses. Both readings are recorded and excluded from fitting and scoring. We use the text for the older control SEM. Using its shorter plotted error bar moves the gain to 0.49.
+
+The [2020 study, Figure 2B](https://www.aging-us.com/article/103960/text) was held out of both fits. We assumed full supply after injury. This study used four weeks of restriction for young rats and eight weeks for old rats, complicating age comparisons. The research group overlaps with the 2018 study.
+
+| Study and use | Age in months | Control → restricted BUN, mM | Observed reduction | Reserves alone | With fitted response |
+|---|---|---:|---:|---:|---:|
+| 2018 fit | 12 | 71.3 → 53.2 | 25.4% | 47.3% | 27.8% |
+| 2018 fit | 20–23 | 59.4 → ≈46.9 | 21.0% | 47.6% | 16.0% |
+| 2020 held out | 3–4 | 56.9 → 27.0 | 52.5% | 47.3% | 47.3% |
+| 2020 held out | 21–24 | ≈66.9 → ≈61.3 | 8.4% | 47.6% | 16.0% |
+
+The old-group differences did not establish significant protection. On the **two** held-out contrasts, the injury model's error fell from 28.0 to 6.6 percentage points when the gain could decline with age. Thus the specified reserve changes alone left too much protection in the old group. This sparse check cannot identify why responsiveness weakened. [All contrasts and SEMs](benchmarks/calibration/rat-comparison.csv)
+
+We then applied each BER link without refitting either gain. The nuclear version gives 7.4 points of mouse error and 6.5 on the held-out rats. The mitochondrial alternative gives 12.2 and 8.0. Matching either repair assay is an in-sample constraint. Neither kidney injury series measures DNA repair.
+
+## Uncertainty and reproducibility
+
+Two thousand normal draws of the aggregate log contrasts use seed 37015, one shared mouse control per draw and refitting of both gains. Under the **injury fit alone**, central 95% ranges for the sustained oxidant window are 38.5–45.8% (young), 35.2–36.5% (older reserves) and 16.5–34.8% (older with weaker response). These ranges cover gain sampling uncertainty only. They exclude uncertainty in the assay links, scoring weights, interventions, reserves and species transfer. [Draws](benchmarks/calibration/parameter-draws.csv) · [Window ranges](benchmarks/calibration/uncertainty.json)
+
+Run `bash tests/calibration.sh` in a working copy on macOS. The pipeline uses the system JavaScript interpreter, Python standard library and gzip. It starts with the two measurement records, regenerates the fits, sweeps, diagnostics, graphic and standalone HTML. No downloads are needed. Running `python3 -IS build.py` alone reuses the archived outputs.
+
+* [Injury checks](benchmarks/calibration/verification.json) cover 340 scans of 29 points, including 128 reserve combinations and 100 sensitivity scans. An [independent midpoint implementation](python-reference/calibration.py) replays 36 original-model trajectories. The gain draws add 494 distinct searches.
+* [Repair checks](tests/repair-report.py) compare three versions across nine profiles, two feeding schedules and four challenges, for 216 scans of 29 points. This includes 72 repeated injury-model curves. We locate sign changes on a 0–70% grid spaced by 2.5 points and refine each bracket with eight bisections. Halving the RK4 time step from 0.05 to 0.025 moves these limits by at most 0.010 percentage points. Grid searches can miss narrower intervals. Numerical precision does not measure biological uncertainty.
+* The first diagnostic assumed every run completed some repair. In **180 of 6,264** grid records, no work remained for maintenance after onset. These records all involve sustained reductions of at least 55% and worse total damage. We retained them and now verify that zero completion coincides with vanishing funded work. The priority given to growth and induction is a modeling choice.
+* In the [data directory](benchmarks/calibration), stress codes 0–3 denote oxidants, carbonyls, DNA lesions and all three together. The compressed repair records include raw burdens, controls, funded work, capacity, completed BER, pulse dose and signed brackets. The CSV column `pct_total_saved` is positive when damage falls. Each `cut` is a fraction and `total_limit_pct` is in percent.

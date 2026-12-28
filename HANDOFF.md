@@ -1,6 +1,10 @@
-# Handoff · v6.0.0
+# Handoff · v7.0.0
 
-The initial view and #restriction open [the matched deprivation experiment](RESTRICTION.md). The original landing view is at #simulator. The v5 network and trial policies remain available. Use `bash tests/restriction.sh` on a working copy. Keep the acute-shortage comparator and separate quiet control for each history, and report both pulse excess and raw burden. The model assumes a benefit from induced defense capacity and charges a cost for it. Its switching points depend on these assumptions.
+The initial view and `#restriction` open the [calibrated reserve study](CALIBRATION.md). The nuclear assay is selected by default. Keep the injury fit, extract assays and modeled windows separate in interpretation and in exports. Regenerate with `bash tests/calibration.sh`. The study reads local data and uses system tools only. Keep the unresolved 2018 labels excluded unless corrected source data become available.
+
+## Previous release · v6.0.0
+
+The **Time courses** button and `#restriction/history` open [the matched deprivation experiment](RESTRICTION.md). The original landing view is at #simulator. The v5 network and trial policies remain available. Use `bash tests/restriction.sh` on a working copy. Keep the acute-shortage comparator and separate quiet control for each history, and report both pulse excess and raw burden. The model assumes a benefit from induced defense capacity and charges a cost for it. Its switching points depend on these assumptions.
 
 ## Previous release · v5.0.0
 

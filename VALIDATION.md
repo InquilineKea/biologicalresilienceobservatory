@@ -1,5 +1,9 @@
 # Validation
 
+## Restriction, repair and reserve · 7.0.0
+
+[Calibration methods](CALIBRATION.md) distinguish fitting, dose omission, cross-study transfer and model projections. The [injury fit checks](benchmarks/calibration/verification.json) include 59 JavaScript checks, 340 scans and 112 refined crossings. The [independent Python replay](benchmarks/calibration/independent.json) checks 36 cases of the original injury model. The [assay checks](benchmarks/calibration/repair-results.json) compare long-run repair with both targets, repeat 72 original curves and check both integration steps in 216 scans. An exact zero in post-pulse BER is accepted only during sustained restriction with vanishing funded maintenance and worse damage. The [raw brackets](benchmarks/calibration/repair-crossings.csv) preserve both step sizes. Rebuild via `bash tests/calibration.sh` on macOS.
+
 ## Nutrient history · 6.0.0
 
 The [conditioning tests](tests/restriction-check.js) perform 36 checks. They cover equal delivered pulse, identical primary post-onset supply, zero dose, zero duration, sensor ablation, a matched molecular start, energy accounting, and agreement with the original molecular network. The [full report](benchmarks/restriction/verification.json) records 1,016 comparisons and zero failures. Peak-resistance changes were under 0.002 percentage points over 24 comparison settings when refining the step from 0.05 to 0.0125. The [Python midpoint replay](benchmarks/restriction/independent.json) agreed on 40 trajectories to within 0.000003 units on pulse peaks and 0.0002 on integrated outcomes. The threshold search changed by at most 0.000031 in pulse multiplier when the step was halved. All 22 coarse sign changes were bracketed at two finer steps.

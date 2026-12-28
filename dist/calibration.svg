@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 506" width="1080" height="506" role="img" aria-labelledby="title description">
+<title id="title">When does energy restriction stop reducing damage?</title>
+<desc id="description">The upper limit contracts with lower reserves and a weaker stress response. At 35 percent reduction, the two repair models disagree on the sign in the older reserves profile.</desc>
+<rect width="1080" height="506" rx="16" fill="#f4f8fa"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="34" y="36" text-anchor="start" fill="#516777" font-size="14" font-weight="700">MODEL PROJECTION    /    CONTINUED RESTRICTION    /    OXIDANT PULSE</text>
+<text x="34" y="77" text-anchor="start" fill="#152e40" font-size="32" font-weight="700">When does restriction stop reducing damage?</text>
+<line x1="36" y1="109" x2="60" y2="109" stroke="#007b69" stroke-width="6" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="73" y="115" text-anchor="start" fill="#007b69" font-size="17" font-weight="600">Nuclear assay</text>
+<line x1="223" y1="109" x2="247" y2="109" stroke="#265cab" stroke-width="6" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="260" y="115" text-anchor="start" fill="#265cab" font-size="17" font-weight="600">Mitochondrial assay</text>
+<text x="831" y="115" text-anchor="start" fill="#516777" font-size="16" font-weight="500">Damage relative to control</text>
+<line x1="34" y1="135" x2="1046" y2="135" stroke="#c3d2db" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="34" y="166" text-anchor="start" fill="#152e40" font-size="17" font-weight="600">Reserve profile</text>
+<text x="326" y="166" text-anchor="start" fill="#152e40" font-size="17" font-weight="600">Upper limit of protection</text>
+<text x="1046" y="166" text-anchor="end" fill="#152e40" font-size="17" font-weight="600">At 35% restriction</text>
+<line x1="326.0" y1="189" x2="326.0" y2="398" stroke="#d9e3e9" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="326.0" y="421" text-anchor="middle" fill="#516777" font-size="15" font-weight="400">0%</text>
+<line x1="418.0" y1="189" x2="418.0" y2="398" stroke="#d9e3e9" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="418.0" y="421" text-anchor="middle" fill="#516777" font-size="15" font-weight="400">10%</text>
+<line x1="510.0" y1="189" x2="510.0" y2="398" stroke="#d9e3e9" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="510.0" y="421" text-anchor="middle" fill="#516777" font-size="15" font-weight="400">20%</text>
+<line x1="602.0" y1="189" x2="602.0" y2="398" stroke="#d9e3e9" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="602.0" y="421" text-anchor="middle" fill="#516777" font-size="15" font-weight="400">30%</text>
+<line x1="694.0" y1="189" x2="694.0" y2="398" stroke="#d9e3e9" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="694.0" y="421" text-anchor="middle" fill="#516777" font-size="15" font-weight="400">40%</text>
+<line x1="786.0" y1="189" x2="786.0" y2="398" stroke="#d9e3e9" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="786.0" y="421" text-anchor="middle" fill="#516777" font-size="15" font-weight="400">50%</text>
+<line x1="648.0" y1="184" x2="648.0" y2="400" stroke="#8398a6" stroke-width="1.6" stroke-dasharray="4 5" stroke-linecap="round"/>
+<text x="34" y="213" text-anchor="start" fill="#152e40" font-size="19" font-weight="600">Young reference</text>
+<text x="34" y="236" text-anchor="start" fill="#516777" font-size="16" font-weight="400">Full reserves</text>
+<line x1="326.0" y1="208" x2="715.517578125" y2="208" stroke="#007b69" stroke-width="8" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="727.517578125" y="214" text-anchor="start" fill="#007b69" font-size="17" font-weight="600">42.3%</text>
+<text x="1046" y="214" text-anchor="end" fill="#007b69" font-size="18" font-weight="600">67.8% lower</text>
+<line x1="326.0" y1="231" x2="665.833984375" y2="231" stroke="#265cab" stroke-width="8" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="677.833984375" y="237" text-anchor="start" fill="#265cab" font-size="17" font-weight="600">36.9%</text>
+<text x="1046" y="237" text-anchor="end" fill="#007b69" font-size="18" font-weight="600">47.3% lower</text>
+<text x="34" y="287" text-anchor="start" fill="#152e40" font-size="19" font-weight="600">Older reserves</text>
+<text x="34" y="310" text-anchor="start" fill="#516777" font-size="16" font-weight="400">Lower NAD⁺ and work</text>
+<line x1="326.0" y1="282" x2="657.298828125" y2="282" stroke="#007b69" stroke-width="8" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="669.298828125" y="288" text-anchor="start" fill="#007b69" font-size="17" font-weight="600">36.0%</text>
+<text x="1046" y="288" text-anchor="end" fill="#007b69" font-size="18" font-weight="600">11.4% lower</text>
+<line x1="326.0" y1="305" x2="637.802734375" y2="305" stroke="#265cab" stroke-width="8" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="649.802734375" y="311" text-anchor="start" fill="#265cab" font-size="17" font-weight="600">33.9%</text>
+<text x="1046" y="311" text-anchor="end" fill="#af431f" font-size="18" font-weight="600">5.1% higher</text>
+<text x="34" y="361" text-anchor="start" fill="#152e40" font-size="19" font-weight="600">Older + weaker response</text>
+<text x="34" y="384" text-anchor="start" fill="#516777" font-size="16" font-weight="400">Same reserves, lower gain</text>
+<line x1="326.0" y1="356" x2="540.412109375" y2="356" stroke="#007b69" stroke-width="8" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="552.412109375" y="362" text-anchor="start" fill="#007b69" font-size="17" font-weight="600">23.3%</text>
+<text x="1046" y="362" text-anchor="end" fill="#af431f" font-size="18" font-weight="600">24.7% higher</text>
+<line x1="326.0" y1="379" x2="514.357421875" y2="379" stroke="#265cab" stroke-width="8" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="526.357421875" y="385" text-anchor="start" fill="#265cab" font-size="17" font-weight="600">20.5%</text>
+<text x="1046" y="385" text-anchor="end" fill="#af431f" font-size="18" font-weight="600">30.3% higher</text>
+<line x1="34" y1="441" x2="1046" y2="441" stroke="#c3d2db" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="34" y="468" text-anchor="start" fill="#152e40" font-size="17" font-weight="400">Each bar ends where total damage over 14 model units equals the full-supply control for that profile.</text>
+<text x="34" y="491" text-anchor="start" fill="#516777" font-size="16" font-weight="400">The two assays constrain separate versions of one repair step. These limits have no human dietary conversion.</text>
+</g></svg>

@@ -1,5 +1,7 @@
 # Architecture
 
+The [reserve study](CALIBRATION.md) uses `src/aging.js` for matched interventions, `src/aging-ui.js` for interactive comparison and `src/aging.css` for layout. The optional 23rd state integrates funded base excision repair. The packager embeds `atlas.json` and `repair-atlas.json` from `benchmarks/calibration`. Named curves use stored results when available. Custom curves and missing presets run in a local worker with a synchronous fallback. `tests/calibration.sh` reproduces both tables from the measured inputs.
+
 The static artifact is self-contained so it can be copied to a different machine or a Pages directory. The source is vanilla JavaScript, CSS, HTML and a Python standard-library packager. All integrations run locally in double precision.
 
 | File | Role |

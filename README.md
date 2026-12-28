@@ -1,12 +1,24 @@
-# The Resilience Observatory · 6.0.0
+# The Resilience Observatory · 7.0.0
 
-An offline lab for exploring how damage, repair and limited resources interact in synthetic biological networks. All parameters and populations are illustrative. The simulator makes no predictions for people.
+An offline lab for exploring how damage, repair and limited resources interact in synthetic biological networks. The calorie restriction model uses published rodent group measurements. The remaining kinetics and virtual populations are illustrative. The simulator makes no predictions for people.
 
 **[Download the standalone simulator](https://github.com/InquilineKea/biologicalresilienceobservatory/raw/refs/heads/main/dist/index.html)** and open the saved HTML in a browser. You can also download the repository ZIP, extract it and open [dist/index.html](dist/index.html). GitHub's file viewer displays the source. No server, third-party library, account or network connection is needed to run the lab.
 
+## How much protection survives a loss of reserve?
+
+Start with **DNA repair model**. [Stuart and colleagues](https://doi.org/10.1096/fj.03-0890fje) found opposite effects of long-term 40% restriction on base excision repair synthesis in mouse kidney extracts. Nuclear activity rose about **42%** and mitochondrial activity fell about **30%**. Switch between the two assays to see how each changes the simulated response to stress.
+
+![Projected restriction limits by reserve profile and total burden at 35% restriction](dist/calibration.svg)
+
+With continued restriction and an oxidant pulse, the nuclear model predicts a benefit up to **42.3%** energy reduction in the young reference, **36.0%** with lower NAD⁺ and mitochondrial work, and **23.3%** when the induced response also weakens. At 35%, that last profile has **6.6% more repair capacity** at pulse onset yet **24.7% more cumulative damage**. Restore full supply at the challenge to see the sign change. Each comparison uses the same reserve profile and stress in its full-supply control.
+
+The crossings are model projections. The rodent kidney injury studies inform the strength of the response, while the extract assays constrain one DNA repair step. The age dependence of that step remains uncertain. The low NADPH setting is a separate sensitivity test.
+
+[Calibration report and limitations](CALIBRATION.md) · [Repair results](benchmarks/calibration/repair-effects.csv) · [Mouse doses](benchmarks/calibration/mouse.csv) · [Rat age groups](benchmarks/calibration/rat-comparison.csv) · [Reserve grid](benchmarks/calibration/reserve-cube.csv)
+
 ## Does calorie restriction increase resistance during deprivation?
 
-The app now opens on **Calorie restriction**. Watch a nutrient signal suppress growth and build a slower, energy-consuming defense. Two simulated cells receive the same pulse at 80% supply. The cell that had time to adapt shows **17.7% less peak excess damage** and needs an **18.1% stronger pulse** to reach the same damage threshold.
+Choose **Time courses** for the earlier synthetic experiment. Watch a nutrient signal suppress growth and build a slower, energy-consuming defense. Two simulated cells receive the same pulse at 80% supply. The cell that had time to adapt shows **17.7% less peak excess damage** and needs an **18.1% stronger pulse** to reach the same damage threshold.
 
 Try **No sensing**, then **Deep shortage**. Compare peak resistance with total damage and turn on **Matched start** to equalize all 15 molecular states at the challenge. Select **Induced defense** or **Free GSH** to see how the response changes over time. Select a square in the reversal map to replay its conditions.
 
@@ -71,9 +83,11 @@ Read the [experiment guide and equations](NETWORK.md), [results](BENCHMARKS.md) 
 5. In **Experiments**, try the variance comparison, the fold or the fixed-damping basin experiment. **Paradox lab** has its own model and a three-probe budget. Predict a ranking before comparing a single shock, shortage and brief probe.
 6. **Export** saves a portable JSON file. Reimport it to recompute, or import [the opening configuration](benchmarks/opening.json). Local save uses one replaceable origin-specific slot. CSV contains representative paths and paired controls. PNG captures the plotted coordinates. Markdown contains a machine-readable run record.
 
-Time, states, input amplitudes and coefficients are synthetic and dimensionless. The simulator neither estimates a person's physiology nor predicts lifespan. See [assumptions](BIOLOGICAL_ASSUMPTIONS.md), [methods](MATHEMATICS.md) and [validation](VALIDATION.md).
+The original experiments use dimensionless time, states, inputs and coefficients. The simulator neither estimates a person's physiology nor predicts lifespan. See [assumptions](BIOLOGICAL_ASSUMPTIONS.md), [methods](MATHEMATICS.md) and [validation](VALIDATION.md).
 
 ## Build and verification
+
+Regenerate the restriction calibration on macOS with `bash tests/calibration.sh` in a working copy. It reads the archived measurement tables, fits the response, recomputes projections and checks, and rebuilds the standalone simulator.
 
 From this directory, use system Python 3.9+ to run `python3 -IS build.py`. The packager performs only local string substitution. To reproduce the checks on macOS, run `sh tests/check.sh` followed by `bash tests/archive.sh`. They regenerate named benchmark records. The test runner uses the system JavaScript interpreter and only the project's own source. The browser build is independent of those macOS test tools. For the network, run `bash tests/network.sh` to regenerate the two primary grids, control series and Python comparisons. Then use `bash tests/reversals.sh` for the inventory grid, interval searches, figure and independent crossing checks. The two test suites are independent. Before regenerating any files, verify the original release manifest with `shasum -a 256 -c SHA256SUMS`.
 
