@@ -2,7 +2,7 @@
 
 An offline lab for exploring how damage, repair and limited resources interact in synthetic biological networks. The calorie restriction model uses published rodent group measurements. The remaining kinetics and virtual populations are illustrative. The simulator makes no predictions for people.
 
-**[Download the standalone simulator](https://github.com/InquilineKea/biologicalresilienceobservatory/raw/refs/heads/main/dist/index.html)** and open the saved HTML in a browser. You can also download the repository ZIP, extract it and open [dist/index.html](dist/index.html). GitHub's file viewer displays the source. No server, third-party library, account or network connection is needed to run the lab.
+**[Open the lab in your browser](https://inquilinekea.github.io/biologicalresilienceobservatory/)** (served from `dist/index.html`), or **[download the standalone simulator](https://github.com/InquilineKea/biologicalresilienceobservatory/raw/refs/heads/main/dist/index.html)** and open the saved HTML in a browser. You can also download the repository ZIP, extract it and open [dist/index.html](dist/index.html). GitHub's file viewer displays the source. No server, third-party library, account or network connection is needed to run the lab.
 
 ## How much protection survives a loss of reserve?
 
