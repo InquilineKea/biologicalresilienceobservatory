@@ -4301,7 +4301,7 @@ const AnalysisUI=(()=>{
       const best=Object.keys(v).sort((x,y)=>v[y]-v[x])[0]
       return [t+' units',title5(best),p5(v[best]),p5(v.meter),p5(v.clock)]}))
      +note('The winner also depends on how long the run lasts. Over 12 units the mitochondrial plan wins, over 24 the meter, over 48 the clock. The published benchmark reports 24 only.')
-   })()),
+   })()))+
       card('Paired results by exposure',tab(['Cohort',label,title5(s.compare5),'Difference','95% interval','Wins','Ties'],all.map(g=>{let q=g.contrasts[key];return [g.name,p5(g.rows[k].auc_pct),p5(g.rows[s.compare5].auc_pct),plus(q[0]),ci5(q),q[3],g.n-q[3]-q[4]]})))
  }
  function replay5(){

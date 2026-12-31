@@ -22,6 +22,9 @@ jobs:
           python3 -IS build.py
           git diff --exit-code -- dist/index.html
 
+      - name: Render every route of the built page
+        run: node tests/page.cjs
+
       - name: Run the model checks
         run: |
           PATH="$PWD/tools:$PATH" osascript -l JavaScript tests/aging-run.js checks > /tmp/checks.json
