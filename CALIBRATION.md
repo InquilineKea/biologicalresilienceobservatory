@@ -4,8 +4,8 @@
 
 > **Read this first.** The three window limits below are the middle of wide ranges,
 > not cutoffs. Energy supply, not the DNA repair link, is what moves them. The
-> restriction benefit is fitted rather than emergent, and there is no hormesis in
-> this model. Each of those four statements is quantified further down.
+> restriction benefit is fitted rather than emergent, and hormesis is a switch that
+> is off. Each of those four statements is quantified further down.
 
 **A cell can have more repair capacity and still accumulate more damage.** At 35% sustained energy reduction, the older profile with a weaker induced response starts the challenge with 6.6% more nuclear base excision repair (BER) capacity. It completes 42.4% less BER over the following 14 model units and accumulates 24.7% more damage than its full-supply control. Restoring supply when stress starts changes the result to 4.0% more completed BER and 11.9% less damage. These are predictions of the model.
 
@@ -221,13 +221,136 @@ that most draws still fit. Draws are run at the same 0.05 time step as the
 primary pipeline; the nominal limits recomputed through this harness agree with
 the main pipeline to 0.02 points. [Every draw](benchmarks/calibration/robustness.csv) · [Summary](benchmarks/calibration/robustness.json)
 
+## Does a mild dose first protect?
+
+[Open the view](dist/index.html#restriction) · [Full record](benchmarks/calibration/hormesis.json) · `bash tests/hormesis.sh`
+
+The audit of version 7.0.0 found no hormesis anywhere in the model, and that is
+still true of every published number. The reason is structural rather than
+accidental: the defense program was driven by the nutrient signal alone, so
+nothing a stress did could switch it on. A pre-dose could only add damage.
+
+### The switch
+
+One term was added. The damage the model already scores drives the same defense
+program that hunger drives, added to the nutrient signal and capped at one:
+
+```
+load   = oxidants + carbonyls + DNA burden + protein damage
+sensed = hormesis * load / (hormesisHalf + load)
+target = min(1, nutrient signal + sensed)
+```
+
+No new state and no second definition of damage. Two new constants:
+
+| Constant | Role | Status | Value | Interval |
+| --- | --- | --- | --- | --- |
+| `hormesis` | gain on the damage sensor | fitted | 0.10 | 0.00 to 0.60 |
+| `hormesisHalf` | load sensed at half | assumed | 0.6 | not identified; 0.3, 0.6 and 1.2 fit alike |
+
+Both default to zero and 0.6, which means off. The defense keeps its build cost of
+0.45, and the applied dose is never discounted, so a pre-dose still spends energy
+and still lands in full. Protection has to beat its own price to appear.
+
+### What the switch does
+
+With it off, no pre-dose at any gap protects. The best cell in the whole grid saves
+0.003%, in percent of the damage its unprimed twin accumulated after the challenge:
+
+| Pre-dose, then the full challenge | 5% | 10% | 20% | 40% | 75% |
+| --- | --- | --- | --- | --- | --- |
+| oxidant then oxidant, gap 1 | -2.53 | -5.25 | -11.20 | -29.58 | -154.63 |
+| oxidant then oxidant, gap 3 | -1.42 | -2.97 | -6.46 | -14.95 | -95.28 |
+| oxidant then oxidant, gap 6 | -0.60 | -1.27 | -2.82 | -6.78 | -16.53 |
+| oxidant then oxidant, gap 12 | -0.09 | -0.20 | -0.47 | -1.22 | -3.28 |
+| carbonyl then carbonyl, gap 1 | -0.33 | -0.68 | -1.51 | -3.84 | -12.12 |
+| carbonyl then carbonyl, gap 3 | -0.15 | -0.31 | -0.68 | -1.67 | -4.71 |
+| carbonyl then carbonyl, gap 6 | -0.05 | -0.10 | -0.23 | -0.60 | -1.80 |
+| carbonyl then carbonyl, gap 12 | -0.00 | -0.01 | -0.02 | -0.06 | -0.24 |
+| lesion then lesion, gap 1 | -1.98 | -4.94 | -15.08 | -99.45 | -252.81 |
+| lesion then lesion, gap 3 | -0.90 | -2.14 | -5.86 | -25.93 | -197.57 |
+| lesion then lesion, gap 6 | -0.39 | -0.84 | -2.07 | -6.49 | -40.31 |
+| lesion then lesion, gap 12 | -0.07 | -0.14 | -0.33 | -0.85 | -2.90 |
+| oxidant then lesion, gap 1 | -3.19 | -8.17 | -30.40 | -165.82 | -311.85 |
+| oxidant then lesion, gap 3 | -1.60 | -3.86 | -11.26 | -81.73 | -245.16 |
+| oxidant then lesion, gap 6 | -0.62 | -1.38 | -3.54 | -11.95 | -100.30 |
+| oxidant then lesion, gap 12 | -0.10 | -0.21 | -0.49 | -1.32 | -4.25 |
+
+With it at the fitted gain, protection appears, and only when the gap allows the
+program to build. Too soon and the doses add:
+
+| Pre-dose, then the full challenge | 5% | 10% | 20% | 40% | 75% |
+| --- | --- | --- | --- | --- | --- |
+| oxidant then oxidant, gap 1 | -1.73 | -3.66 | -8.16 | -19.54 | -90.48 |
+| oxidant then oxidant, gap 3 | -0.49 | -1.09 | -2.64 | -7.34 | -22.51 |
+| oxidant then oxidant, gap 6 | +0.17 | +0.30 | +0.42 | +0.05 | -2.85 |
+| oxidant then oxidant, gap 12 | +0.24 | +0.48 | +0.95 | +1.81 | +3.04 |
+| carbonyl then carbonyl, gap 1 | -0.14 | -0.29 | -0.69 | -1.95 | -7.29 |
+| carbonyl then carbonyl, gap 3 | +0.03 | +0.05 | +0.06 | -0.03 | -0.87 |
+| carbonyl then carbonyl, gap 6 | +0.08 | +0.16 | +0.32 | +0.60 | +0.97 |
+| carbonyl then carbonyl, gap 12 | +0.05 | +0.09 | +0.19 | +0.40 | +0.83 |
+| lesion then lesion, gap 1 | -1.25 | -2.74 | -6.52 | -20.53 | -167.85 |
+| lesion then lesion, gap 3 | -0.30 | -0.67 | -1.67 | -5.01 | -32.00 |
+| lesion then lesion, gap 6 | +0.08 | +0.13 | +0.15 | -0.22 | -2.56 |
+| lesion then lesion, gap 12 | +0.14 | +0.28 | +0.55 | +1.06 | +1.82 |
+| oxidant then lesion, gap 1 | -1.78 | -3.74 | -8.15 | -32.59 | -289.40 |
+| oxidant then lesion, gap 3 | -0.60 | -1.31 | -3.04 | -7.89 | -66.47 |
+| oxidant then lesion, gap 6 | +0.04 | +0.04 | -0.08 | -0.85 | -4.18 |
+| oxidant then lesion, gap 12 | +0.17 | +0.33 | +0.65 | +1.21 | +1.94 |
+
+### What the data say
+
+The five mouse restriction doses were refitted with the switch on, searching the
+response gain again each time so the comparison is like for like.
+
+| Setting | Response gain | Loss | Dose error | One dose held out |
+| --- | --- | --- | --- | --- |
+| Off, as published | 2.07 | 3.02 | 7.44 pp | 12.53 pp |
+| Fitted, 0.10 | 1.62 | 1.33 | 4.81 pp | 6.05 pp |
+| One-parameter saturating curve | — | 0.54 | 3.38 pp | 4.42 pp |
+| Constant benefit at every dose | — | 4.06 | 8.22 pp | 10.37 pp |
+
+Switching it on improves the fit and more than halves the held-out error, from
+12.5 to 6.0 percentage points. That matters, because the held-out dose test was
+the weakest part of this calibration. The simulator still loses to a
+one-parameter saturating curve, but the gap narrows from roughly threefold to
+under a half.
+
+It is not proof. A gain of zero sits inside the 95% interval, which runs from
+0.00 to 0.60: the loss falls by 1.69 and 3.84 would be needed to exclude zero. The
+honest statement is that the mouse doses permit this mechanism and fit slightly
+better with it, not that they require it.
+
+No preconditioning dose series was fitted. The closest published design found was
+a mouse kidney study with three durations of brief ischemia before a 30-minute
+clamp, which reports its group means only in a figure, with five animals a group
+and one fixed gap. That is too thin to carry a fit at the standard the mouse and
+rat digitizations here meet, so the grids above are the model's own behaviour and
+not a match to an experiment.
+
+### What it costs the restriction result
+
+| | Window limit, young | Older | Older, weaker response | Saved at 35%, older |
+| --- | --- | --- | --- | --- |
+| Off | 42.9% | 35.4% | 23.8% | +12.9% |
+| Fitted gain | 41.0% | 35.3% | 22.1% | +0.8% |
+
+The three window limits move by about two points, which is well inside the spread
+the assumed constants already produce. The older animal's benefit at 35% is the
+casualty: it falls to about zero. That follows from the mechanism. If damage
+already drives the defense, an old animal is running much of that program
+already, so eating less switches on little that is not already on, while still
+costing energy. It is a testable prediction and it points the opposite way from
+the fitted age response, which is worth saying plainly.
+
 ### What this model does not contain
 
-* **Hormesis.** A mild stress before a larger one never protects here, across
+* **Hormesis, unless it is switched on.** With the switch at zero, the setting
+  every number here uses, a mild stress before a larger one never protects, across
   pre-doses from 0.05 to 0.75, gaps of 1 to 12 model units, oxidant, carbonyl and
-  lesion inputs, and matched or crossed stress types. Every case is slightly to
-  badly worse on total damage. The network's damage-driven adaptation state does
-  rise and does limit the harm, but it never overshoots into protection.
+  lesion inputs, and matched or crossed stress types. The best case over the whole
+  grid saves 0.003%, which is no case at all. The section below describes the switch
+  and what the data say about it.
 * **An emergent restriction benefit.** The benefit comes from the
   nutrient-triggered defense program, whose strength was fitted to the mouse
   doses. With that gain at zero, unchallenged restriction of 10 to 35% changes
@@ -236,7 +359,7 @@ the main pipeline to 0.02 points. [Every draw](benchmarks/calibration/robustness
 
 Run `bash tests/calibration.sh` in a working copy on macOS. The pipeline uses the system JavaScript interpreter, Python standard library and gzip. It starts with the two measurement records, regenerates the fits, sweeps, diagnostics, graphic and standalone HTML. No downloads are needed. Running `python3 -IS build.py` alone reuses the archived outputs.
 
-* [Injury checks](benchmarks/calibration/verification.json) cover 340 scans of 29 points, including 128 reserve combinations and 100 sensitivity scans. An [independent midpoint implementation](python-reference/calibration.py) replays 36 original-model trajectories. The gain draws add 494 distinct searches.
-* [Repair checks](tests/repair-report.py) compare three versions across nine profiles, two feeding schedules and four challenges, for 216 scans of 29 points. This includes 72 repeated injury-model curves. We locate sign changes on a 0–70% grid spaced by 2.5 points and refine each bracket with eight bisections. Halving the RK4 time step from 0.05 to 0.025 moves these limits by at most 0.010 percentage points. Grid searches can miss narrower intervals. Numerical precision does not measure biological uncertainty.
+* [Injury checks](benchmarks/calibration/verification.json) cover 404 scans of 29 points, including 128 reserve combinations and 140 sensitivity scans. An [independent midpoint implementation](python-reference/calibration.py) replays 36 original-model trajectories. The gain draws add 494 distinct searches.
+* [Repair checks](tests/repair-report.py) compare four versions across nine profiles, two feeding schedules and four challenges, for 288 scans of 29 points. This includes 72 repeated injury-model curves. We locate sign changes on a 0–70% grid spaced by 2.5 points and refine each bracket with eight bisections. Halving the RK4 time step from 0.05 to 0.025 moves these limits by at most 0.010 percentage points. Grid searches can miss narrower intervals. Numerical precision does not measure biological uncertainty.
 * The first diagnostic assumed every run completed some repair. In **180 of 6,264** grid records, no work remained for maintenance after onset. These records all involve sustained reductions of at least 55% and worse total damage. We retained them and now verify that zero completion coincides with vanishing funded work. The priority given to growth and induction is a modeling choice.
 * In the [data directory](benchmarks/calibration), stress codes 0–3 denote oxidants, carbonyls, DNA lesions and all three together. The compressed repair records include raw burdens, controls, funded work, capacity, completed BER, pulse dose and signed brackets. The CSV column `pct_total_saved` is positive when damage falls. Each `cut` is a fraction and `total_limit_pct` is in percent.

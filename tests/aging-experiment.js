@@ -122,6 +122,14 @@ function runExperiment(stage,D,fit,args){
   const test=A.windows([0,1,-1,2,2].map((v,i)=>({cut:i*.1,total:v})),'total')
   check(test.length===2&&near(test[0][0],0)&&near(test[0][1],.15)&&near(test[1][0],.2+.1/3)&&test[1][1]===null,'disjoint intervals')
   check(!A.windows([{cut:0,total:0},{cut:.1,total:-1}],'total').length,'empty interval')
+  // Nothing published here may depend on the damage-driven defense, so the defaults
+  // must stay off and an explicit zero must reproduce the default exactly.
+  check(Restriction.defaults.hormesis===0,'damage-driven induction is off by default')
+  check(A.defaults.hormesis===0,'the restriction study leaves it off by default')
+  {
+   const u=A.run({gain:2.06},.35,true).auc3,v=A.run({gain:2.06,hormesis:0,hormesisHalf:.6},.35,true).auc3
+   check(Math.abs(u-v)<1e-12,'an explicit zero gain matches the default')
+  }
   return checks
  }
  if(stage==='draws'){

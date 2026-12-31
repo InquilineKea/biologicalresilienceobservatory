@@ -1,6 +1,6 @@
 // Experimental data and counterfactual reserve sweeps deliberately use separate plots.
 const AgeUI=(()=>{
- const X=CRStudy,A=CRReserve,f=X.fit,m=f.mouse,main=$('cr')
+ const X=CRStudy,H=CRHormesis,A=CRReserve,f=X.fit,m=f.mouse,main=$('cr')
  const metrics={total:'Total burden · 14 units',peak:'Peak excess · pulse',excess:'Excess area · 14 units',auc3:'Daily area · 3 units',at2:'Burden at 2 units'}
  const presets={oldFit:'Older reserves + weaker response',oldLowFit:'Also reduce NADPH',old:'Older reserves alone',oldLow:'Older reserves + low NADPH',adultFit:'Intermediate + fitted response',adult:'Intermediate reserves',young:'Young reference',gainOnly:'Weaker response alone',nad:'Lower NAD⁺ alone',ph:'Lower NADPH alone',mito:'Lower mitochondrial work',mitoPerGram:'Mitochondria counted per gram of tissue',oldPerGram:'Older reserves, mitochondria per gram',oldPerGramFit:'Older reserves per gram + weaker response',triple:'All three at 70%',salvage:'Lower NAD⁺ salvage alone',renewal:'Lower NADPH renewal alone'}
  const sliders={nad:'NAD⁺ pool ceiling',ph:'NADPH pool ceiling',mito:'Mitochondrial work',gain:'Induced defense gain',salvage:'NAD⁺ salvage rate',renewal:'NADPH renewal rate'}
@@ -64,6 +64,10 @@ const AgeUI=(()=>{
     ${src(X.data.rat18.article,'Andrianova et al. (2018)')} · ${src(X.data.rat20.article,'2020 follow-up')}</div></div>
     <details><summary>Inspect measurements, assumptions and the disputed 2018 labels</summary><div id="aRecords"></div></details>
   </section>
+  <section class="crbox aghorm">
+   <div class="row">${heading('pulse','Does a mild dose first protect?')}<select id="aHormSet" aria-label="Damage-driven induction setting">${H.restriction.map((r,i)=>`<option value="${i}">${r.hormesis?`Induction ${r.hormesis.toFixed(2)}, sensed at half ${r.hormesisHalf}`:'Off · as published'}</option>`).join('')}</select></div>
+   <div id="aHorm"></div>
+  </section>
   <section class="crbox agcube">
    <div class="row">${heading('matrix','How the three reserves interact')}<select id="aCubeMode" aria-label="Grid stress"><option value="0">Oxidants</option><option value="3">Combined</option></select></div>
    <p>Each square gives the estimated upper limit of protection for total burden during continued restriction. These panels use the kidney injury fit alone and hold defense gain at ${m.gain.toFixed(2)}×. Select a square to inspect the curve.</p>
@@ -83,7 +87,8 @@ const AgeUI=(()=>{
    const k=el.dataset.age;params[k]=+el.value;chosen=null;sync();update()
   })
   $('aCubeMode').onchange=cube
-  evidence();cube();sync();update();window.scrollTo(0,0)
+  $('aHormSet').onchange=hormesis
+  evidence();hormesis();cube();sync();update();window.scrollTo(0,0)
  }
  function sync(){
   $('aChoose').value=chosen||'custom'
@@ -193,6 +198,21 @@ const AgeUI=(()=>{
   <p>On that restored 35% point the young rats lost <b>${one(100*(1-resolved.measured))}%</b> of their injury while the model predicts <b>${one(100*(1-resolved.age))}%</b>, so it <b>undershoots by ${one(Math.abs(missPP))} points</b>, outside the reported interval. Leaving the point out made the fit look better than it is. Figure 1C and the text also differ on the old control SEM; the fit uses the text and reports a sensitivity check.</p>
   <div class="agscroll"><table><thead><tr><th>Study</th><th>Age, months</th><th>Weeks</th><th>Cut</th><th>Control, mM</th><th>Restricted, mM</th><th>Role</th></tr></thead><tbody>${X.data.rats.slice(1).map(r=>`<tr><td>20${r[0].slice(3)} · ${r[10]}</td><td>${r[2]}</td><td>${r[3]/7}</td><td>${pct(r[4])}</td><td>${r[5]} ± ${r[6]}</td><td>${r[7]} ± ${r[8]}</td><td>${r[9]}</td></tr>`).join('')}</tbody></table></div>
   <p>The mouse fit uses relative serum urea area and the age fit uses relative rat BUN at 48 hours. The simulator approximates both using relative damage. It does not simulate kidney clearance. Older pool and work settings draw on ${src(X.data.resources.nad.article,'mouse kidney NAD⁺')} and ${src(X.data.resources.mito.article,'rat mitochondrial respiration')}. The separate 70% NADPH scenario is hypothetical.</p>`
+ }
+ function hormesis(){
+  const i=+$('aHormSet').value,r=H.restriction[i],on=r.hormesis>0
+  const set=on?H.on.find(g=>g.hormesis===r.hormesis&&g.hormesisHalf===r.hormesisHalf)||H.on[0]:H.off
+  const f=H.fit[String(r.hormesisHalf)]||H.fit['0.6']
+  const cell=v=>`<td class="${v>.05?'a':v<-.05?'b':'dim'}">${v>0?'+':''}${fmt(v,1)}%</td>`
+  const table=`<div class="agscroll"><table><thead><tr><th>Pre-dose, then the full challenge</th>${set.pres.map(v=>`<th>${pct(v)}</th>`).join('')}</tr></thead><tbody>${
+   set.rows.map(row=>`<tr><th>${row.label}, gap ${row.gap}</th>${row.values.map(cell).join('')}</tr>`).join('')}</tbody></table></div>`
+  $('aHorm').innerHTML=`<p>Each number is the damage saved after the full challenge, against the same cell given no pre-dose. The pre-dose is never discounted from the challenge, and building the defense still costs the work it costs, so protection has to beat its own price to appear at all.</p>
+  ${table}
+  <p>${on?`At this setting a mild dose can protect, by up to <b>${fmt(set.best,1)}%</b>, and only when the gap gives the program time to build. Too soon and the two doses simply add up.`
+   :`With the mechanism off, the setting every published number here uses, no pre-dose at any gap ever lowered the damage that followed. The best case was <b>${fmt(H.off.bestSavedPct,2)}%</b>, which is no case at all.`}</p>
+  <p>The five mouse restriction doses prefer a small positive gain: the fitted value is <b>${f.best.hormesis.toFixed(2)}</b> and leaving one dose out drops the prediction error from <b>${fmt(f.heldOutZero,1)}</b> to <b>${fmt(f.heldOutBest,1)} points</b>. A gain of zero is still inside the 95% interval, which runs from ${f.support[0].toFixed(2)} to ${f.support[1].toFixed(2)}, so the data permit this mechanism rather than demanding it.</p>
+  <p>Switched on at the fitted gain, the three window limits move by about two points, to <b>${one(r.limits.young)}% · ${one(r.limits.old)}% · ${one(r.limits.weak)}%</b>, and the older animal's benefit at 35% falls from ${one(H.restriction[0].at35.old)}% to <b>${one(r.at35.old)}%</b>. That is a prediction worth testing: if damage already drives the defense, an old animal has little left for restriction to switch on.</p>
+  <div class="agfine">Half-saturation of the damage sensor is assumed, not measured; 0.3, 0.6 and 1.2 fit about equally well. No preconditioning dose series was fitted, so the grid above is the model's own behaviour, not a match to an experiment.</div>`
  }
  function cube(){
   const mode=+$('aCubeMode').value,values=[.55,.7,.85,1]

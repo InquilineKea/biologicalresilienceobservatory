@@ -2,7 +2,7 @@
 // Absolute pool ceilings, renewal rates and available mitochondrial work are distinct.
 const CRReserve=(()=>{
  const R=Restriction,zero=[0,0,0]
- const defaults={nad:1,ph:1,mito:1,salvage:1,renewal:1,days:7,day:1,post:'refeed',stress:0,gain:1,load:.75,dt:.05,half:.18}
+ const defaults={nad:1,ph:1,mito:1,salvage:1,renewal:1,days:7,day:1,post:'refeed',stress:0,gain:1,load:.75,dt:.05,half:.18,hormesis:0,hormesisHalf:.6}
  const baseKeys=['nad','ph','mito','salvage','renewal']
  function settings(opt={}){
   const o={...defaults,...opt}
@@ -10,12 +10,12 @@ const CRReserve=(()=>{
   for(const k of baseKeys)if(!Number.isFinite(o[k])||o[k]<.4||o[k]>1)throw Error('Invalid reserve '+k)
   if(![7,28,56].includes(o.days)||![.5,1,2].includes(o.day)||!['refeed','sustained'].includes(o.post)
     ||![0,1,2,3].includes(o.stress)||![.1,.05,.025,.0125].includes(o.dt))throw Error('Invalid experiment')
-  for(const [k,a,b] of [['gain',0,4],['load',.05,2],['half',.05,1]])if(!Number.isFinite(o[k])||o[k]<a||o[k]>b)throw Error('Invalid '+k)
+  for(const [k,a,b] of [['gain',0,4],['load',.05,2],['half',.05,1],['hormesis',0,4],['hormesisHalf',.05,4]])if(!Number.isFinite(o[k])||o[k]<a||o[k]>b)throw Error('Invalid '+k)
   return o
  }
  const initial=new Map()
  function prepare(o,p,step){
-  const key=[o.dt,!!o.trackBER,...baseKeys.map(k=>o[k])].join('|')
+  const key=[o.dt,!!o.trackBER,o.hormesis,o.hormesisHalf,...baseKeys.map(k=>o[k])].join('|')
   if(initial.has(key))return initial.get(key).slice()
   const x=Float64Array.from([...p.x,0,0,0,0,0,0,0,...(o.trackBER?[0]:[])])
   x[5]*=p.phCap;x[9]*=p.nadCap
@@ -30,7 +30,7 @@ const CRReserve=(()=>{
   if(!Number.isFinite(cut)||cut<0||cut>.8)throw Error('Invalid reduction')
   const p={...R.base(),nadCap:o.nad,phCap:o.ph,mito:o.mito,salvage:o.salvage,ph:o.renewal}
   const h=o.dt,unit=Math.round(1/h),day=Math.round(unit*o.day)
-  const step=R.integrator(p,{...R.defaults,dt:h,response:o.gain,half:o.half,berLog:o.berLog,trackBER:o.trackBER},false)
+  const step=R.integrator(p,{...R.defaults,dt:h,response:o.gain,half:o.half,berLog:o.berLog,trackBER:o.trackBER,hormesis:o.hormesis,hormesisHalf:o.hormesisHalf},false)
   const x=prepare(o,p,step),pulse=R.pulses[o.stress].map(v=>v*o.load)
   for(let j=0;j<day*o.days;j++)step(x,cut,zero)
   const beforeBER=x[22],beforeWork=x[15],y=x.slice(),during=o.post==='refeed'?0:cut,limit=short?3*day:R.end*unit

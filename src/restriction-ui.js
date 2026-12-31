@@ -4,8 +4,8 @@ const RestrictionUI=(()=>{
  const labels={...R.labels,acute:'New to shortage',adapted:'Preconditioned',memory:'Matched start'}
  const axes={4:'Excess damage',2:'Total damage',3:'Unchallenged damage',6:'Induced defense',5:'Nutrient signal',1:'Nutrient supply',7:'Free GSH',8:'NADPH',9:'NAD⁺',13:'Oxidants',14:'Carbonyls',15:'DNA burden',16:'Protein damage',10:'Growth work',11:'Repair work'}
  const mapLabels={pulsePeak:'Pulse resistance',auc:'Excess area saved',total:'Total area saved',peak:'Maximum excess saved'}
- const scenarios=[['Moderate restriction',{}],['Deep shortage',{cut:.5}],['Refeeding',{during:0}],['Combined damage',{stress:3}],['No sensing',{sensing:false}]]
- const vars={cut:['Supply reduction',0,.9,.025,percent1],leadTime:['Conditioning time',0,12,.5],gap:['Gap at full supply',0,4,.5],load:['Pulse strength',0,2,.05],reserve:['Shared reserves',.4,1.2,.05,percent1],response:['Defense efficacy',0,2,.1,percent1],trade:['Growth suppression',0,1,.1,percent1],tau:['Induction time scale',1,10,.5]}
+ const scenarios=[['Moderate restriction',{}],['Deep shortage',{cut:.5}],['Refeeding',{during:0}],['Combined damage',{stress:3}],['No sensing',{sensing:false}],['Mild dose first',{hormesis:.1,cut:0,leadTime:0,gap:1,load:.75}]]
+ const vars={cut:['Supply reduction',0,.9,.025,percent1],leadTime:['Conditioning time',0,12,.5],gap:['Gap at full supply',0,4,.5],load:['Pulse strength',0,2,.05],reserve:['Shared reserves',.4,1.2,.05,percent1],response:['Defense efficacy',0,2,.1,percent1],trade:['Growth suppression',0,1,.1,percent1],tau:['Induction time scale',1,10,.5],hormesis:['Damage-driven induction',0,4,.05],hormesisHalf:['Damage sensed at half',.05,4,.05]}
  const names=['adapted','acute','fed','memory','blocked'],on=new Set(names.slice(0,3))
  let tol=null,tc=new Map(),tw,td,tk=''
  let o={...R.defaults},sample,axis=4,mark=2,by='acute',measure='total',worker,delay,frame,mapKey='',cells=null,cache=new Map(),preset=0
@@ -39,7 +39,9 @@ const RestrictionUI=(()=>{
   ${field('load')}
   <label class="crcheck"><input type="checkbox" id="crSensor" ${o.sensing?'checked':''}> Nutrient sensing</label>
   <details id="crAdvanced"><summary>Mechanism settings</summary>${['reserve','response','trade','tau'].map(field).join('')}
-  <p>Shared reserves scale mitochondrial capacity, NADPH renewal and NAD⁺ salvage together. Defense efficacy changes the benefit of induction while its cost remains.</p></details>
+  <p>Shared reserves scale mitochondrial capacity, NADPH renewal and NAD⁺ salvage together. Defense efficacy changes the benefit of induction while its cost remains.</p>
+  ${['hormesis','hormesisHalf'].map(field).join('')}
+  <p>Damage-driven induction lets the cell's own damage load switch on the same defense program the nutrient signal switches on. At zero, the setting this repository publishes every number with, a mild stress before a bigger one never protects. Above zero it can, and the defense still costs the work it costs. The five mouse restriction doses fit best near 0.10, but zero stays inside their interval, so treat any positive value as an exploration rather than a measurement.</p></details>
   </aside>
   <div class="crlead">
   <div id="crSummary" class="crbox" aria-live="polite"></div>

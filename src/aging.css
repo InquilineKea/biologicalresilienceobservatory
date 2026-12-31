@@ -24,13 +24,13 @@
 .agnumbers small{font-size:12px;color:var(--dim)}
 .agnumbers strong{font-size:clamp(18px,2.1vw,29px);font-weight:580;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
 .agnumbers span{font-size:12px;font-variant-numeric:tabular-nums}
-.age .agevidence,.age .agcube{margin:16px 0;padding:20px}
+.age .agevidence,.age .agcube,.age .aghorm{margin:16px 0;padding:20px}
 .age .agcompare{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:15px 0}
 .age .agcompare>div+div{border-left:1px solid var(--line);padding-left:24px}
 .age .agcompare h3{font-size:15px;margin:0}
 .age .agcompare h3 span{font-size:11px;color:var(--a);background:var(--soft);margin-left:7px;border-radius:5px;padding:3px 7px;display:inline-block;vertical-align:2px}
 .age a{color:var(--d);font-size:13px}
-#cr .agevidence p,#cr .agcube p{font-size:14px;margin:9px 0}
+#cr .agevidence p,#cr .agcube p,#cr .aghorm p{font-size:14px;margin:9px 0}
 .age .agcompare svg{max-height:286px}
 #cr .age .agscroll{overflow:auto}
 #cr .age table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
@@ -42,7 +42,7 @@
 .agmatrix button:hover{color:var(--text);border-color:var(--text)}
 @media(max-width:1100px){#aCube{grid-template-columns:1fr 1fr}.age .aglayout{grid-template-columns:260px 1fr}.agnumbers{gap:6px}.agnumbers>div{padding:9px}.age .agchart{padding:15px}}
 @media(max-width:830px){.age .aglayout,.age .agcompare{grid-template-columns:1fr}.age .agcompare>div+div{border:0;border-top:1px solid var(--line);padding:15px 0 0}.age .agbody{grid-row:1}#cr .age .crinputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.age .crinputs>*{min-width:0}.age .crinputs .row,.age .crinputs details,.age .crinputs .agcall{grid-column:1/-1}}
-@media(max-width:570px){#aCube,#cr .age .crinputs{grid-template-columns:1fr}.age .agevidence,.age .agcube,.age .agchart{padding:12px}.age .aglead,.agnumbers small,.agnumbers span{font-size:11px}.age .agchart select{width:100%}.agnumbers>div{padding:7px}.age .agchart .slider{padding:0}#aPlot svg text{font-size:20px}#aPlot svg text:last-child{font-size:17px}.age .agcompare svg{margin:5px 0}.agnumbers strong{font-size:17px}}
+@media(max-width:570px){#aCube,#cr .age .crinputs{grid-template-columns:1fr}.age .agevidence,.age .agcube,.age .aghorm,.age .agchart{padding:12px}.age .aglead,.agnumbers small,.agnumbers span{font-size:11px}.age .agchart select{width:100%}.agnumbers>div{padding:7px}.age .agchart .slider{padding:0}#aPlot svg text{font-size:20px}#aPlot svg text:last-child{font-size:17px}.age .agcompare svg{margin:5px 0}.agnumbers strong{font-size:17px}}
 .agrepair{display:flex;gap:6px 22px;flex-wrap:wrap;padding:11px 14px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--dim)}
 .agrepair small{font-size:12px}
 .agrepair:empty{display:none}

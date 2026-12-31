@@ -77,6 +77,20 @@ All histories start at t = −16. Restriction begins at −(duration + gap), end
 - **90% return** is time after the pulse until excess remains at or below 10% of its full-window maximum through time 14. Runs without observed return are censored.
 - **Pulse tolerance** scans strengths 0–2 at intervals of 0.125, then bisects the first sampled upcrossing of 1.0 peak excess twelve times. It reports no crossing when there is none on that grid. The stronger threshold is conditional on this endpoint and model.
 
+## Damage-driven induction
+
+The defense program can also be driven by the cell's own damage load, which is
+what makes a protective pre-dose possible. The sensed load is the damage sum the
+model already scores, and it adds to the nutrient signal rather than replacing it:
+`target = min(1, r/(half+r) + hormesis*load/(hormesisHalf+load))`. The gain
+`hormesis` defaults to 0, so this term contributes nothing to any published
+number; `hormesisHalf` defaults to 0.6 and is assumed. The induction cost and the
+applied pulse are unchanged, so a pre-dose spends energy and lands in full.
+`bash tests/hormesis.sh` runs the pre-dose grid with the term off and on, refits
+the mouse doses at both, and fails if a pre-dose protects with it off or if
+switching it on does not improve the held-out doses. See
+[the calibration report](CALIBRATION.md#does-a-mild-dose-first-protect).
+
 ## Evidence and limits
 
 The direction of the hypothesis is motivated by [stress resistance in fibroblasts cultured with serum from people practicing long-term calorie restriction](https://pubmed.ncbi.nlm.nih.gov/23912304/) and [short-term dietary preconditioning in mice](https://pubmed.ncbi.nlm.nih.gov/19878145/). [AMPK and NADPH maintenance under energetic stress in tumor cells](https://pubmed.ncbi.nlm.nih.gov/22660331/) motivates a possible redox mechanism. These are different experimental systems. A serum transfer experiment differs from directly restricting nutrients in culture. The simulation omits endocrine regulation, tissue context, protein and micronutrient deficiencies, and any mapping from model time or supply to a human diet. It provides no dietary recommendation or prediction of lifespan.

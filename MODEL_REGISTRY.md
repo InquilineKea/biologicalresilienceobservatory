@@ -27,6 +27,7 @@ Analytical describes the benchmark structure. Driven, noisy and time-varying run
 
 | Model | Evidence | Fitted against | Free parameters | Scope |
 | --- | --- | --- | --- | --- |
+| [damage-driven defense](CALIBRATION.md#does-a-mild-dose-first-protect) | Switchable, off by default | The same five mouse doses, refitted with it on | One fitted gain (0.10, interval 0.00 to 0.60, zero not excluded) and one assumed half-saturation | Whether a mild dose before a larger one protects; nothing published here uses it |
 | [restriction response](CALIBRATION.md) | Empirically calibrated | Mouse serum urea at five restriction levels; two rat age contrasts at 35% | Two gains, plus one coefficient per repair assay, each matching a single reported fold change by construction | Protective window against sustained or refed restriction in a simulated kidney cell |
 
 Everything that layer sits on remains synthetic. The roughly 16 shape constants of
