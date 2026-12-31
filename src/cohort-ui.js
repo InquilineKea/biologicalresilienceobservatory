@@ -40,7 +40,22 @@
    card('All policies · '+group.name,table+note('Final gives equal weight to each component’s percentage reduction at time 24. Small reference values can amplify changes. Final sum adds the four levels in model units, where lower is better. The eight checks require no increase in any component area or final level. Depleted means no work left by 24. The impairment threshold is an unweighted damage sum ≥ 10 at an integer time. Persistent requires all four final samples.'))+
    deck(card('Is sensing worth its cost?',forest5((k==='adaptive'?[['Sensors vs time only','adaptive-clock'],['Noisy vs shuffled','adaptive-shuffled'],['Sparse vs time only','sparse-clock'],['Clean vs time only','clean-clock'],['Small fees vs time only','light-clockLight'],['Large fees vs time only','heavy-clockHeavy']]:k==='meter'?[['Meter vs time only','meter-clock'],['Meter vs biomarkers','meter-adaptive'],['Meter vs mito only','meter-mito'],['Small fees vs time only','meterLight-clockLight'],['Large fees vs time only','meterHeavy-clockHeavy']]:[['Combined vs time only','joint-clock'],['Combined vs meter','joint-meter'],['Combined vs biomarkers','joint-adaptive'],['Small fees vs time only','jointLight-clockLight'],['Large fees vs time only','jointHeavy-clockHeavy']]).map(([n,t])=>[n,group.contrasts[t]]))+note('Small / large fees charge 0.005 / 0.025 per decision and 0.01 / 0.05 for a complete switch. Time-only pays switching costs.'))+
    card('Fixed plans selected in training',tab(['Search space','Selected targets'],['static','resource','enzyme'].map(n=>[title5(n),C5.label(A5.rules[n][0].w)]))+note('One common fixed plan per search space. The screen covers 715 quarter-share allocations plus equal thirds. No test organism selects its own comparator.')))+
-   card('Paired results by exposure',tab(['Cohort',label,title5(s.compare5),'Difference','95% interval','Wins','Ties'],all.map(g=>{let q=g.contrasts[key];return [g.name,p5(g.rows[k].auc_pct),p5(g.rows[s.compare5].auc_pct),plus(q[0]),ci5(q),q[3],g.n-q[3]-q[4]]})))
+   deck(card('Does the ranking survive retraining?',(()=>{
+    const e=A5.extra;if(!e)return note('Not available in this build.')
+    const r=e.retraining,b=e.budget
+    const rows=Object.entries(r.comparisons).map(([k,v])=>[k.replace(' over ',' over '),v.wins+' of '+v.of,plus(v.mean)+' pp',plus(v.min)+' to '+plus(v.max)+' pp'])
+    return tab(['Comparison','Training sets won','Mean difference','Range'],rows)
+     +note('Every rule set was trained again on '+r.runs+' independent training cohorts and scored on one common held-out set. The ordering holds; the size of the gap does not. Feedback beats the clock on every training set, but reading biomarkers rather than the meter loses on three of sixteen.')
+     +tab(['Strategy','Shared budget','Its own budget'],Object.keys(b.sharedCap).map(n=>[title5(n),p5(b.sharedCap[n]),p5(b.ownCap[n])]))
+     +note('The published ranking rests on one shared work budget. Demand across the held-out organisms averages '+f(b.demand.mean)+' units against a cap of 7.252, and '
+      +Math.round(100*b.demand.shareAboveSharedCap)+'% of them want more than the cap allows, so the budget is the binding constraint. Give each organism its own budget, scaled to keep the same mean, and the meter falls behind the clock: '
+      +p5(b.ownCap.meter)+' against '+p5(b.ownCap.clock)+'. Much of the meter\u2019s advantage is spending other organisms\u2019 unused allowance, not better timing.')
+     +tab(['Horizon','Best strategy','Its score','Meter','Clock'],Object.entries(b.horizons).map(([t,v])=>{
+      const best=Object.keys(v).sort((x,y)=>v[y]-v[x])[0]
+      return [t+' units',title5(best),p5(v[best]),p5(v.meter),p5(v.clock)]}))
+     +note('The winner also depends on how long the run lasts. Over 12 units the mitochondrial plan wins, over 24 the meter, over 48 the clock. The published benchmark reports 24 only.')
+   })()),
+      card('Paired results by exposure',tab(['Cohort',label,title5(s.compare5),'Difference','95% interval','Wins','Ties'],all.map(g=>{let q=g.contrasts[key];return [g.name,p5(g.rows[k].auc_pct),p5(g.rows[s.compare5].auc_pct),plus(q[0]),ci5(q),q[3],g.n-q[3]-q[4]]})))
  }
  function replay5(){
   const id=200000+1000*s.case5+s.person5,p=C5.subject(id,s.case5,s.person5%4),e=C5.episode(p,id*10+s.rep5)

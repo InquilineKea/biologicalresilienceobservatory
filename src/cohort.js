@@ -47,7 +47,9 @@ const Cohort=(()=>{
   const sensors=Array.from({length:25},()=>[s(),s(),s(),v(),v(),v()])
   return {p,seed,start,repeat,pulse,sensors}
  }
- const defaults={dt:.05,limit:7.252,budget:.30,noise:1,missing:.15,delay:1,cadence:1,overhead:0,switchCost:0,panels:7}
+ // horizon is the number of model units an episode is scored over. The published
+ // results all use 24, the length the policies were trained for.
+ const defaults={dt:.05,limit:7.252,budget:.30,noise:1,missing:.15,delay:1,cadence:1,overhead:0,switchCost:0,panels:7,horizon:24}
  const blockCount=6, features=['Carbonyls','DNA','Protein','Peak carbonyls','Peak DNA','Peak protein','Work spent']
  const neutral=M.single(-1),resources=M.split,guard=[0,0,0,0,.25,.25,.5,0,0,0],mix=[0,0,.75,0,0,0,.25,0,0,0]
  const fixed=w=>Array.from({length:blockCount},()=>({w}))
@@ -63,6 +65,7 @@ const Cohort=(()=>{
   let z=[null,null,null,null,null,null]
   for(let k=0;k<=t-o.delay;k+=o.cadence){
    let v=rows[k],a=e.sensors[k]
+   if(!a)continue   // a horizon longer than the sampled sensor record simply stops reporting
    for(let j=0;j<3;j++)if((o.panels&(1<<j))&&a[j+3]>=o.missing){
     const val=v[j]+o.noise*[.18,.30,.07][j]*a[j]
     z[j]=val;z[j+3]=z[j+3]===null?val:Math.max(val,z[j+3])
@@ -103,17 +106,18 @@ const Cohort=(()=>{
  }
  function simulate(e,rules,opts={},keep=false){
   const o={...defaults,...opts},p=e.p,h=o.dt,n=Math.round(1/h),x=Float64Array.from(p.x.concat(0))
-  if(![.1,.05,.025,.0125].includes(h)||!(o.budget>=0&&o.limit>=0&&o.cadence>=1&&o.delay>=0))throw Error('Invalid protocol')
+  const T=o.horizon
+  if(![.1,.05,.025,.0125].includes(h)||!(o.budget>=0&&o.limit>=0&&o.cadence>=1&&o.delay>=0)||!(T>=4&&T%4===0))throw Error('Invalid protocol')
   const [a,b,c,d,m]=Array.from({length:5},()=>new Float64Array(16))
   const rows=[],states=[],orders=[],Z=[],auc=[0,0,0,0],path=[]
   let w=neutral,boost,empty=null,turn=0,switches=0,spent=0
-  for(let k=0;k<=24*n;k++){
+  for(let k=0;k<=T*n;k++){
    if(k%n===0){
     const t=k/n
     rows.push([x[2],x[6]+x[7],x[10]])
     if(keep){path.push(x[1]+x[2]+x[6]+x[7]+x[10]);states.push(Array.from(x))}
-    if(t<24&&t%4===0){
-     let rule=rules[t/4],z=rule.left||keep?observe(rows,t,e,o):null
+    if(t<T&&t%4===0){
+     let rule=rules[Math.min(rules.length-1,t/4)],z=rule.left||keep?observe(rows,t,e,o):null
      if(z&&o.meter)z.push(x[15]+spent)
      let next=decision(rule,z)
      if(t){
@@ -126,12 +130,12 @@ const Cohort=(()=>{
      if(keep){orders.push(w);Z.push(z)}
     }
    }
-   const weight=k===0||k===24*n?.5*h:h
+   const weight=k===0||k===T*n?.5*h:h
    auc[0]+=(x[6]+x[7])*weight;auc[1]+=x[2]*weight;auc[2]+=x[1]*weight;auc[3]+=x[10]*weight
    const cap=Math.max(0,(o.limit-x[15]-spent)/h)
    if(cap<1e-9&&empty===null)empty=k*h
-   if(k===24*n)break
-   const F=e.pulse[Math.floor(k*2/n)]
+   if(k===T*n)break
+   const F=e.pulse[Math.floor(k*2/n)]||[0,0,0]
    rate(x,a,p,boost,F,cap)
    for(let j=0;j<16;j++)m[j]=x[j]+h*.5*a[j]
    rate(m,b,p,boost,F,cap)

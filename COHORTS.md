@@ -65,6 +65,63 @@ Adding the final levels directly gives **11.59 with the meter versus 12.08 untre
 
 **Interpretation.** Adaptive allocation was useful for reducing average cumulative burden within this simulation. The incremental case for delayed biomarkers over a good timed schedule is weak. The work meter gives a stronger result when metering is accurate and cheap, particularly during the population shift. A policy intended to protect terminal levels or individual outcomes would need a different objective and fresh evaluation.
 
+## How much of this survives retraining and a different budget?
+
+[Full record](benchmarks/cohorts/extra.json) · [Per-training-set scores](benchmarks/cohorts/retraining.csv) · `bash tests/cohort-extra.sh`
+
+The published comparison trains one set of rules and scores it on held-out
+organisms. That tests the rules, not the procedure that produced them. Repeating
+the whole pre-specified training on 16 independent training cohorts and scoring
+every resulting rule set on one common held-out set separates the two.
+
+| Comparison | Training sets won | Mean difference | Range |
+| --- | --- | --- | --- |
+| meter over clock | 16 of 16 | +0.91 pp | +0.33 to +2.17 pp |
+| adaptive over clock | 13 of 16 | +0.32 pp | -0.42 to +1.58 pp |
+| meter over adaptive | 16 of 16 | +0.58 pp | +0.09 to +0.99 pp |
+| adaptive over static | 16 of 16 | +2.09 pp | +0.70 to +2.76 pp |
+| clock over static | 16 of 16 | +1.77 pp | +0.83 to +2.34 pp |
+
+The ordering is robust and the size of the gap is not. The work meter beats a
+good timed schedule on every training set, by between 0.33 and 2.17 points. Delayed
+biomarkers beat the clock on 13 of 16, losing by as much as 0.42 points on the other
+three, which is consistent with the weak incremental case reported above.
+
+### The shared budget is doing some of the work
+
+Every policy draws on one pooled allowance of 7.252 work units. Demand across the
+held-out organisms averages 7.89 units and runs from 3.16 to 17.22, and 53% of organisms
+want more than the cap allows. The cap, not the controller, is often the binding
+constraint. Giving each organism its own allowance, scaled to keep the same mean
+spend, changes the answer:
+
+| Strategy | Shared budget | Its own budget |
+| --- | --- | --- |
+| meter | 9.29% | 6.64% |
+| adaptive | 8.40% | 7.60% |
+| clock | 8.34% | 8.03% |
+| static | 6.00% | 6.71% |
+| resource | 5.75% | 5.59% |
+| enzyme | 2.90% | 3.35% |
+| mito | 6.36% | 4.61% |
+
+The meter falls from first to behind the clock. Much of its advantage was
+spending the allowance that other organisms left unused, which is a real benefit
+of pooling but not better timing. Any claim that feedback beats a schedule should
+say which of the two it means.
+
+### So does the horizon
+
+| Horizon | Best strategy | Its score | Meter | Clock |
+| --- | --- | --- | --- | --- |
+| 12 units | mito | 22.50% | 17.27% | 16.33% |
+| 24 units | meter | 9.29% | 9.29% | 8.34% |
+| 48 units | clock | 4.06% | 2.87% | 4.06% |
+
+Over a short run the fixed mitochondrial plan wins, over the published 24 units
+the meter wins, and over a long run the clock wins and the mitochondrial plan
+turns negative. The benchmark reports 24 only.
+
 ## Other experiments in the same workspace
 
 - **Virtual populations** changes the parameter distribution and threshold. Follow first crossings, persistent impairment, recovery and selection among organisms still below threshold. These are synthetic state events.
