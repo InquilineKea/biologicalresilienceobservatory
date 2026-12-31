@@ -2,6 +2,11 @@
 
 [Open the offline study](dist/index.html#restriction) · [Assay inputs](benchmarks/calibration/repair-input.json) · [Injury and reserve measurements](benchmarks/calibration/measurements.json) · [All crossings](benchmarks/calibration/repair-crossings.csv) · [Repair and damage](benchmarks/calibration/repair-effects.csv)
 
+> **Read this first.** The three window limits below are the middle of wide ranges,
+> not cutoffs. Energy supply, not the DNA repair link, is what moves them. The
+> restriction benefit is fitted rather than emergent, and there is no hormesis in
+> this model. Each of those four statements is quantified further down.
+
 **A cell can have more repair capacity and still accumulate more damage.** At 35% sustained energy reduction, the older profile with a weaker induced response starts the challenge with 6.6% more nuclear base excision repair (BER) capacity. It completes 42.4% less BER over the following 14 model units and accumulates 24.7% more damage than its full-supply control. Restoring supply when stress starts changes the result to 4.0% more completed BER and 11.9% less damage. These are predictions of the model.
 
 ![Upper limits of protection and damage at 35% under two alternative repair models](dist/calibration.svg)
@@ -38,6 +43,32 @@ Each pair starts at the same reserves and receives the same external pulse. Seve
 | Older, weaker gain and NADPH at 70% | 23.1% | 20.3% | 1.066× | 25.0% higher |
 | All three reserves at 70%, young gain | 16.2% | 15.6% | 1.332× | 85.0% higher |
 
+### Mitochondria per milligram or per gram of tissue
+
+The respiration paper gives oxygen consumption per milligram of mitochondrial
+protein, and the ratio 0.872 used above is that. The same paper's Table 1 also
+reports mitochondrial yield falling from 16.8 to 12.3 mg per gram of kidney
+(P = 0.0002). If the model's mitochondrial term stands for the work available to
+a gram of tissue rather than to a fixed mass of mitochondria, the right scale is
+0.872 x 0.732 = **0.638**, and the two scenarios **Mitochondria counted per gram
+of tissue** and **Older reserves, mitochondria per gram** carry it through.
+
+Under the per-gram scale the older profiles keep almost no protective window:
+the limit falls from 36.1% to about 3.7% with the young gain, and disappears
+entirely with the fitted older gain.
+
+**Treat that as a boundary case, not as a finding.** Three things qualify it.
+The full-supply control is itself close to collapse at that setting, with a
+burden of 77.2 against 27.7 at the per-milligram scale and 9.6 in the young
+reference, so both arms are deep in a regime the model was never fitted in. The
+limit is not smooth through that region: between mitochondrial scales of 0.66
+and 0.65 the control's burden jumps from 41.9 to 65.0, and the limit moves
+non-monotonically before reaching zero near 0.63. And which scale is correct is
+a modelling question the experiment does not answer, since nothing in the data
+says whether the term means a fixed mass of mitochondria or a fixed mass of
+tissue. The honest summary is that the older-animal result depends on an
+unforced choice of units, and that under one of the two choices it goes away.
+
 **Where the choice of assay matters most.** At 35% reduction with older reserves and young gain, the nuclear scenario predicts 11.4% less damage. The mitochondrial scenario predicts 5.1% more. Even a conclusion about the direction of protection can depend on which DNA compartment represents the cell.
 
 **Challenge and recovery matter.** The nuclear limits for young, older reserves alone and older with weaker gain are 38.3%, 36.2% and 26.0% under combined oxidant, carbonyl and DNA stress. Restoring full supply at oxidant onset gives 50.9%, 36.8% and 35.3%. The size of the effect at a particular dose can vary even when two windows end close together. Each profile has a different baseline. A more fragile control can make relative improvement look larger.
@@ -65,6 +96,14 @@ The weak NADPH sensitivity here applies to this particular glutathione cycle, wo
 | 40% | 61.7 | 52.2 | 51.3 |
 | 50% | 52.7 | 57.3 | 75.6 |
 
+**Calories were not the only thing restricted.** The mouse study used a complete
+diet reduced as a whole, so protein intake fell in proportion to energy. The same
+paper reports that protein restriction contributes independently and additively to
+the protection, with leptin partly mediating it. This model has a single supply
+term and attributes the entire effect to energy. Every gain fitted here therefore
+absorbs a protein contribution of unknown size, and no statement about "energy
+reduction" in this report separates the two.
+
 The simulated proxy integrates daily damage at times 0, 1, 2 and 3 by the trapezoid rule, relative to the matching unrestricted control. A fixed oxidant input of 0.75 × 0.85 for two time units represents the challenge. The model contains no kidney clearance or urea metabolism. Treating one model unit as one day for this comparison is an assumption.
 
 We searched gains from 0 to 4 at 0.02 spacing. Generalized least squares on log ratios uses independent arm variances estimated as `(SEM_pixels² + 1) / height_pixels²` with a shared control variance in every covariance entry. The extra pixel represents annotation uncertainty. The preferred gain is **2.06**. Across the five treated groups the root mean squared error fell from 22.7 to 7.4 percentage points. Omitting each dose in turn raises it to 12.6 points. The 50% omission misses by 22.8 points. The model also misses the observed rebound at 40%. The high-dose shape is poorly constrained. Substituting half or two model units per day gives gains of 3.68 and 1.56. [Per-dose results](benchmarks/calibration/mouse.csv) · [Sensitivity fits](benchmarks/calibration/fit.json)
@@ -73,7 +112,26 @@ We searched gains from 0 to 4 at 0.02 spacing. Generalized least squares on log 
 
 [Andrianova et al. (2018), Figure 1](https://www.mdpi.com/2073-4409/7/10/178) measured blood urea nitrogen (BUN) 48 hours after injury. For 35% restriction over four weeks, we used the 12-month and 20–23-month contrasts. A single older gain fits log ratios of damage at time 2 to BUN ratios, weighted by uncertainty from both arms. We interpolate model log ratios and search at 0.01 resolution. The fitted older gain is **0.46**, with an intermediate gain of **0.973** from the geometric mean of 2.06 and 0.46. These effective gains can absorb differences in animal species, injury or experimental design.
 
-The young 2018 dose labels conflict. The Results give 33.6 mM at 25% and 18.6 mM at 35% against 55.1 mM in controls. Figure 1A switches the doses. Both readings are recorded and excluded from fitting and scoring. We use the text for the older control SEM. Using its shorter plotted error bar moves the gain to 0.49.
+The young 2018 dose labels conflict in the paper. The Results give 33.6 mM at 25%
+and 18.6 mM at 35% against 55.1 mM in controls; Figure 1A switches them. Earlier
+releases called this unresolvable and dropped both readings.
+
+**The paper resolves it itself.** It states that only 35% was tested in adult and
+old rats, because that dose showed higher efficiency in young rats. That is only
+consistent with the Results text, where 35% is the stronger dose. Both readings
+stay on record, neither enters the fit, and the text reading is now scored as a
+held-out check, with this result:
+
+| Restored 2018 young contrast | Observed | Model | Miss |
+|---|---:|---:|---:|
+| 25% restriction | 39.0% saved | 45.5% | 6.5 points |
+| 35% restriction | 66.2% saved | 47.3% | 19.0 points |
+
+The 35% point is missed by about nineteen points, outside the interval implied by
+the reported standard errors, and in the direction of the model being too
+pessimistic about young animals. Excluding it made the transfer error look better
+than it is. We use the text for the older control SEM; using its shorter plotted
+error bar moves the gain to 0.49.
 
 The [2020 study, Figure 2B](https://www.aging-us.com/article/103960/text) was held out of both fits. We assumed full supply after injury. This study used four weeks of restriction for young rats and eight weeks for old rats, complicating age comparisons. The research group overlaps with the 2018 study.
 
@@ -88,9 +146,93 @@ The old-group differences did not establish significant protection. On the **two
 
 We then applied each BER link without refitting either gain. The nuclear version gives 7.4 points of mouse error and 6.5 on the held-out rats. The mitochondrial alternative gives 12.2 and 8.0. Matching either repair assay is an in-sample constraint. Neither kidney injury series measures DNA repair.
 
+### The repair link is not what sets the window
+
+A fourth setting, **No repair change**, holds the repair step at its unrestricted
+rate. Comparing all four on the young reference under sustained oxidant stress:
+
+| DNA repair assumption | Young window limit | Mouse RMSE | Held-out rat RMSE |
+|---|---:|---:|---:|
+| Kidney injury fit alone | 42.8% | 7.4 | 6.6 |
+| Nuclear assay (published default) | 42.3% | 7.4 | 6.5 |
+| No repair change at all | 39.8% | 8.5 | 7.0 |
+| Mitochondrial assay | 36.9% | 12.2 | 8.0 |
+
+Every repair assumption on offer, including deleting the link, moves the limit
+within a span of about six points. The constants-level resampling below moves it
+by more than twenty. The repair assay decides which mechanism story the page
+tells; energy supply decides the number.
+
+### How well does the machinery earn its place?
+
+Two one-parameter curves were fitted to the same five doses, with the same
+generalized least squares loss and the same leave-one-out treatment:
+
+| Model | Free parameters | Loss | RMSE | Leave-one-out RMSE |
+|---|---:|---:|---:|---:|
+| Saturating curve, exp(-a S) with S = r/(r+0.18) | 1 | 0.54 | 3.4 | 4.4 |
+| The fifteen-state simulator | 1 fitted gain, ~20 assumed | 3.02 | 7.4 | 12.6 |
+| The same benefit at every dose | 1 | 4.06 | 8.2 | 10.4 |
+
+The one-line curve fits better in sample and predicts a held-out dose roughly
+three times more accurately. The dose response in these data is real and the
+simulator reproduces its shape, but the data do not support the machinery, and
+they do not support the sharp drop-off the simulator puts at high doses. The
+simulator earns its place by connecting the dose response to reserves, work and
+repair, which the curve cannot do; it does not earn it on predictive accuracy.
+[Baseline fits](benchmarks/calibration/fit.json)
+
 ## Uncertainty and reproducibility
 
+### Sampling uncertainty in the fitted gains
+
 Two thousand normal draws of the aggregate log contrasts use seed 37015, one shared mouse control per draw and refitting of both gains. Under the **injury fit alone**, central 95% ranges for the sustained oxidant window are 38.5–45.8% (young), 35.2–36.5% (older reserves) and 16.5–34.8% (older with weaker response). These ranges cover gain sampling uncertainty only. They exclude uncertainty in the assay links, scoring weights, interventions, reserves and species transfer. [Draws](benchmarks/calibration/parameter-draws.csv) · [Window ranges](benchmarks/calibration/uncertainty.json)
+
+### Uncertainty in the constants nobody measured
+
+The interval above moves one number. Most of this model is constants that were
+chosen rather than measured: 16 shape constants in the restriction model and 59 rate
+coefficients inside the network. `tests/robustness.js` multiplies each by
+independent lognormal noise of 25%, refits both gains against the same rodent
+data, recomputes the three limits, and keeps only the draws whose refit still
+fits the mouse dose series (loss below the chi-square 0.95 point, 9.49). Nothing
+in `src/` is edited: the harness rewrites the two source files in memory and
+fails loudly if an expression it expects has moved.
+
+| What moves | Draws kept | Young | Older reserves | Older + weaker response |
+|---|---:|---:|---:|---:|
+| Fitted gains only (above) | 2000 | 38.5–45.8% | 35.2–36.5% | 16.5–34.8% |
+| Restriction constants | 182 of 400 | 38.7–48.5% | 22.6–41.2% | 0.0–36.5% |
+| Restriction and network constants | 133 of 400 | 33.4–57.9% | 19.1–47.4% | 3.7–40.5% |
+
+Central 95% ranges over the kept draws. The published numbers sit near the middle
+of each.
+
+**What survives and what does not.** Across the draws that still fit the data,
+the ordering young ≥ older reserves ≥ older with weaker response holds in
+93% of them, and the weakest profile is harmed at 35% reduction in 90%.
+Those two statements are robust. The published claim that older reserves alone
+still gain at 35% is not: it is positive in 55% of draws, which is a coin toss,
+and it should not be quoted as a result.
+
+The 25% spread is a stated assumption, not a measurement. It is wide enough to
+cover the kind of error a hand-chosen rate constant carries and narrow enough
+that most draws still fit. Draws are run at the same 0.05 time step as the
+primary pipeline; the nominal limits recomputed through this harness agree with
+the main pipeline to 0.02 points. [Every draw](benchmarks/calibration/robustness.csv) · [Summary](benchmarks/calibration/robustness.json)
+
+### What this model does not contain
+
+* **Hormesis.** A mild stress before a larger one never protects here, across
+  pre-doses from 0.05 to 0.75, gaps of 1 to 12 model units, oxidant, carbonyl and
+  lesion inputs, and matched or crossed stress types. Every case is slightly to
+  badly worse on total damage. The network's damage-driven adaptation state does
+  rise and does limit the harm, but it never overshoots into protection.
+* **An emergent restriction benefit.** The benefit comes from the
+  nutrient-triggered defense program, whose strength was fitted to the mouse
+  doses. With that gain at zero, unchallenged restriction of 10 to 35% changes
+  total burden by less than 0.2%. The test suite checks this, so the statement
+  cannot quietly stop being true.
 
 Run `bash tests/calibration.sh` in a working copy on macOS. The pipeline uses the system JavaScript interpreter, Python standard library and gzip. It starts with the two measurement records, regenerates the fits, sweeps, diagnostics, graphic and standalone HTML. No downloads are needed. Running `python3 -IS build.py` alone reuses the archived outputs.
 

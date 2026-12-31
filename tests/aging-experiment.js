@@ -29,6 +29,7 @@ function runExperiment(stage,D,fit,args){
  const g=fit.mouse.gain,h=fit.age.gain,adult=fit.age.adult
  const cases=Object.fromEntries(Object.keys(controls).map(k=>[k,{...profile(k),gain:g}]))
  Object.assign(cases,{adultFit:{...cases.adult,gain:adult},oldFit:{...cases.old,gain:h},oldLowFit:{...cases.oldLow,gain:h},gainOnly:{...cases.young,gain:h},
+    oldPerGramFit:{...cases.oldPerGram,gain:h},
     salvage:{...cases.young,salvage:.7},renewal:{...cases.young,renewal:.7}})
  if(stage==='transfer'){
   return rows.map(r=>{
@@ -81,7 +82,7 @@ function runExperiment(stage,D,fit,args){
  }
  if(stage==='limits'){
   const out={}
-  for(const name of ['young','old','oldLow','oldFit','oldLowFit']){
+  for(const name of ['young','old','oldLow','oldFit','oldLowFit','oldPerGram','oldPerGramFit']){
    const bounds=fit.intervals[name.endsWith('Fit')?'old':'young']
    for(const post of ['refeed','sustained'])for(const stress of [0,3]){
     const base={...cases[name],stress,post}
@@ -110,6 +111,13 @@ function runExperiment(stage,D,fit,args){
    const a=A.run(q,0),b=A.run(q,.35)
    check(a.nad<=q.nad&&a.ph<=q.ph&&near(a.dose,b.dose)&&b.spent<=b.supply+1e-9,'resources '+key)
    check(near(a.auc3,A.run({...q,gain:0},0,true).auc3),'zero restriction '+key)
+  }
+  // The restriction benefit is not emergent. Switch off the nutrient-triggered defense
+  // program and an unchallenged cell gains nothing from eating less, at any dose.
+  for(const cut of [.1,.2,.35,.5,.6]){
+   const quiet={gain:0,post:'sustained',stress:0,load:.05},saved=A.contrast(quiet,cut).total
+   check(saved<=.5,'no benefit without the defense program at '+cut)
+   if(cut<=.35)check(saved>-.5,'and no cost either, at moderate doses: '+cut)
   }
   const test=A.windows([0,1,-1,2,2].map((v,i)=>({cut:i*.1,total:v})),'total')
   check(test.length===2&&near(test[0][0],0)&&near(test[0][1],.15)&&near(test[1][0],.2+.1/3)&&test[1][1]===null,'disjoint intervals')

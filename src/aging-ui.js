@@ -2,10 +2,11 @@
 const AgeUI=(()=>{
  const X=CRStudy,A=CRReserve,f=X.fit,m=f.mouse,main=$('cr')
  const metrics={total:'Total burden · 14 units',peak:'Peak excess · pulse',excess:'Excess area · 14 units',auc3:'Daily area · 3 units',at2:'Burden at 2 units'}
- const presets={oldFit:'Older reserves + weaker response',oldLowFit:'Also reduce NADPH',old:'Older reserves alone',oldLow:'Older reserves + low NADPH',adultFit:'Intermediate + fitted response',adult:'Intermediate reserves',young:'Young reference',gainOnly:'Weaker response alone',nad:'Lower NAD⁺ alone',ph:'Lower NADPH alone',mito:'Lower mitochondrial work',triple:'All three at 70%',salvage:'Lower NAD⁺ salvage alone',renewal:'Lower NADPH renewal alone'}
+ const presets={oldFit:'Older reserves + weaker response',oldLowFit:'Also reduce NADPH',old:'Older reserves alone',oldLow:'Older reserves + low NADPH',adultFit:'Intermediate + fitted response',adult:'Intermediate reserves',young:'Young reference',gainOnly:'Weaker response alone',nad:'Lower NAD⁺ alone',ph:'Lower NADPH alone',mito:'Lower mitochondrial work',mitoPerGram:'Mitochondria counted per gram of tissue',oldPerGram:'Older reserves, mitochondria per gram',oldPerGramFit:'Older reserves per gram + weaker response',triple:'All three at 70%',salvage:'Lower NAD⁺ salvage alone',renewal:'Lower NADPH renewal alone'}
  const sliders={nad:'NAD⁺ pool ceiling',ph:'NADPH pool ceiling',mito:'Mitochondrial work',gain:'Induced defense gain',salvage:'NAD⁺ salvage rate',renewal:'NADPH renewal rate'}
  const pct=x=>Number((100*x).toFixed(1))+'%',one=z=>Number(z).toFixed(1),change=z=>Math.abs(z)<.05?'No change':one(Math.abs(z))+'% '+(z>0?'lower':'higher')
  const heading=(type,title)=>`<h2>${icon(type)} ${title}</h2>`
+ const lim=mode=>{const c=CRRepair.curves[mode+'-young-sustained-0'];return c?one(100*c[0])+'%':'not computed'}
  const names=(d,current)=>Object.entries(d).map(([k,v])=>`<option value="${k}" ${k==current?'selected':''}>${v}</option>`).join('')
  const src=(url,t)=>`<a href="${url}" target="_blank" rel="noreferrer">${t} ↗</a>`
  const format=(k,v)=>k==='gain'?v.toFixed(2)+'×':pct(v)
@@ -20,14 +21,14 @@ const AgeUI=(()=>{
  function open(){
   leave()
   main.innerHTML=`<div class="age"><section class="intro"><div><div class="kicker">Calorie restriction <i></i> Rodent data &amp; model</div><h1>How does the protective window change with age?</h1>
-  <p>Compare the same stress at full and reduced supply. Each profile has its own full-supply control.</p></div>
+  <p>A simulated kidney cell is put under the same stress twice, once fed normally and once on less energy. Below some level of restriction the restricted cell takes less damage. Above it, more. That crossing point is the protective window, and this page asks how far it moves when the cell has less to spend. The model is fitted to mouse and rat kidney injury data. It says nothing about people, other organs or lifespan.</p></div>
   <div class="tools"><button id="aHistory">Time courses ${icon('arrow',15)}</button><button id="aInfo">${icon('info',15)} Methods</button></div></section>
   <div class="aglayout"><aside class="crbox crinputs">
   <div class="row">${heading('tune','Reserve profile')}<button class="bare" id="aReset">${icon('reset',15)} Reset</button></div>
   <label>Model scenario<select id="aChoose">${names(presets,chosen)}<option value="custom" disabled ${!chosen?'selected':''}>Custom</option></select></label>
   ${['nad','ph','mito','gain'].map(slider).join('')}
   <details><summary>Renewal rates</summary>${['salvage','renewal'].map(slider).join('')}<p>Pool size and renewal rate can change independently.</p></details>
-  <label>DNA repair model<select id="aLink">${names({nuclear:'Nuclear BER assay',mitochondrial:'Mitochondrial BER assay',original:'Kidney injury fit alone'},link)}</select></label>
+  <label>DNA repair model<select id="aLink">${names({nuclear:'Nuclear BER assay',mitochondrial:'Mitochondrial BER assay',original:'Kidney injury fit alone',none:'No repair change'},link)}</select></label>
   <label>After the challenge begins<select id="aPost">${names({sustained:'Maintain restriction',refeed:'Restore full supply'},post)}</select></label>
   <label>Stress source<select id="aStress">${names(Restriction.names,stress)}</select></label>
   <p class="agcall">The animal studies tested restriction before kidney injury. Every window here is a model projection.</p>
@@ -46,6 +47,7 @@ const AgeUI=(()=>{
    ${heading('layers','Does restriction increase DNA repair?')}
    <p>${src(CRRepair.source.article,'Stuart et al. (2004)')} measured uracil-initiated base excision repair (BER) synthesis in mouse kidney extracts after long-term 40% restriction. Relative to controls, <b>nuclear repair rose about 42%</b> and <b>mitochondrial repair fell about 30%</b>. Liver nuclear repair rose about 26%, without statistical significance.</p>
    <p>Use <b>DNA repair model</b> to apply either kidney measurement to the same downstream repair step. Each matches one long-term observation. Seven-unit curves are projections. The model has one DNA compartment and cannot predict the two compartments simultaneously.</p>
+   <p><b>The repair link is not what sets the window.</b> For the young reference under sustained oxidant stress the limit is ${lim('original')} with the kidney injury fit, ${lim('nuclear')} with the nuclear assay, ${lim('none')} with no repair change at all and ${lim('mitochondrial')} with the mitochondrial assay. Every repair assumption on offer, including removing the link, moves the limit by about six points. Moving the energy supply and network constants inside what the data allow moves it by more than twenty. Energy supply is doing the work.</p>
   </section>
   <section class="agevidence crbox" id="aEvidence">
     <div class="row">${heading('flask','How well did the original kidney injury fit transfer?')}<button id="aExport">${icon('download',15)} Export data</button></div>
@@ -115,7 +117,7 @@ const AgeUI=(()=>{
   },120)
  }
  const line=(x,y,u,v,c='line',d='')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="var(--${c})" ${d}/>`
- const txt=(x,y,t,a='middle',c='dim',z=13)=>`<text x="${x}" y="${y}" font-size="${z}" fill="var(--${c})" text-anchor="${a}">${t}</text>`
+ const txt=(x,y,t,a='middle',c='dim',z=13,extra='')=>`<text x="${x}" y="${y}" font-size="${z}" fill="var(--${c})" text-anchor="${a}" ${extra}>${t}</text>`
  const dot=(x,y,c,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--${c})" stroke="var(--panel)" stroke-width="1.4"/>`
  const curve=(arr,c,w=3,attr='')=>`<polyline fill="none" stroke="var(--${c})" stroke-linecap="round" stroke-linejoin="round" stroke-width="${w}" points="${arr.map(v=>v.join(',')).join(' ')}" ${attr}/>`
  const svg=(w,h,title,s)=>`<svg width="100%" viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}"><title>${title}</title>${s}</svg>`
@@ -125,7 +127,7 @@ const AgeUI=(()=>{
   const ww=820,hh=284,x=v=>61+v*1040,y=v=>129-1.10*v
   const spans=curves.map(c=>metric==='total'?c.roots:A.windows(c.points,metric))
   let g=`<defs><clipPath id="agMask"><rect x="60" y="14" width="730" height="226"/></clipPath></defs><rect x="61" y="19" width="728" height="110" fill="var(--a)" opacity=".035"/>`
-  for(let v of [-100,-50,0,50,100])g+=line(61,y(v),789,y(v),v?'grid':'dim')+txt(50,y(v)+4,(v>0?'+':'')+v+'%','end')
+  for(let v of [-100,-50,0,50,100])g+=line(61,y(v),789,y(v),v?'grid':'dim')+txt(52,y(v)+4,(v>0?'+':v<0?'\u2212':'')+Math.abs(v)+'%','end',v>0?'a':v<0?'b':'dim',v?14:13)
   for(let j=0;j<=7;j++)g+=txt(x(j/10),259,(j*10)+'%')
   g+=txt(425,280,'Modeled supply reduction')+line(x(mark/40),18,x(mark/40),239,'dim','stroke-dasharray="4 5"')
   for(const [j,c] of curves.entries()){
@@ -149,13 +151,19 @@ const AgeUI=(()=>{
   const at=['Young','Reserves only','Your profile']
   $('aNumbers').innerHTML=curves.map((c,j)=>`<div><small>${at[j]} · window limit</small><strong style="color:var(--${colors[j]})">${interval(spans[j])}</strong><span>${change(c.points[mark][metric])} at ${pct(mark/40)}</span></div>`).join('')
   let band=''
-  if(link==='original'&&metric==='total'&&post==='sustained'&&stress===0&&X.uncertainty[chosen]){
-   const b=X.uncertainty[chosen]
-   band=` Resampled limits for your profile span <b>${one(b[0])}–${one(b[2])}%</b> (central 95%, gain uncertainty only).`
+  if(metric==='total'&&post==='sustained'&&stress===0){
+   const slot={young:'young',old:'old',oldFit:'weak'}[chosen]
+   const R=X.robustness&&X.robustness.modes.crnet
+   if(slot&&R){
+    const b=R.limits[slot]
+    band=` <b>How firm is this?</b> Refitting with every unmeasured constant moved by 25% gives limits from <b>${one(b[0])}% to ${one(b[2])}%</b> for this profile, across the ${R.fitsData} of ${R.drawn} draws that still fit the rodent data. The gain interval alone, shown in earlier versions, was far narrower.`
+   }else if(R){
+    band=` Limits for a custom profile carry the same uncertainty as the named ones: refitting with the unmeasured constants moved by 25% spans tens of points, not the width of the gain interval.`
+   }
   }
   const v=curves[2].points[mark],full=curves[2].points[0]
   $('aRepair').innerHTML=`<b>DNA repair at ${pct(mark/40)} reduction</b><span>Capacity at pulse onset <b>${v.capacity.toFixed(3)}×</b></span><span>Completed repair over 14 units <b>${full.completed>1e-10?(v.completed/full.completed).toFixed(3)+'×':'No control flux'}</b></span><small>Relative to your full-supply control. ${v.completed===0?'No repair was completed in this interval.':''} Completion depends on lesion load and available work. A lower count can also mean fewer lesions needed repair.</small>`
-  $('aNote').innerHTML=`Positive means less damage. Negative means more. The chart clips losses beyond 100%. ${metric==='total'?'Sign changes are refined by bisection.':'Limits use linear interpolation on a 2.5-point grid.'}${band}`
+  $('aNote').innerHTML=`A <b style="color:var(--a)">+</b> value means less damage than the same profile at full supply; a <b style="color:var(--b)">\u2212</b> value means more. The chart clips losses beyond 100%. ${metric==='total'?'Sign changes are refined by bisection.':'Limits use linear interpolation on a 2.5-point grid.'}${band}`
  }
  function evidence(){
   let s='',x=j=>52+j*87,y=v=>196-1.45*(v-20)
@@ -180,7 +188,9 @@ const AgeUI=(()=>{
    }
   })
   $('aRats').innerHTML=svg(508,244,'Rat study comparisons, lower blood urea nitrogen after restriction, percent.',s)
-  $('aRecords').innerHTML=`<p>The 2018 Results assign 33.6 mM to 25% and 18.6 mM to 35% in young rats. Figure 1A reverses those labels. Both young contrasts were excluded. Figure 1C and the text also differ on the old control SEM. The fit uses the text and reports a sensitivity check.</p>
+  const resolved=X.transfer[1],missPP=100*((1-resolved.measured)-(1-resolved.age))
+  $('aRecords').innerHTML=`<p>The 2018 Results assign 33.6 mM to 25% and 18.6 mM to 35% in young rats, and Figure 1A reverses those labels. The paper settles it: only 35% was tested in adult and old rats, because that dose worked better in young ones. The text reading is now scored as a held-out check and the figure reading stays on record. Neither enters the fit.</p>
+  <p>On that restored 35% point the young rats lost <b>${one(100*(1-resolved.measured))}%</b> of their injury while the model predicts <b>${one(100*(1-resolved.age))}%</b>, so it <b>undershoots by ${one(Math.abs(missPP))} points</b>, outside the reported interval. Leaving the point out made the fit look better than it is. Figure 1C and the text also differ on the old control SEM; the fit uses the text and reports a sensitivity check.</p>
   <div class="agscroll"><table><thead><tr><th>Study</th><th>Age, months</th><th>Weeks</th><th>Cut</th><th>Control, mM</th><th>Restricted, mM</th><th>Role</th></tr></thead><tbody>${X.data.rats.slice(1).map(r=>`<tr><td>20${r[0].slice(3)} · ${r[10]}</td><td>${r[2]}</td><td>${r[3]/7}</td><td>${pct(r[4])}</td><td>${r[5]} ± ${r[6]}</td><td>${r[7]} ± ${r[8]}</td><td>${r[9]}</td></tr>`).join('')}</tbody></table></div>
   <p>The mouse fit uses relative serum urea area and the age fit uses relative rat BUN at 48 hours. The simulator approximates both using relative damage. It does not simulate kidney clearance. Older pool and work settings draw on ${src(X.data.resources.nad.article,'mouse kidney NAD⁺')} and ${src(X.data.resources.mito.article,'rat mitochondrial respiration')}. The separate 70% NADPH scenario is hypothetical.</p>`
  }

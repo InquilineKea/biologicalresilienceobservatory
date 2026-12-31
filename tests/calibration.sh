@@ -8,6 +8,7 @@ osascript -l JavaScript tests/aging-run.js checks > "$out/checks.json"
 bash tests/aging-sweep.sh
 bash tests/aging-draws.sh
 python3 -IS tests/aging-report.py
+bash tests/robustness.sh
 python3 -IS python-reference/calibration.py
 bash tests/repair.sh
 python3 -IS tests/calibration-figure.py

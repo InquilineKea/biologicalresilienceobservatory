@@ -99,3 +99,43 @@ oldLowFit-sustained-3,highGain,1.38,7,0.05,0.000 to 35.123,2.358171137071663
 oldLowFit-sustained-3,length28,0.46,28,0.05,0.000 to 30.029,-4.51209794481775
 oldLowFit-sustained-3,smallStep,0.46,7,0.025,0.000 to 26.328,-10.992427086461888
 oldLowFit-sustained-3,original,1,7,0.05,0.000 to 33.625,-2.368711308386895
+oldPerGram-refeed-0,lowGain,1.48,7,0.05,0.000 to 14.949,-5.334254794604121
+oldPerGram-refeed-0,highGain,2.58,7,0.05,0.000 to 18.747,-4.628928733941495
+oldPerGram-refeed-0,length28,2.06,28,0.05,none,-3.517858344810043
+oldPerGram-refeed-0,smallStep,2.06,7,0.025,0.000 to 17.093,-4.94926155974853
+oldPerGram-refeed-0,original,1,7,0.05,0.000 to 12.783,-5.677393565694633
+oldPerGram-refeed-3,lowGain,1.48,7,0.05,0.000 to 14.250,-4.786350403306594
+oldPerGram-refeed-3,highGain,2.58,7,0.05,0.000 to 18.055,-4.204590560916044
+oldPerGram-refeed-3,length28,2.06,28,0.05,none,-3.326481744979537
+oldPerGram-refeed-3,smallStep,2.06,7,0.025,0.000 to 16.396,-4.468930600693488
+oldPerGram-refeed-3,original,1,7,0.05,0.000 to 12.126,-5.069068987003744
+oldPerGram-sustained-0,lowGain,1.48,7,0.05,none,-8.41888664068422
+oldPerGram-sustained-0,highGain,2.58,7,0.05,0.000 to 7.422,-8.01493690442201
+oldPerGram-sustained-0,length28,2.06,28,0.05,none,-4.106457894946591
+oldPerGram-sustained-0,smallStep,2.06,7,0.025,0.000 to 3.340,-8.19927736184589
+oldPerGram-sustained-0,original,1,7,0.05,none,-8.6123971292573
+oldPerGram-sustained-3,lowGain,1.48,7,0.05,none,-8.545181118057688
+oldPerGram-sustained-3,highGain,2.58,7,0.05,none,-8.20473840100233
+oldPerGram-sustained-3,length28,2.06,28,0.05,none,-4.084327686366573
+oldPerGram-sustained-3,smallStep,2.06,7,0.025,none,-8.360108674833944
+oldPerGram-sustained-3,original,1,7,0.05,none,-8.708193003432307
+oldPerGramFit-refeed-0,lowGain,0.12,7,0.05,0.000 to 6.630,-6.375301989860693
+oldPerGramFit-refeed-0,highGain,1.38,7,0.05,0.000 to 14.492,-5.403791574419525
+oldPerGramFit-refeed-0,length28,0.46,28,0.05,none,-3.7381674043904134
+oldPerGramFit-refeed-0,smallStep,0.46,7,0.025,0.000 to 9.698,-6.0938747420123285
+oldPerGramFit-refeed-0,original,1,7,0.05,0.000 to 12.783,-5.677393565694633
+oldPerGramFit-refeed-3,lowGain,0.12,7,0.05,0.000 to 5.232,-5.643723393840938
+oldPerGramFit-refeed-3,highGain,1.38,7,0.05,0.000 to 13.824,-4.84365642019482
+oldPerGramFit-refeed-3,length28,0.46,28,0.05,none,-3.5262420880892043
+oldPerGramFit-refeed-3,smallStep,0.46,7,0.025,0.000 to 8.812,-5.412056730753223
+oldPerGramFit-refeed-3,original,1,7,0.05,0.000 to 12.126,-5.069068987003744
+oldPerGramFit-sustained-0,lowGain,0.12,7,0.05,none,-8.999733176603165
+oldPerGramFit-sustained-0,highGain,1.38,7,0.05,none,-8.458261096878662
+oldPerGramFit-sustained-0,length28,0.46,28,0.05,none,-4.255907400551129
+oldPerGramFit-sustained-0,smallStep,0.46,7,0.025,none,-8.844393254597339
+oldPerGramFit-sustained-0,original,1,7,0.05,none,-8.6123971292573
+oldPerGramFit-sustained-3,lowGain,0.12,7,0.05,none,-9.034441893673616
+oldPerGramFit-sustained-3,highGain,1.38,7,0.05,none,-8.57835197211132
+oldPerGramFit-sustained-3,length28,0.46,28,0.05,none,-4.218987732477064
+oldPerGramFit-sustained-3,smallStep,0.46,7,0.025,none,-8.903599327462741
+oldPerGramFit-sustained-3,original,1,7,0.05,none,-8.708193003432307

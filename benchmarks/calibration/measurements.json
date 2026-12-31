@@ -47,7 +47,7 @@
     "figure": "https://mdpi-res.com/cells/cells-07-00178/article_deploy/html/images/cells-07-00178-g001.png",
     "sha256": "46dca2d3aeef19b2aa894ea7b07c3c6ee8cd57fb954e64bd5e30c3dab3523cd8",
     "endpoint": "Blood urea nitrogen at 48 h in mM, mean and SEM, over 6 per injured group. Refeeding.",
-    "notes": "4 weeks. Panel A labels reverse the young doses relative to Results. Use neither for fitting. Panel C control SEM appears smaller than in text. Use text in primary fit. Old restricted bar digitized at x 3168, y 525.5, cap y 460.5, 0 and 80 ticks y 972 and 210.5, 3308 x 2435 image."
+    "notes": "4 weeks. Panel A labels reverse the young doses relative to Results. The paper resolves this itself: it states that only 35% was tested in adult and old rats because that dose showed higher efficiency in young rats, which matches the Results text and not Panel A. Both readings stay on record; neither enters the fit, and the text reading is now scored as a held-out check. Panel C control SEM appears smaller than in text. Use text in primary fit. Old restricted bar digitized at x 3168, y 525.5, cap y 460.5, 0 and 80 ticks y 972 and 210.5, 3308 x 2435 image."
   },
   "rat20": {
     "source": "Andrianova et al. Aging (2020), Results and Fig. 2B",
@@ -81,7 +81,7 @@
       5.4,
       33.6,
       3.8,
-      "disputed",
+      "resolved",
       "text"
     ],
     [
@@ -94,7 +94,7 @@
       5.4,
       18.6,
       2.4,
-      "disputed",
+      "resolved",
       "text"
     ],
     [
@@ -185,9 +185,12 @@
     },
     "mito": {
       "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3759985/",
-      "note": "Rat renal mitochondria at 6 vs 24 months. Table 2, high ADP, glutamate + malate, nmol O/min/mg, n=8 per group. Proxy for maximum available work, not spare capacity measured in vivo.",
+      "note": "Rat renal mitochondria at 6 vs 24 months. Table 2, high ADP, glutamate + malate, nmol O/min/mg, n=8 per group. Proxy for maximum available work, not spare capacity measured in vivo. Table 1 of the same paper reports mitochondrial yield falling from 16.8 to 12.3 mg per gram of kidney (P = 0.0002), so capacity per gram of tissue is 0.872 x 0.732 = 0.6385. Which scale is right depends on whether the model stands for a fixed mass of mitochondria or a fixed mass of tissue. Per mg stays primary; per gram is a named scenario.",
       "young": 215,
-      "old": 187.5
+      "old": 187.5,
+      "yieldYoung": 16.8,
+      "yieldOld": 12.3,
+      "yieldP": 0.0002
     },
     "scenarios": {
       "young": [
@@ -224,6 +227,16 @@
         1,
         1,
         0.872093023255814
+      ],
+      "mitoPerGram": [
+        1,
+        1,
+        0.6384966777408638
+      ],
+      "oldPerGram": [
+        0.7,
+        1,
+        0.6384966777408638
       ],
       "triple": [
         0.7,

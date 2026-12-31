@@ -13,7 +13,8 @@ conditioning='\n'.join(map(read,['reserves.js','maintenance.js','cohort.js','res
 analysis='\n'.join(map(read,['reserves.js','dynamics.js','warnings.js','decline-view.js','maintenance.js','ledger.js','protocol.js','bridge.js','cohort.js','restriction.js','aging.js','population.js','filters.js','design.js']))+'\nconst reserveAtlas='+atlas+',declineData='+decline+';\n'+ 'const interventionAtlas='+invest+';\n'+'const cohortAtlas='+population+';\n'+read('analysis-ui.js').replace('/*INTERVENTIONS*/',read('intervention-ui.js')).replace('/*COHORTS*/',read('cohort-ui.js'))
 ui='\n'.join(map(read,['plots.js','app.js','panels.js','network-guides.js']))+'\n'+analysis+'\n'+read('restriction-ui.js')+'\n'+"const CRStudy="+(root/"benchmarks/calibration/atlas.json").read_text()+";\nconst CRRepair="+(root/"benchmarks/calibration/repair-atlas.json").read_text()+";\n"+read("aging-ui.js")+"\n"+read("network-ui.js")
 html=read('shell.html').replace('/*CORE*/',core).replace('/*CONDITIONING*/',conditioning).replace('/*NET*/',read('engine.js')+'\n'+network).replace('/*CSS*/',read('ui.css')+'\n'+read('network.css')+'\n'+read('analysis.css')+'\n'+read('restriction.css')+'\n'+read('aging.css')).replace('/*JS*/',core+'\n'+network+'\n'+ui)
-assert html.count('</script>')==4
+# four inline blocks plus the shared-navigation tag
+assert html.count('</script>')==5
 (root/'dist').mkdir(exist_ok=True)
 (root/'dist/index.html').write_text(html)
 print('Static build:',len(html.encode()),'bytes')

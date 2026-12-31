@@ -1,6 +1,10 @@
 # Evidence and methods library
 
-The four entries indexed by Simulator are context for questions, with independent illustrative implementations. No source supplies fitted parameters or implies author endorsement. Search **Methods** by author, title or idea.
+The four entries indexed by Simulator are context for questions, with independent illustrative implementations. None of them supplies a fitted parameter or implies author endorsement. Search **Methods** by author, title or idea.
+
+**Five other papers do supply fitted parameters**, and they are listed in their own
+section at the end of this file rather than here. No author of any paper on this page
+has reviewed, endorsed or seen this work.
 
 | Source | Relevance and limits |
 | --- | --- |
@@ -18,3 +22,21 @@ Library expansion and equation-level reproductions are separate work. The first 
 * [Oxidative base excision repair](https://pmc.ncbi.nlm.nih.gov/articles/PMC3096496/) motivates separating damaged bases from intermediates awaiting completion.
 * [OGG1 interaction with PARP1](https://pubmed.ncbi.nlm.nih.gov/22057269/) reports physical interaction and stimulation in the study system. The model's extra engagement signal is an adjustable proxy. Its strength and dependence on requested excision are hypothetical.
 * [The taming of PARP1 and its impact on NAD⁺ metabolism](https://pubmed.ncbi.nlm.nih.gov/32199820/) motivates explicit NAD⁺ use. The energy supply function is an independent modeling choice.
+
+## Sources that supply fitted or chosen parameters
+
+These are the measurements the calorie restriction layer is fitted to or calibrated
+against. Each is a group summary or a value read off a published figure; the
+[measurement record](benchmarks/calibration/measurements.json) holds the source URL,
+the image hash and the digitization assumptions for every one. The limits of each are
+set out in the [calibration report](CALIBRATION.md).
+
+| Source | What it supplies | Limits |
+| --- | --- | --- |
+| Robertson and colleagues (2015), *J Nutr*. [Open access](https://pmc.ncbi.nlm.nih.gov/articles/PMC4516761/) | The five-dose mouse series that fits the response gain of 2.06 | One week of restriction, refeeding at surgery, 8 to 13 animals per group. The diet was complete, so protein fell with the calories and the fitted gain absorbs both. Benefit was still increasing at the highest dose tested. |
+| Andrianova and colleagues (2018), *Cells*. [Open access](https://www.mdpi.com/2073-4409/7/10/178) | The two rat age contrasts that fit the older gain of 0.46 | Four weeks, refeeding, more than six rats per injured group. The young dose labels conflict between text and figure; the paper's own sentence resolves them, and the restored reading is scored as a held-out check. |
+| Andrianova and colleagues (2020), *Aging*. [Open access](https://www.aging-us.com/article/103960/text) | Two held-out contrasts, used for scoring only | Old values appear only in a figure. Post-injury feeding is not stated and is assumed restored. Same research group as the 2018 study. |
+| Stuart and colleagues (2004), *FASEB J*. [DOI](https://doi.org/10.1096/fj.03-0890fje) | The two repair fold changes, 1.42 nuclear and 0.70 mitochondrial, each fixing one coefficient by construction | Extract assay with supplied substrate, not lesions cleared in a living cell. One long-term dose only, so the shape of the dose dependence is assumed. The approximate mitochondrial figure covers kidney and brain together. |
+| McReynolds and colleagues (2021), *Cell Systems*. [Open access](https://pmc.ncbi.nlm.nih.gov/articles/PMC8678178/) | The old-to-young NAD⁺ pool ratio near 0.70 | Read from a supplementary figure. No significant kidney NADPH loss, so the 70% NADPH setting is a hypothetical sensitivity test rather than a measurement. |
+| Renal mitochondrial respiration at 6 and 24 months. [Open access](https://pmc.ncbi.nlm.nih.gov/articles/PMC3759985/) | The mitochondrial work scale, 0.872 per milligram of mitochondrial protein | The same paper's Table 1 reports 27% fewer mitochondria per gram of kidney. Carrying that through gives 0.638 and closes the older window, which is why both scales are offered in the app. |
+
