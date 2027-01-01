@@ -4,7 +4,7 @@ An offline lab for exploring how damage, repair and limited resources interact i
 
 **What this is, in one paragraph.** A simulated kidney cell meets the same stress twice, once fed normally and once on less energy. Below some level of restriction the restricted cell takes less damage; above it, more. That crossing point is the protective window, and the question running through every workspace here is how far the window moves when a cell has less to spend. The calorie restriction model is fitted to mouse and rat kidney injury data. Everything else is illustrative: synthetic networks, synthetic populations, and no claim about people, other organs or lifespan.
 
-This release was built with heavy use of an AI coding agent and audited by another. It is preliminary, AI-assisted computational research. It has not been peer reviewed. See [licence and reuse](LICENSE.md).
+This release was built with heavy use of an AI coding agent and audited by another. It is preliminary, AI-assisted computational research. It has not been peer reviewed. The code is [MIT](LICENSE) and the writing and figures are CC BY 4.0; [licence and reuse](LICENSE.md) says which files are which, and how the digitized measurements stand.
 
 **[Open the lab in your browser](https://inquilinekea.github.io/biologicalresilienceobservatory/)** (served from `dist/index.html`), or **[download the standalone simulator](https://github.com/InquilineKea/biologicalresilienceobservatory/raw/refs/heads/main/dist/index.html)** and open the saved HTML in a browser. You can also download the repository ZIP, extract it and open [dist/index.html](dist/index.html). GitHub's file viewer displays the source. No server, third-party library, account or network connection is needed to run the lab.
 

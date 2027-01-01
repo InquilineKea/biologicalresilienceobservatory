@@ -1,26 +1,22 @@
 # Licence and reuse
 
-**No licence has been chosen yet.** Until one is, default copyright applies: the
-code and text here are readable, but nobody else has permission to copy, modify
-or redistribute them. That is almost certainly not what is wanted for a lab
-meant to be reproduced, so the two drafts below are ready to adopt. Picking one
-is the owner's decision, not the auditor's.
+Two licences, split by what a file is. Copyright (c) 2026 InquilineKea.
 
-## Draft A, the usual split for work like this
+| Licence | What it covers |
+| --- | --- |
+| [MIT](LICENSE) | The code: `src/`, `tests/`, `tools/`, `python-reference/`, `.github/`, `build.py`, `index.html` |
+| [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The writing and the figures: every `.md` file in the repository root, `benchmarks/cohorts/README.md`, and the `.svg` files in `dist/` |
 
-* **Code** (`src/`, `tests/`, `tools/`, `build.py`, `python-reference/`): MIT.
-  Short, permissive, imposes nothing on anyone who reuses a solver.
-* **Prose and figures** (the Markdown reports, the SVGs in `dist/`):
-  Creative Commons Attribution 4.0. Reuse with credit.
+`dist/index.html` is the whole lab built into one file, so it contains both. Its
+code is MIT and its prose and figures are CC BY 4.0, the same terms as the
+sources it is built from.
 
-To adopt it, add a `LICENSE` file with the MIT text and the chosen copyright
-line, and replace this file with a short note recording the split.
+The benchmark records under `benchmarks/` are measurements and computed output
+rather than authored work: the `.json`, `.json.gz` and `.csv` files, and
+`SHA256SUMS`. Use them freely with attribution, which is what CC BY asks for
+anyway. The one exception is described below.
 
-## Draft B, one licence for everything
-
-Apache License 2.0 over the whole repository. Slightly longer, adds an explicit
-patent grant and a requirement to state changes. Simpler to administer than a
-split when code and prose are quoted together.
+In short: reuse a solver without obligation, and credit the writing.
 
 ## The separate question: the digitized data
 
@@ -37,9 +33,9 @@ figures in papers that are not ours:
 
 Measurements themselves are generally not copyrightable, and what is stored
 here are coordinates and group means rather than the images. The image files
-are referenced by URL and hash, never copied into the repository. Whichever
-licence is adopted should still say that the underlying measurements belong to
-the original authors and are cited in place, and that the digitization is ours.
+are referenced by URL and hash, never copied into the repository. The
+underlying measurements belong to the original authors and are cited in place;
+the digitization is ours and carries the CC BY terms above.
 
 A reader who wants to reuse the measurement record should cite the original
 papers, not this repository.
