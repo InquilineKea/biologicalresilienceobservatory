@@ -203,15 +203,17 @@ const AgeUI=(()=>{
   const i=+$('aHormSet').value,r=H.restriction[i],on=r.hormesis>0
   const set=on?H.on.find(g=>g.hormesis===r.hormesis&&g.hormesisHalf===r.hormesisHalf)||H.on[0]:H.off
   const f=H.fit[String(r.hormesisHalf)]||H.fit['0.6']
+  const off=H.restriction[0]
+  const fitted=H.restriction.find(x=>x.hormesis===f.best.hormesis&&x.hormesisHalf===(on?r.hormesisHalf:.6))||H.restriction[1]
   const cell=v=>`<td class="${v>.05?'a':v<-.05?'b':'dim'}">${v>0?'+':''}${fmt(v,1)}%</td>`
   const table=`<div class="agscroll"><table><thead><tr><th>Pre-dose, then the full challenge</th>${set.pres.map(v=>`<th>${pct(v)}</th>`).join('')}</tr></thead><tbody>${
    set.rows.map(row=>`<tr><th>${row.label}, gap ${row.gap}</th>${row.values.map(cell).join('')}</tr>`).join('')}</tbody></table></div>`
   $('aHorm').innerHTML=`<p>Each number is the damage saved after the full challenge, against the same cell given no pre-dose. The pre-dose is never discounted from the challenge, and building the defense still costs the work it costs, so protection has to beat its own price to appear at all.</p>
   ${table}
   <p>${on?`At this setting a mild dose can protect, by up to <b>${fmt(set.best,1)}%</b>, and only when the gap gives the program time to build. Too soon and the two doses simply add up.`
-   :`With the mechanism off, the setting every published number here uses, no pre-dose at any gap ever lowered the damage that followed. The best case was <b>${fmt(H.off.bestSavedPct,2)}%</b>, which is no case at all.`}</p>
+   :`With the mechanism off, the setting every published number here uses, no pre-dose at any gap ever lowered the damage that followed. The best case anywhere in the grid was <b>${fmt(H.off.bestSavedPct,3)}%</b>, which is no case at all.`}</p>
   <p>The five mouse restriction doses prefer a small positive gain: the fitted value is <b>${f.best.hormesis.toFixed(2)}</b> and leaving one dose out drops the prediction error from <b>${fmt(f.heldOutZero,1)}</b> to <b>${fmt(f.heldOutBest,1)} points</b>. A gain of zero is still inside the 95% interval, which runs from ${f.support[0].toFixed(2)} to ${f.support[1].toFixed(2)}, so the data permit this mechanism rather than demanding it.</p>
-  <p>Switched on at the fitted gain, the three window limits move by about two points, to <b>${one(r.limits.young)}% · ${one(r.limits.old)}% · ${one(r.limits.weak)}%</b>, and the older animal's benefit at 35% falls from ${one(H.restriction[0].at35.old)}% to <b>${one(r.at35.old)}%</b>. That is a prediction worth testing: if damage already drives the defense, an old animal has little left for restriction to switch on.</p>
+  <p>Switched on at the fitted gain, the three window limits move from ${one(off.limits.young)}% · ${one(off.limits.old)}% · ${one(off.limits.weak)}% to <b>${one(fitted.limits.young)}% · ${one(fitted.limits.old)}% · ${one(fitted.limits.weak)}%</b>, about two points, and the older animal's benefit at 35% falls from ${one(off.at35.old)}% to <b>${one(fitted.at35.old)}%</b>. That is a prediction worth testing: if damage already drives the defense, an old animal has little left for restriction to switch on.</p>
   <div class="agfine">Half-saturation of the damage sensor is assumed, not measured; 0.3, 0.6 and 1.2 fit about equally well. No preconditioning dose series was fitted, so the grid above is the model's own behaviour, not a match to an experiment.</div>`
  }
  function cube(){
