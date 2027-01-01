@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; img-src data: blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self'; worker-src blob:; img-src data: blob:">
 <title>The Resilience Observatory</title>
 <meta name="description" content="Explore how damage, repair and limited resources interact in synthetic biological networks, and how much protection survives a loss of reserve.">
 <link rel="canonical" href="https://inquilinekea.github.io/biologicalresilienceobservatory/dist/">
@@ -64,5 +64,8 @@
 <script type="text/plain" id="crcore">/*CONDITIONING*/</script>
 <script type="text/plain" id="core">/*CORE*/</script>
 <script>/*JS*/</script>
+<!-- Shared navigation between the project's pages. Absent when the file is opened
+     on its own, which is why 'self' is in the script source above. -->
+<script src="related.js" defer></script>
 </body>
 </html>

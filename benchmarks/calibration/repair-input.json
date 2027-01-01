@@ -8,8 +8,10 @@
   "cut": 0.4,
   "fold": {
     "nuclear": 1.42,
-    "mitochondrial": 0.7
+    "mitochondrial": 0.7,
+    "none": 1
   },
   "heldLiver": 1.26,
+  "noneNote": "A fold of exactly 1 is not a measurement. It is the control case: restriction changes the repair step not at all, so the window that remains comes from energy supply alone.",
   "notes": "Approximate Results text, Figs 5 and 2. Nuclear kidney P<0.05, liver nonsignificant. Approximate mitochondrial decrease refers to kidney and brain. No error bars imputed. Use long-run response, no exact conversion of months to model time."
 }

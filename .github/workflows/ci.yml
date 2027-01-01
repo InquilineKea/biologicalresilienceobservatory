@@ -1,0 +1,53 @@
+name: Build and verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify the release manifest
+        run: sha256sum -c SHA256SUMS
+
+      - name: Rebuild the standalone page and check it is unchanged
+        run: |
+          python3 -IS build.py
+          git diff --exit-code -- dist/index.html
+
+      - name: Render every route of the built page
+        run: node tests/page.cjs
+
+      - name: Run the model checks
+        run: |
+          PATH="$PWD/tools:$PATH" osascript -l JavaScript tests/aging-run.js checks > /tmp/checks.json
+          python3 - <<'PY'
+          import json
+          checks = json.load(open('/tmp/checks.json'))
+          assert len(checks) >= 20, checks
+          print(len(checks), 'model checks passed')
+          PY
+
+      - name: Run the network and restriction checks
+        run: |
+          export PATH="$PWD/tools:$PATH"
+          osascript -l JavaScript tests/run.js src/engine.js src/network.js \
+            tests/network-check.js > /tmp/network-checks.json
+          osascript -l JavaScript tests/run.js src/engine.js src/network.js \
+            src/reserves.js src/maintenance.js src/ledger.js src/cohort.js \
+            src/restriction.js tests/restriction-check.js > /tmp/restriction-checks.json
+          python3 - <<'PY'
+          import json
+          for name in ('network', 'restriction'):
+              data = json.load(open('/tmp/%s-checks.json' % name))
+              checks = data['checks'] if isinstance(data, dict) else data
+              assert checks, name
+              print(name, len(checks), 'checks passed')
+          PY

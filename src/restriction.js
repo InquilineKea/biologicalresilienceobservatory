@@ -2,7 +2,10 @@
 // A fresh work ledger is kept continuously. Exogenous damage is identical in every exposed arm.
 const Restriction=(()=>{
  const C=Cohort,lead=16,end=14,width=2
- const defaults={cut:.2,during:null,leadTime:10,gap:0,stress:0,load:.75,sensing:true,reserve:1,response:1,trade:1,tau:4,dt:.05}
+ // hormesis is off by default, so every published result is unchanged. Switched on,
+ // the same defense program that the nutrient signal drives is also driven by the
+ // cell's own damage load, which is what makes a protective pre-dose possible at all.
+ const defaults={cut:.2,during:null,leadTime:10,gap:0,stress:0,load:.75,sensing:true,reserve:1,response:1,trade:1,tau:4,dt:.05,hormesis:0,hormesisHalf:.6}
  const pulses=[[.85,0,0],[0,.85,0],[0,0,.85],[.55,.7,.55]]
  const names=['Oxidants','Carbonyls','DNA lesions','Combined']
  const arms=['fed','acute','adapted','blocked','memory']
@@ -13,7 +16,7 @@ const Restriction=(()=>{
  const effect=(a,b)=>b>1e-9?100*(1-a/b):null
  function settings(options={}){
   let o={...defaults,...options}
-  for(let [key,lo,hi] of [['cut',0,.9],['leadTime',0,12],['gap',0,4],['load',0,2],['reserve',.4,1.2],['response',0,2],['trade',0,1],['tau',1,10]]){
+  for(let [key,lo,hi] of [['cut',0,.9],['leadTime',0,12],['gap',0,4],['load',0,2],['reserve',.4,1.2],['response',0,2],['trade',0,1],['tau',1,10],['hormesis',0,4],['hormesisHalf',.05,4]]){
    if(!Number.isFinite(o[key])||o[key]<lo||o[key]>hi)throw Error('Out of range '+key)
   }
   if(o.during!==null&&(!Number.isFinite(o.during)||o.during<0||o.during>.9))throw Error('Invalid shortage')
@@ -24,7 +27,13 @@ const Restriction=(()=>{
  // 0..14 network, 15 maintenance work, 16 nutrient signal, 17 defense capacity,
  // 18 growth work, 19 induction work, 20 total available supply, 21 incoming insult.
  function derivative(x,d,p,o,r,F,blocked){
-  const signal=x[16],protect=x[17],target=blocked?0:r/((o.half??.18)+r)
+  const signal=x[16],protect=x[17]
+  // Damage-driven induction. The sensed load is the same damage sum the model scores,
+  // so no new state and no new definition of damage is introduced. It adds to the
+  // nutrient signal rather than replacing it, and the pair is capped at one.
+  const load=x[1]+x[2]+x[6]+x[7]+x[10]
+  const sensed=o.hormesis?o.hormesis*load/(o.hormesisHalf+load):0
+  const target=Math.min(1,(blocked?0:r/((o.half??.18)+r))+sensed)
   const gross=1.5*p.mito*(1-r)*(1+.65*x[9])/1.65/(1+1.4*x[0])
   const growth=Math.min(.80*gross,.35*(1-.85*signal*o.trade))
   const required=(1-protect)*signal/o.tau,build=Math.min(required,(gross-growth)/.45)

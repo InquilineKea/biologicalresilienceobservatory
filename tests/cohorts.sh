@@ -26,3 +26,6 @@ python3 -IS tests/report5.py
 python3 -IS tests/endpoints5.py
 python3 -IS tests/figure5.py
 python3 -IS build.py
+bash tests/cohort-extra.sh
+python3 -IS tests/report5.py
+python3 -IS build.py

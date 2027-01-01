@@ -2,6 +2,10 @@
 
 An offline lab for exploring how damage, repair and limited resources interact in synthetic biological networks. The calorie restriction model uses published rodent group measurements. The remaining kinetics and virtual populations are illustrative. The simulator makes no predictions for people.
 
+**What this is, in one paragraph.** A simulated kidney cell meets the same stress twice, once fed normally and once on less energy. Below some level of restriction the restricted cell takes less damage; above it, more. That crossing point is the protective window, and the question running through every workspace here is how far the window moves when a cell has less to spend. The calorie restriction model is fitted to mouse and rat kidney injury data. Everything else is illustrative: synthetic networks, synthetic populations, and no claim about people, other organs or lifespan.
+
+This release was built with heavy use of an AI coding agent and audited by another. It is preliminary, AI-assisted computational research. It has not been peer reviewed. The code is [MIT](LICENSE) and the writing and figures are CC BY 4.0; [licence and reuse](LICENSE.md) says which files are which, and how the digitized measurements stand.
+
 **[Open the lab in your browser](https://inquilinekea.github.io/biologicalresilienceobservatory/)** (served from `dist/index.html`), or **[download the standalone simulator](https://github.com/InquilineKea/biologicalresilienceobservatory/raw/refs/heads/main/dist/index.html)** and open the saved HTML in a browser. You can also download the repository ZIP, extract it and open [dist/index.html](dist/index.html). GitHub's file viewer displays the source. No server, third-party library, account or network connection is needed to run the lab.
 
 ## How much protection survives a loss of reserve?
@@ -12,7 +16,20 @@ Start with **DNA repair model**. [Stuart and colleagues](https://doi.org/10.1096
 
 With continued restriction and an oxidant pulse, the nuclear model predicts a benefit up to **42.3%** energy reduction in the young reference, **36.0%** with lower NAD⁺ and mitochondrial work, and **23.3%** when the induced response also weakens. At 35%, that last profile has **6.6% more repair capacity** at pulse onset yet **24.7% more cumulative damage**. Restore full supply at the challenge to see the sign change. Each comparison uses the same reserve profile and stress in its full-supply control.
 
+**Those three numbers are much softer than they look.** They are one point in a space of constants nobody measured. Refitting with every such constant moved by a quarter, and keeping only the draws that still fit the rodent data, gives **33.4 to 57.9** for the young reference, **19.1 to 47.4** with older reserves and **3.7 to 40.5** when the response also weakens, all in percent of energy reduction. Read the three headline numbers as the middle of those ranges rather than as cutoffs. [How the ranges are computed](benchmarks/calibration/robustness.csv)
+
+**What survives that test is the ordering, not the cutoffs.** Lower reserves give a narrower window in **93 of every 100** draws that still fit the data, and the weakest profile is harmed at 35% reduction in **90 of 100**. The claim that older reserves *alone* still gain at 35% does not survive: it comes out positive in **55 of 100**, which is a coin toss.
+
+**Energy supply sets the window. DNA repair barely does.** Switching the repair link between the nuclear assay, the mitochondrial assay, the kidney injury fit and no link at all moves the young limit only between **36.9** and **42.8** percent. Moving the supply and network constants inside what the data allow moves it by more than twenty points. The repair assay changes which story you tell about the mechanism; it hardly changes the number.
+
 The crossings are model projections. The rodent kidney injury studies inform the strength of the response, while the extract assays constrain one DNA repair step. The age dependence of that step remains uncertain. The low NADPH setting is a separate sensitivity test.
+
+**Three limits worth knowing before quoting any of this.**
+
+* **The mouse diet was complete, so protein fell along with the calories.** The source study shows protein restriction contributing independently and additively, with leptin partly mediating. This model has one supply term and gives the whole effect to energy. It cannot separate the two.
+* **The benefit is wired in, not emergent.** Eating less switches on a defense program whose strength was fitted to the mouse doses. Set that gain to zero and an unchallenged cell gains nothing from eating less at any dose, which the test suite now checks.
+* **Hormesis is switchable, and it is off.** As published, a mild stress before a larger one never protects, across pre-doses from 0.05 to 0.75 and gaps of 1 to 12 model units. There is now one switch that lets the cell's own damage drive the same defense program that hunger drives, and with it on a mild dose can protect, by up to 9.4%. It is off in every number in this repository. The five mouse doses mildly prefer a small positive setting, and zero stays inside their interval. See [the calibration report](CALIBRATION.md#does-a-mild-dose-first-protect).
+* **Counting mitochondria per gram of tissue closes the older window.** The respiration paper also reports 27% fewer mitochondria per gram in old kidneys. Carrying that through is a named scenario in the app, and under it the older profiles keep almost no window at all. See the caveat in [the calibration report](CALIBRATION.md).
 
 [Calibration report and limitations](CALIBRATION.md) · [Repair results](benchmarks/calibration/repair-effects.csv) · [Mouse doses](benchmarks/calibration/mouse.csv) · [Rat age groups](benchmarks/calibration/rat-comparison.csv) · [Reserve grid](benchmarks/calibration/reserve-cube.csv)
 
@@ -44,7 +61,7 @@ Run `bash tests/cohorts.sh` on macOS to regenerate the fifth session from the si
 
 ## Maintenance under a fixed budget
 
-[Budget results](dist/index.html#interventions/budget) · [Live allocations](dist/index.html#interventions/allocate) · [Withdrawal](dist/index.html#interventions/release) · [Interactions](dist/index.html#interventions/pair) · [Schrödinger bridge](dist/index.html#interventions/bridge)
+[Budget results](https://inquilinekea.github.io/biologicalresilienceobservatory/dist/index.html#interventions/budget) · [Live allocations](https://inquilinekea.github.io/biologicalresilienceobservatory/dist/index.html#interventions/allocate) · [Withdrawal](https://inquilinekea.github.io/biologicalresilienceobservatory/dist/index.html#interventions/release) · [Interactions](https://inquilinekea.github.io/biologicalresilienceobservatory/dist/index.html#interventions/pair) · [Schrödinger bridge](https://inquilinekea.github.io/biologicalresilienceobservatory/dist/index.html#interventions/bridge)
 
 Open **Interventions** in [the offline app](dist/index.html). Switch from **Composite** to **Final composite** to see the ranking change. Compare 80% and 82% of untreated work in **Custom allocation**. The investment and resource prices are synthetic assumptions.
 
@@ -54,7 +71,7 @@ Run `bash tests/interventions.sh` to regenerate this session on macOS. The stand
 
 ## Dynamics
 
-[Reserve decline](dist/index.html#dynamics/decline) · [Reserve boundaries](dist/index.html#dynamics/boundaries) · [Combined damage](dist/index.html#dynamics/combined) · [Local control](dist/index.html#dynamics/control) · [Transition paths](dist/index.html#dynamics/transition) · [Early warnings](dist/index.html#dynamics/warning)
+[Reserve decline](https://inquilinekea.github.io/biologicalresilienceobservatory/dist/index.html#dynamics/decline) · [Reserve boundaries](https://inquilinekea.github.io/biologicalresilienceobservatory/dist/index.html#dynamics/boundaries) · [Combined damage](https://inquilinekea.github.io/biologicalresilienceobservatory/dist/index.html#dynamics/combined) · [Local control](https://inquilinekea.github.io/biologicalresilienceobservatory/dist/index.html#dynamics/control) · [Transition paths](https://inquilinekea.github.io/biologicalresilienceobservatory/dist/index.html#dynamics/transition) · [Early warnings](https://inquilinekea.github.io/biologicalresilienceobservatory/dist/index.html#dynamics/warning)
 
 Start in **Reserve decline** at 60%. Compare the direct signaling result under low and high carbonyl exposure. Then visit **Combined damage** and **Local control**. These views share capacity, pulse and time settings with each other. **Transition paths** and **Early warnings** are independent stochastic benchmarks.
 
@@ -66,13 +83,13 @@ The offline application embeds the released numerical summaries. The macOS comma
 
 Start with the [reversal guide](REVERSALS.md) or [four maps](dist/reversals.svg). Each deep link opens a live sweep.
 
-[Carbonyl × GSH inventory](dist/index.html#network/map/pool) · [OGG1 × PARP1](dist/index.html#network/map/bases) · [Shared vs. split GSH](dist/index.html#network/map/oxidants) · [Direct signaling](dist/index.html#network/map/burden)
+[Carbonyl × GSH inventory](https://inquilinekea.github.io/biologicalresilienceobservatory/dist/index.html#network/map/pool) · [OGG1 × PARP1](https://inquilinekea.github.io/biologicalresilienceobservatory/dist/index.html#network/map/bases) · [Shared vs. split GSH](https://inquilinekea.github.io/biologicalresilienceobservatory/dist/index.html#network/map/oxidants) · [Direct signaling](https://inquilinekea.github.io/biologicalresilienceobservatory/dist/index.html#network/map/burden)
 
-Open **Network** and choose [Carbonyls & GSH](dist/index.html#network/carbon) or [OGG1 & PARP1](dist/index.html#network/dna). **Try controls** loads six reproducible comparisons across the two pathways. Click an arrow to inspect its signed rate, change a feedback coefficient, then run a **Parameter sweep**. Select a cell to see its four references or load the pair into the time plot.
+Open **Network** and choose [Carbonyls & GSH](https://inquilinekea.github.io/biologicalresilienceobservatory/dist/index.html#network/carbon) or [OGG1 & PARP1](https://inquilinekea.github.io/biologicalresilienceobservatory/dist/index.html#network/dna). **Try controls** loads six reproducible comparisons across the two pathways. Click an arrow to inspect its signed rate, change a feedback coefficient, then run a **Parameter sweep**. Select a cell to see its four references or load the pair into the time plot.
 
 Read the [experiment guide and equations](NETWORK.md), [results](BENCHMARKS.md) and [verification record](VALIDATION.md). All results are illustrative. The original simulator remains available alongside the network.
 
-[Open the standalone application](dist/index.html) in a current desktop browser. The file contains the interface and worker code. It runs locally, with no package installation, remote database, telemetry or API key. A static host can serve the contents of `dist/` at any base path. An embedding policy must allow inline scripts and styles and blob workers. No public deployment is included.
+[Open the standalone application](dist/index.html) in a current desktop browser. The file contains the interface and worker code. It runs locally, with no package installation, remote database, telemetry or API key. A static host can serve the contents of `dist/` at any base path. An embedding policy must allow inline scripts and styles and blob workers. The lab is deployed at [inquilinekea.github.io/biologicalresilienceobservatory](https://inquilinekea.github.io/biologicalresilienceobservatory/); the page loads one same-origin script, `related.js`, for navigation between the project's pages, and works without it.
 
 ## A first investigation in Simulator
 
@@ -89,6 +106,14 @@ The original experiments use dimensionless time, states, inputs and coefficients
 
 Regenerate the restriction calibration on macOS with `bash tests/calibration.sh` in a working copy. It reads the archived measurement tables, fits the response, recomputes projections and checks, and rebuilds the standalone simulator.
 
+**The suites no longer need macOS.** Every script calls `osascript -l JavaScript`; `tools/osascript` is a stand-in that runs the same files under Node. Put it first on the path and any suite runs on Linux unchanged:
+
+```
+PATH="$PWD/tools:$PATH" bash tests/calibration.sh
+```
+
+Results match a macOS run to floating-point noise; the largest difference seen across every suite was about 5e-12. `.github/workflows/ci.yml` uses this to verify the manifest, rebuild `dist/index.html` and run the model checks on every push.
+
 From this directory, use system Python 3.9+ to run `python3 -IS build.py`. The packager performs only local string substitution. To reproduce the checks on macOS, run `sh tests/check.sh` followed by `bash tests/archive.sh`. They regenerate named benchmark records. The test runner uses the system JavaScript interpreter and only the project's own source. The browser build is independent of those macOS test tools. For the network, run `bash tests/network.sh` to regenerate the two primary grids, control series and Python comparisons. Then use `bash tests/reversals.sh` for the inventory grid, interval searches, figure and independent crossing checks. The two test suites are independent. Before regenerating any files, verify the original release manifest with `shasum -a 256 -c SHA256SUMS`.
 
-[Architecture](ARCHITECTURE.md) · [Models](MODEL_REGISTRY.md) · [Benchmark results](BENCHMARKS.md) · [Reading](LITERATURE.md) · [Next milestones](ROADMAP.md) · [Handoff](HANDOFF.md)
+[Licence and reuse](LICENSE.md) · [Architecture](ARCHITECTURE.md) · [Models](MODEL_REGISTRY.md) · [Benchmark results](BENCHMARKS.md) · [Reading](LITERATURE.md) · [Next milestones](ROADMAP.md) · [Handoff](HANDOFF.md)

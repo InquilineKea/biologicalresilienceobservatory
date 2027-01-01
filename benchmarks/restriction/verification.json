@@ -14,7 +14,7 @@
   "maximum_change_in_bracket_lower_bound": 0.0,
   "midpoint_max_differences": {
     "pulsePeak": 2.549805523166526e-06,
-    "auc": 0.00011368359727370603,
-    "total": 0.00018854735014883772
+    "auc": 0.00011368359742824907,
+    "total": 0.0001885473504046331
   }
 }

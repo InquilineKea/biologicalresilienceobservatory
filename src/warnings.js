@@ -36,8 +36,25 @@ const Warnings=(()=>{
    y.push(z+.015*g());states.push(x);slopes.push(slope)
   }
   const hit=states.findIndex((v,i)=>i>=128&&v>.7&&states[i+1]>.7&&states[i+2]>.7)
+  // Was this path already over the threshold before the forecast? A future event on
+  // such a path is a continuation, not an onset, and it is much easier to call.
+  const prior=states.slice(0,128).some((v,i)=>i<125&&v>.7&&states[i+1]>.7&&states[i+2]>.7)
   const history=[64,80,96,112,128].map(t=>metrics(obs.slice(t-64,t),y.slice(t-64,t),slopes.slice(t-64,t)))
-  return {group,seed,amp,hit,history,obs,y,states,slopes}
+  return {group,seed,amp,hit,prior,history,obs,y,states,slopes}
+ }
+ // Area under the ROC curve over any subset, so first onsets can be scored separately.
+ function area(set,val){
+  const pos=set.filter(t=>t.hit>=0),neg=set.filter(t=>t.hit<0)
+  if(!pos.length||!neg.length)return null
+  const ordered=[...set].sort((a,b)=>val(b)-val(a))
+  let tp=0,fp=0,auc=0,prev=[0,0]
+  for(let k=0;k<ordered.length;k++){
+   if(ordered[k].hit>=0)tp++;else fp++
+   if(k+1<ordered.length&&val(ordered[k+1])===val(ordered[k]))continue
+   const x=fp/neg.length,y=tp/pos.length
+   auc+=(x-prev[0])*(prev[1]+y)/2;prev=[x,y]
+  }
+  return {auc,positives:pos.length,negatives:neg.length}
  }
  function assess(train,test,j){
   const val=r=>r.history[4][j]
@@ -66,13 +83,18 @@ const Warnings=(()=>{
    const group=test.filter(t=>t.group===g),events=group.filter(r=>r.hit>=0)
    return [events.length,group.length,events.filter(r=>val(r)>=cut).length,group.filter(r=>r.hit<0&&val(r)>=cut).length]
   })
-  return {...at(cut),auc,ap,brier,lead:leads.length?mean(leads):null,byGroup,scores,curve}
+  // The same score restricted to paths that had not already crossed before the forecast.
+  const firstOnset=area(test.filter(t=>!t.prior),val)
+  const continuations=pos.filter(t=>t.prior).length
+  return {...at(cut),auc,ap,brier,lead:leads.length?mean(leads):null,byGroup,scores,curve,firstOnset,continuations}
  }
  function benchmark(seed=7381,n=48){
   const groups=[[],[]]
   for(let s=0;s<=1;s++)for(let g=0;g<8;g++)for(let i=0;i<n;i++)
    groups[s].push(sample(g,seed+s*100000+g*1000+i,s?1:.9))
-  return {seed,n,groups,report:methods.map((_,j)=>assess(groups[0],groups[1],j))}
+  // Open on a path that genuinely starts its first event in the forecast window.
+  const example=groups[1].findIndex(t=>t.hit>=0&&!t.prior)
+  return {seed,n,groups,example:example<0?0:example,report:methods.map((_,j)=>assess(groups[0],groups[1],j))}
  }
- return {families,methods,metrics,sample,assess,benchmark}
+ return {families,methods,metrics,area,sample,assess,benchmark}
 })()

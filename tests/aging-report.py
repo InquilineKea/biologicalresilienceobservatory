@@ -109,8 +109,11 @@ S['nominalScans']=len(summary)
 S['cubeScans']=len(cube)
 S['sensitivityScans']=len(changes)
 S['failedScans']=0
-S['checksComplete']=S['scans']==340
-assert S['checksComplete']
+# Every audited scan belongs to exactly one of the three groups, and the nominal
+# group covers every case under both feeding schedules and all four stress inputs.
+S['checksComplete']=S['scans']==S['nominalScans']+S['cubeScans']+S['sensitivityScans']
+assert S['checksComplete'],(S['scans'],S['nominalScans'],S['cubeScans'],S['sensitivityScans'])
+assert S['nominalScans']==8*len(atlas['cases'])
 atlas['verification']=S
 write('atlas',atlas)
 write('verification',S)

@@ -57,6 +57,21 @@ for j in range(len(doses)):
     fit['looGain'].append(cv['gain'])
 fit['rmsePP']={k:rms(fit[k]) for k in ['pred','loo','original','noDefense']}
 fit['rmsePP']['flat']=rms([1]*len(doses))
+# Does the fifteen-state network earn its place on this dose series? Two one-parameter
+# curves get the same loss, the same data and the same leave-one-out treatment.
+half=0.18
+baselines={
+ 'saturating':[[a/500]+[math.exp(-(a/500)*d/(d+half)) for d in doses] for a in range(0,1501)],
+ 'constant':[[c/1000]+[c/1000]*len(doses) for c in range(300,1201)],
+}
+fit['baselines']={}
+for name,grid in baselines.items():
+    b,_=fitgrid(grid)
+    loo=[]
+    for j in range(len(doses)):
+        cv,_=fitgrid(grid,skip=j)
+        loo.append(cv['pred'][j])
+    fit['baselines'][name]=dict(parameter=b['gain'],Q=b['Q'],rmsePP=rms(b['pred']),looRmsePP=rms(loo),pred=b['pred'],loo=loo)
 fit['sensitivity']={k:fitgrid(v)[0] for k,v in P['mouse'].items() if k!='main'}
 fit['sensitivity']['threePx']=fitgrid(main,[(e**2+9)/v**2 for e,v in zip(sem,bars)])[0]
 fit['sensitivity']['noControlError']=fitgrid(main,[1e-12]+var[1:])[0]
@@ -106,5 +121,6 @@ out=dict(mouse=fit,age=age,draws=len(draws),seed=37015,intervals={k:percentiles(
          bounds={k:sum(x==0 or x==4 for x in a) for k,a in zip(['young','adult','old'],zip(*draws))})
 save('fit',out)
 print('Mouse',g,fit['Q'],fit['rmsePP'],fit['pred'])
+print('Baselines',{k:{a:round(b,3) for a,b in v.items() if a!='pred' and a!='loo'} for k,v in fit['baselines'].items()})
 print('Age',age)
 print('Approximate sampling intervals',out['intervals'],out['bounds'])

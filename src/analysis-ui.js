@@ -152,22 +152,24 @@ const AnalysisUI=(()=>{
      card('State x = '+fmt(s.x,3),tab(['Diagnostic','A','B'],rows.map(([l,g])=>[l,...chains.map(g)]))))
  }
  function early(){
-  if(!warning||warning.seed!==s.seed)warning=W.benchmark(s.seed)
-  const r=warning.report[s.method],test=warning.groups[1],sample=test[s.sample]
+  if(!warning||warning.seed!==s.seed){warning=W.benchmark(s.seed);s.sample=warning.example}
+  const r=warning.report[s.method],test=warning.groups[1],sample=test[s.sample]||test[warning.example]
+  const fresh=r.firstOnset,positives=r.tp+r.fn
   const roc=r.curve,cal=r.scores.filter(q=>q.m).map(q=>[q.p,q.actual])
   const pairs=q=>q==null?'—':percent(q)
   const ci=(p,n)=>{const z=1.96,d=1+z*z/n,m=(p+z*z/(2*n))/d,e=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return percent(m-e)+' – '+percent(m+e)}
   record={report:warning.report,methods:W.methods,sample}
   return bar(select('method','Warning score',W.methods)+select('seed','Benchmark seed',choices([7381,8872,12429]))+select('sample','Held-out path',test.map((v,i)=>W.families[v.group]+' · '+(i%48+1))))+
-   stats(stat('ROC area',f(r.auc),'Average precision '+f(r.ap))+stat('Recall',percent(r.recall),'95% Wilson '+ci(r.recall,r.tp+r.fn))+stat('False positive rate',percent(r.fpr),'95% Wilson '+ci(r.fpr,r.tn+r.fp))+stat('Mean lead time',f(r.lead),'True positives only'))+
-   note('384 training and 384 held-out paths. The threshold is the training 80th percentile. A positive event requires three consecutive latent samples above 0.7 in the future window. Existing impairment is retained. † uses latent dynamics.')+
+   stats(stat('ROC area, every path',f(r.auc),'Average precision '+f(r.ap))+stat('ROC area, first onsets only',fresh?f(fresh.auc):'—',fresh?fresh.positives+' events on '+(fresh.positives+fresh.negatives)+' paths':'Not available')+stat('Recall',percent(r.recall),'95% Wilson '+ci(r.recall,positives))+stat('Mean lead time',f(r.lead),'True positives only'))+
+   note('384 training and 384 held-out paths. The threshold is the training 80th percentile. A positive event requires three consecutive latent samples above 0.7 in the future window. † uses latent dynamics.')+
+   note('<b>Most of these events are not onsets.</b> '+r.continuations+' of the '+positives+' positive paths were already above 0.7 before the forecast, so predicting them is partly a matter of noticing that the path is already impaired. The second figure above restricts the score to paths that had not yet crossed. Every method falls, and the plain <b>recent high-state fraction</b> baseline falls furthest, from 0.739 to 0.522: that is the sense in which the other indicators carry real early signal.')+
    deck(card('Held-out signal',plot([['Observed',point(sample.obs)],['Latent',point(sample.states)]],{markers:[127],unit:'Sample'})+note('Forecast at sample 127. '+(sample.hit<0?'No future event.':'Event begins at sample '+sample.hit+'.')+' '+(sample.history[4][s.method]>=r.cut?'Alarm.':'No alarm.')))+
    card('Rolling score',plot([['64-sample window',sample.history.map((v,i)=>[63+16*i,v[s.method]])],['Training cutoff',[[63,r.cut],[127,r.cut]]]],{unit:'Window end'})+note('Five windows end before the forecast interval. Only the final score is used to classify a path.')))+
    deck(card('ROC curve',plot([['True positive rate',roc.map(a=>a.slice(0,2))],['Chance',[[0,0],[1,1]]]],{lo:0,hi:1,unit:'False positive rate'}))+
     card('Precision–recall',plot([['Precision',roc.map(a=>a.slice(1))],['Prevalence',[[0,(r.tp+r.fn)/test.length],[1,(r.tp+r.fn)/test.length]]]],{lo:0,hi:1,unit:'Recall'})))+
    deck(card('Calibration',plot([['Observed rate',cal],['Ideal',[[0,0],[1,1]]]],{lo:0,hi:1,unit:'Predicted frequency'})+note('Smoothed training frequencies in score quintiles. Held-out Brier score '+f(r.brier)+'. Ties can leave bins empty.'))+
    card('Performance by disturbance',tab(['Family','Events / 48','TP','FP','Missed'],r.byGroup.map(([k,n,tp,fp],i)=>[W.families[i],k,tp,fp,k-tp]))))+
-   card('Compare warning methods',tab(['Score','ROC area','Precision','Recall','FPR','FNR','Mean lead','Brier'],warning.report.map((a,i)=>[`<button class="link" data-method="${i}">${W.methods[i]}</button>`,f(a.auc),pairs(a.precision),pairs(a.recall),pairs(a.fpr),pairs(1-a.recall),f(a.lead),f(a.brier)]))+note('Higher scores trigger alarms. A predictive score may respond to sensor noise, forcing or prior impairment. This benchmark does not diagnose a bifurcation.'))
+   card('Compare warning methods',tab(['Score','ROC area','First onsets only','Precision','Recall','FPR','FNR','Mean lead','Brier'],warning.report.map((a,i)=>[`<button class="link" data-method="${i}">${W.methods[i]}</button>`,f(a.auc),a.firstOnset?f(a.firstOnset.auc):'—',pairs(a.precision),pairs(a.recall),pairs(a.fpr),pairs(1-a.recall),f(a.lead),f(a.brier)]))+note('Higher scores trigger alarms. A predictive score may respond to sensor noise, forcing or prior impairment. The last row is a deliberately naive baseline: how much of the recent window sat above 0.7. It beats most of the indicators overall and has the best Brier score, and it collapses on first onsets. This benchmark does not diagnose a bifurcation.'))
  }
  function decline(){
   record=declineData

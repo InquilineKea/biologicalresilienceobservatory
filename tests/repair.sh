@@ -3,7 +3,7 @@ cd "$(dirname "$0")/.."
 out=benchmarks/calibration
 function assay(){
  local stress="$1"
- for mode in nuclear mitochondrial original; do
+ for mode in nuclear mitochondrial original none; do
   osascript -l JavaScript tests/aging-run.js repair "$mode" "$stress" | gzip -n > "$out/repair-$mode-$stress.json.gz"
  done
 }

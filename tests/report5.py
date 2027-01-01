@@ -92,7 +92,8 @@ for g,group in enumerate(cohorts+['All four','Training distribution']):
     print(group,*(round(rows[k]['auc_pct'],3) for k in ['adaptive','clock','static','resource','enzyme','thirds','guard']), 'delta vs clock',compact([contrasts['adaptive-clock']])[0])
 write('contrasts',['stratum','first','second','n','paired_pp','ci025','ci975','wins','losses','median_pp'],comparisons)
 write('policies',['stratum','policy','n',*fields,'median_auc_pct','median_terminal_pct'],allocation)
-summary=dict(rules=rules,groups=tables,configs=raw['configs'],settings=raw['settings'],fields=fields,nboot=nboot,failures=raw['failures'],
+extra=json.loads((B/'extra.json').read_text()) if (B/'extra.json').exists() else None
+summary=dict(rules=rules,groups=tables,configs=raw['configs'],settings=raw['settings'],fields=fields,nboot=nboot,failures=raw['failures'],extra=extra,
              refinementMax=max(abs(a-b) for _,_,a,b in sensitivity),refinementMean=st.mean(abs(a-b) for _,_,a,b in sensitivity))
 (B/'atlas.json').write_text(json.dumps(summary,separators=(',',':'),allow_nan=False)+'\n')
 print('Largest and mean paired score changes at half step',summary['refinementMax'],summary['refinementMean'])

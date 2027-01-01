@@ -20,6 +20,23 @@
 | paradox | Illustrative | x, y, r | +s, +0.7s, resource loss | Separate deterministic ranking experiment |
 | [network](NETWORK.md) | Illustrative | 15 states, free GSH by balance | Pulsed inputs, optional seeded variation | Carbonyl competition and DNA repair with 11 adjustable couplings and 5 energy policies |
 
-Analytical describes the benchmark structure. Driven, noisy and time-varying runs use numerical integration. All coefficients are synthetic. Literature-derived would require a documented equation reproduction. Empirically calibrated would require a documented fit to observations. Neither category has entries in this release.
+Analytical describes the benchmark structure. Driven, noisy and time-varying runs use numerical integration. Literature-derived would require a documented equation reproduction, and this release still has no entries in that category.
+
+**Empirically calibrated now has one entry.** The calorie restriction layer over the
+15-state network is fitted to observations and belongs in the table in its own right:
+
+| Model | Evidence | Fitted against | Free parameters | Scope |
+| --- | --- | --- | --- | --- |
+| [damage-driven defense](CALIBRATION.md#does-a-mild-dose-first-protect) | Switchable, off by default | The same five mouse doses, refitted with it on | One fitted gain (0.10, interval 0.00 to 0.60, zero not excluded) and one assumed half-saturation | Whether a mild dose before a larger one protects; nothing published here uses it |
+| [restriction response](CALIBRATION.md) | Empirically calibrated | Mouse serum urea at five restriction levels; two rat age contrasts at 35% | Two gains, plus one coefficient per repair assay, each matching a single reported fold change by construction | Protective window against sustained or refed restriction in a simulated kidney cell |
+
+Everything that layer sits on remains synthetic. The roughly 16 shape constants of
+the restriction model and the 59 rate coefficients of the network were chosen, not
+measured, and `tests/robustness.js` reports how much the published window limits
+move when they are allowed to vary within what the data still permit. The fitted
+gains also absorb a protein-restriction contribution of unknown size, because the
+source diet reduced protein along with energy.
+
+The remaining coefficients in the table above are synthetic.
 
 The supplied engineering coefficients are in `src/models.js` as `base` and in experiment 13. The opening experiment changes βr from 0.5 to 1.2 and γₓ from 1.5 to 2.32, sets process noise to 0.1 and uses unequal initial reserves. All other opening parameters match across groups. The four-organism model uses [k,R,θ,b] equal to [1,.94,.86,.12], [.35,.94,.86,.12], [1,.24,.86,.12] and [1,.94,.34,3].

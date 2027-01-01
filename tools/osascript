@@ -1,0 +1,8 @@
+#!/bin/sh
+# Linux stand-in for macOS `osascript -l JavaScript <file> <args...>`.
+# Put this directory first on PATH and the project's test scripts run unchanged:
+#   PATH="$PWD/tools:$PATH" bash tests/calibration.sh
+# It accepts and ignores the leading `-l JavaScript` pair.
+dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+while [ "$1" = "-l" ] || [ "$1" = "JavaScript" ]; do shift; done
+exec node --stack-size=4000 "$dir/osa.cjs" "$@"

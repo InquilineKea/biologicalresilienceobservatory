@@ -11,7 +11,7 @@ base=read('atlas')
 assay=dict(source=data,links={},curves={})
 rows=[];equiv=[];worst=0;stalls=0
 def rms(y,z):return 100*math.sqrt(sum((i-j)**2 for i,j in zip(y,z))/len(y))
-for mode in ['original','nuclear','mitochondrial']:
+for mode in ['original','nuclear','mitochondrial','none']:
     for stress in range(4):
         result=unpack(f'repair-{mode}-{stress}')
         assert result['mode']==mode and result['stress']==stress
@@ -20,7 +20,7 @@ for mode in ['original','nuclear','mitochondrial']:
             if mode!='original':assert abs(result['longFold']-data['fold'][mode])<2e-5
             info['mouseRMSE']=rms(info['mouse'][1:],base['fit']['mouse']['observed'])
             info['ratTransferRMSE']=rms(info['rats'][-2:],[x['measured'] for x in base['transfer'][-2:]])
-            if mode!='mitochondrial':info['liverMismatchPP']=100*(info['fitted']-data['heldLiver'])
+            if mode=='nuclear':info['liverMismatchPP']=100*(info['fitted']-data['heldLiver'])
             assay['links'][mode]=info
         for tag,q in result['cases'].items():
             name,post=tag.split('-')
@@ -54,13 +54,14 @@ for mode in ['original','nuclear','mitochondrial']:
                     rows.append([mode,name,post,stress,t['cut'],100*bound,z['capacity'],z['completed'],r[0]['completed'],t['total'],t['peak']])
             assay['curves'][mode+'-'+k]=[bound,pts]
             equiv.append([mode,name,post,stress,lo,hi,l,h])
-assert len(equiv)==216 and worst<.1
+# four repair assumptions x four stress inputs x nine profiles x two feeding schedules
+assert len(equiv)==4*4*9*2 and worst<.1
 for file,cols,items in [('repair-effects',['link','case','after','stress','cut','total_limit_pct','capacity_fold_at_pulse','integrated_BER','control_integrated_BER','pct_total_saved','pct_peak_saved'],rows),('repair-crossings',['link','case','after','stress','lo','hi','halfstep_lo','halfstep_hi'],equiv)]:
     with (d/(file+'.csv')).open('w',newline='') as f:
         writer=csv.writer(f,lineterminator='\n')
         writer.writerow(cols)
         writer.writerows(items)
-assay['verification']={'scans':len(equiv),'maxHalfStepShiftPP':worst,'runs':29*len(equiv),'legacyReproduced':72,'zeroPostWorkAndFlux':stalls}
+assay['verification']={'scans':len(equiv),'maxHalfStepShiftPP':worst,'runs':29*len(equiv),'legacyReproduced':72,'links':sorted(assay['links']),'zeroPostWorkAndFlux':stalls}
 save('repair-atlas',assay)
 save('repair-results',dict(links=assay['links'],verification=assay['verification']))
 print(assay['verification'])
